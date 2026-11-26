@@ -1,4 +1,6 @@
 /**
+ * MIGRADO para src/app/content/ em 2026-11-25: edite o texto lá. Este arquivo fica só como registro.
+ *
  * Conteúdo do site (tema Aurora), extraído de reference/aurora.html.
  * Fonte da verdade para o texto. Não inventar números, datas, cargos nem tecnologias.
  * Mover para src/app/content/ e dividir por arquivo (profile.ts, about.ts, career.ts, projects.ts, stack.ts).
