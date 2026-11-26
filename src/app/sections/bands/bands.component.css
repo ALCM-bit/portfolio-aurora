@@ -1,0 +1,10 @@
+/* ---------- bands (reference/aurora.html) ---------- */
+:host{display:block}
+.bands{position:relative;padding:34px 0 46px}
+.band{white-space:nowrap;overflow:hidden;width:106%;margin-left:-3%}
+.band.b1{background:var(--sea);color:#fff;transform:rotate(-2deg);padding:16px 0;position:relative;z-index:1;box-shadow:0 20px 60px -20px color-mix(in srgb,var(--sea) 55%,transparent)}
+.band.b2{background:var(--s1);color:transparent;-webkit-text-stroke:1px var(--ink2);transform:rotate(1.6deg);padding:14px 0;margin-top:-12px;border-block:1px solid var(--line)}
+.track{display:inline-flex;align-items:center;will-change:transform;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.8vw,2.9rem);letter-spacing:-.02em;line-height:1}
+.track span{display:inline-flex;align-items:center;gap:clamp(18px,3vw,40px);padding-right:clamp(18px,3vw,40px)}
+.track span::after{content:"";width:.34em;height:.34em;border-radius:50%;background:currentColor;-webkit-text-stroke:0;flex:none}
+.b2 .track span::after{background:var(--orchid)}

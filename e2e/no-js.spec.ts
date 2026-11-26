@@ -17,6 +17,11 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(page.locator('.hero .facts dd')).toHaveText(['MXM Sistemas', 'Arquitetura de Software · FIAP', '.NET · DDD · AWS']);
   await expect(page.getByRole('link', { name: 'Rolar para a seção Sobre' })).toBeVisible();
 
+  const tracks = page.locator('.bands[aria-hidden="true"] .track');
+  await expect(tracks).toHaveCount(2);
+  await expect(tracks.first().locator('span')).toHaveCount(32);
+  await expect(tracks.last().locator('span')).toHaveCount(32);
+
   // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
   await page.evaluate(() =>
     Promise.all(
