@@ -1,1 +1,5 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globais. O que é de uma seção só fica no CSS do componente dela. */
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/motion.css';

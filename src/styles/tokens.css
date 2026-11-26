@@ -1,0 +1,39 @@
+/* Tokens do tema Aurora: valores copiados de reference/aurora.html (docs/DESIGN.md §1).
+   Paleta: rosa pastel #FBDAF7 · verde-celadon #9DDDA2 · orquídea #D077AF · verde-mar #138D64 · púrpura #723073.
+   Escuro é o padrão; o claro entra com prefers-color-scheme: light (sem data-theme) ou com data-theme="light". */
+:root{
+  color-scheme:dark;
+  /* a paleta, igual nos dois temas */
+  --rose:#FBDAF7; --celadon:#9DDDA2; --orchid:#D077AF; --sea:#138D64; --purple:#723073;
+  --deep:#200B21;        /* texto sobre blocos claros: o tom mais escuro do púrpura */
+  /* superfícies do tema escuro: tons de púrpura */
+  --bg:#170A18; --s1:#26122A; --s2:#2F1933; --line:#4B2550;
+  --ink:#FBDAF7; --ink2:#D3ACCF; --mute:#A983A7;
+  --accent:#D077AF;      /* destaque nos títulos */
+  --accent2:#9DDDA2;     /* rótulos pequenos e marcas */
+  --live:#9DDDA2;
+  --n1:#FBDAF7; --n2:#9DDDA2;      /* brilho no nome */
+  --lvl:#723073; --lvl2:#0E6B4C;   /* barras de nível (verde-mar escurecido para o texto rosa ler) */
+  --orb1:#723073; --orb2:#138D64;
+  --display:"Funnel Display","Helvetica Neue",Arial,sans-serif;
+  --body:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  color-scheme:light;
+  --bg:#FBDAF7; --s1:#FFF0FD; --s2:#F4C9EF; --line:#E2B1DC;
+  --ink:#200B21; --ink2:#5C385D; --mute:#7A5279;
+  --accent:#723073; --accent2:#0E6B4C; --live:#138D64;
+  --n1:#723073; --n2:#138D64;
+  --lvl:#D077AF; --lvl2:#9DDDA2;
+  --orb1:#D077AF; --orb2:#F4C9EF }}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#FBDAF7; --s1:#FFF0FD; --s2:#F4C9EF; --line:#E2B1DC;
+  --ink:#200B21; --ink2:#5C385D; --mute:#7A5279;
+  --accent:#723073; --accent2:#0E6B4C; --live:#138D64;
+  --n1:#723073; --n2:#138D64;
+  --lvl:#D077AF; --lvl2:#9DDDA2;
+  --orb1:#D077AF; --orb2:#F4C9EF }

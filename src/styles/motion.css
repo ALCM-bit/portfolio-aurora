@@ -1,0 +1,5 @@
+/* Com prefers-reduced-motion, nada se move e a página aparece completa (docs/DESIGN.md §5). */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}

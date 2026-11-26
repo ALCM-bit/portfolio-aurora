@@ -50,6 +50,26 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "funnel-display-latin{,-ext}-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/funnel-display/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "funnel-sans-latin{,-ext}-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/funnel-sans/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "fraunces-latin{,-ext}-opsz-italic.woff2",
+                "input": "node_modules/@fontsource-variable/fraunces/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "martian-mono-latin{,-ext}-{400,500}-normal.woff2",
+                "input": "node_modules/@fontsource/martian-mono/files",
+                "output": "fonts"
               }
             ],
             "styles": [
