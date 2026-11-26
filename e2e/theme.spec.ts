@@ -4,6 +4,8 @@ import { test, expect } from './fixtures';
 const DARK_BG = 'rgb(23, 10, 24)';
 const LIGHT_BG = 'rgb(251, 218, 247)';
 
+const TOGGLE = 'Alternar entre tema claro e escuro';
+
 const background = (page: Page) =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const themeColors = (page: Page) =>
@@ -50,5 +52,33 @@ test('com localStorage bloqueado, carrega sem erro e segue o sistema', async ({ 
   });
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
+  expect(await background(page)).toBe(LIGHT_BG);
+});
+
+test('o botão alterna o tema e a escolha persiste no reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await page.getByRole('button', { name: TOGGLE }).click();
+  expect(await background(page)).toBe(LIGHT_BG);
+  expect(await themeColors(page)).toEqual(['#FBDAF7', '#FBDAF7']);
+
+  await page.reload();
+  expect(await background(page)).toBe(LIGHT_BG);
+  await page.getByRole('button', { name: TOGGLE }).click();
+  expect(await background(page)).toBe(DARK_BG);
+  expect(await themeColors(page)).toEqual(['#170A18', '#170A18']);
+});
+
+test('com localStorage bloqueado, o botão alterna sem erro', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('blocked', 'SecurityError');
+      },
+    });
+  });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await page.getByRole('button', { name: TOGGLE }).click();
   expect(await background(page)).toBe(LIGHT_BG);
 });

@@ -7,6 +7,10 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page).toHaveTitle('Felipe Magalhães · Back-end e Arquitetura de Software');
 
+  const nav = page.getByRole('navigation', { name: 'Seções' });
+  await expect(nav).toBeVisible();
+  await expect(nav.getByRole('link')).toHaveText(['FM', 'Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato']);
+
   // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
   await page.evaluate(() =>
     Promise.all(
