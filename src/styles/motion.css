@@ -1,3 +1,7 @@
+/* Entrada ao rolar (RevealDirective, modo fade): só o navegador põe .rv e .pre, e só abaixo da dobra. */
+.rv{transition:opacity .9s ease,transform .9s var(--ease);transition-delay:var(--dl,0s)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+
 /* Com prefers-reduced-motion, nada se move e a página aparece completa (docs/DESIGN.md §5). */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

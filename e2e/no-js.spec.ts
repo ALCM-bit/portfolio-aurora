@@ -22,6 +22,17 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(tracks.first().locator('span')).toHaveCount(32);
   await expect(tracks.last().locator('span')).toHaveCount(32);
 
+  const about = page.locator('#sobre');
+  await expect(about.getByRole('heading', { level: 2, name: 'Sobre' })).toBeVisible();
+  await expect(about.locator('.say')).toHaveText(
+    'Fullstack no papel, back-end por escolha. Construo APIs em C# e .NET, modelo domínios com DDD e ajudo sistemas legados a virarem microsserviços sem parar a operação.',
+  );
+  await expect(about.locator('.say .wd')).toHaveCount(27);
+  await expect(about.locator('.num')).toHaveText(['~6/semana', '8–40h', '50–100']);
+  await expect(about.locator('.clock')).toHaveText('--:--');
+  await expect(about.locator('.edu li')).toHaveCount(3);
+  await expect(about.locator('.how li')).toHaveCount(4);
+
   // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
   await page.evaluate(() =>
     Promise.all(

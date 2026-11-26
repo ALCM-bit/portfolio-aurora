@@ -2,6 +2,9 @@ import { LocalizedText, RichSegment, t } from './types';
 
 /* Seção Sobre: frase de abertura, cartão "Agora", métricas, relógio, formação e princípios. */
 
+/** Rótulo da seção. No Sobre ele é o próprio título (h2): a seção não tem título grande. */
+export const aboutEyebrow = t('Sobre');
+
 /** Trechos com emphasis: true saem em Fraunces itálico na cor --accent. */
 export const aboutStatement: readonly RichSegment[] = [
   { text: t('Fullstack no papel, ') },

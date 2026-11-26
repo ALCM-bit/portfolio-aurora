@@ -37,13 +37,28 @@ const SECTIONS = Object.fromEntries(
   Object.entries(ALL_SECTIONS).filter(([name]) => !wanted || wanted.includes(name)),
 );
 
+/** O protótipo baixa as fontes do Google Fonts; sem elas a comparação mede a fonte reserva. */
+const FAMILIES = ['Funnel Display', 'Funnel Sans', 'Fraunces', 'Martian Mono'];
+
 async function capture(page: Page, url: string): Promise<Capture> {
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  // O relógio muda com o tempo: fixa a mesma hora nas duas páginas.
+  const missing = await page.evaluate((families) => {
+    const loaded = new Set(
+      [...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/["']/g, '')),
+    );
+    return families.filter((family) => !loaded.has(family));
+  }, FAMILIES);
+  if (missing.length) throw new Error(`fontes sem carregar em ${url}: ${missing.join(', ')} (rede?)`);
+  // O relógio muda com o tempo: fixa a mesma hora nas duas páginas. Troca só os textos da hora e
+  // do minuto, para o <span> dos dois pontos manter o estilo do componente no build.
   await page.evaluate(() => {
     const clock = document.querySelector('.clock');
-    if (clock) clock.innerHTML = '12<span>:</span>00';
+    const texts = clock ? [...clock.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE) : [];
+    if (texts.length === 2) {
+      texts[0].textContent = '12';
+      texts[1].textContent = '00';
+    }
   });
   const boxes = await page.evaluate((selectors) => {
     const result: Record<string, { x: number; y: number; w: number; h: number } | null> = {};
