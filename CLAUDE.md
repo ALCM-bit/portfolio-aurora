@@ -9,11 +9,12 @@ e arquitetura (.NET, DDD, microsserviços, AWS). O design já está aprovado: `r
 A tarefa é transformar esse protótipo em um projeto Angular publicado na Vercel.
 
 ## Estado atual
-A fase 1.2 (o site, sem o formulário) está pronta e verificada na branch `feat/fase-1.2-site` e espera o
-Felipe aceitar. A verificação está em `docs/verificacao-fase-1.2.md`. O git é só local: não há remoto até o
-Felipe criar o repositório. O que falta da 1.2 depende dele: PDF do CV, domínio, selo do hero e analytics
-(`OPEN-QUESTIONS.md` #6, #1, #3 e #8). A fase 1.1 (domínio, DNS, contas, repositório) é trabalho de
-infraestrutura feito pelo Felipe fora do código. A próxima fase de código é a 1.3, o formulário de contato.
+A fase 1.2 (o site, sem o formulário) está na `main` desde 2026-11-26; a verificação está em
+`docs/verificacao-fase-1.2.md`. O git é só local: não há remoto até o Felipe criar o repositório.
+O que falta da 1.2 depende dele: PDF do CV, domínio, selo do hero e analytics (`OPEN-QUESTIONS.md` #6, #1,
+#3 e #8). Sem o PDF, o link do currículo fica quebrado no site publicado. A fase 1.1 (domínio, DNS, contas,
+repositório) é trabalho de infraestrutura feito pelo Felipe fora do código. A próxima fase de código é a 1.3,
+o formulário de contato, numa branch nova a partir da `main`.
 
 ## Leia antes de começar
 1. `docs/SPEC.md` — escopo, arquitetura, formulário de contato, DNS, SEO, CI/CD e critérios de aceite (§12).
