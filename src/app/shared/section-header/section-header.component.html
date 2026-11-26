@@ -1,0 +1,13 @@
+<header class="sec" appReveal="mask">
+  <span class="eyebrow">{{ heading().eyebrow | localize }}</span>
+  <h2>
+    <span>
+      @for (segment of heading().title; track $index) {
+        @if (segment.emphasis) {<em>{{ segment.text | localize }}</em>} @else {<ng-container>{{ segment.text | localize }}</ng-container>}
+      }
+    </span>
+  </h2>
+  @if (heading().intro; as intro) {
+    <p>{{ intro | localize }}</p>
+  }
+</header>

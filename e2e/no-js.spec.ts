@@ -33,6 +33,12 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(about.locator('.edu li')).toHaveCount(3);
   await expect(about.locator('.how li')).toHaveCount(4);
 
+  const xp = page.locator('#experiencia');
+  await expect(xp.getByRole('heading', { level: 2, name: 'Onde eu trabalhei' })).toBeVisible();
+  await expect(xp.locator('.co')).toHaveText(['MXM Sistemas', 'PGFN']);
+  await expect(xp.getByRole('button', { name: /MXM Sistemas/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(xp.getByText('Modernização de legado')).toBeVisible();
+
   // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
   await page.evaluate(() =>
     Promise.all(

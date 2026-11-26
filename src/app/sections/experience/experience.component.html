@@ -1,0 +1,32 @@
+<section class="sx" id="experiencia" appSpy="experiencia">
+  <div class="wrap">
+    <app-section-header [heading]="heading" />
+    <div class="xp">
+      @for (job of jobs; track job.id) {
+        <article class="job" [class.open]="job.open()" appReveal>
+          <button
+            class="job-h"
+            type="button"
+            [attr.aria-expanded]="job.open()"
+            [attr.aria-controls]="job.panelId"
+            (click)="job.open.set(!job.open())"
+          >
+            <span class="when">{{ job.when | localize }}</span>
+            <span class="co">{{ job.company }}</span>
+            <span class="ro">{{ job.role | localize }}</span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="job-b" [id]="job.panelId">
+            <div>
+              <ul>
+                @for (item of job.highlights; track $index) {
+                  <li><b>{{ item.title | localize }}</b><span>{{ item.text | localize }}</span></li>
+                }
+              </ul>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
