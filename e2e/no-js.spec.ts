@@ -11,6 +11,12 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(nav).toBeVisible();
   await expect(nav.getByRole('link')).toHaveText(['FM', 'Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato']);
 
+  await expect(page.getByRole('heading', { level: 1, name: 'Felipe Magalhães' })).toBeVisible();
+  await expect(page.locator('.hero .kicker')).toHaveText('Aberto a conversas · São Paulo');
+  await expect(page.locator('.hero .rot-in span')).toHaveCount(5);
+  await expect(page.locator('.hero .facts dd')).toHaveText(['MXM Sistemas', 'Arquitetura de Software · FIAP', '.NET · DDD · AWS']);
+  await expect(page.getByRole('link', { name: 'Rolar para a seção Sobre' })).toBeVisible();
+
   // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
   await page.evaluate(() =>
     Promise.all(

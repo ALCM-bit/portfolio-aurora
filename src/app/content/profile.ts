@@ -1,4 +1,4 @@
-import { t } from './types';
+import { LocalizedText, t } from './types';
 
 /** Quem é o Felipe: nome, frase do hero, fatos rápidos e links. */
 export const profile = {
@@ -7,8 +7,8 @@ export const profile = {
   initials: 'FM',
   location: t('São Paulo'),
   timezone: 'America/Sao_Paulo',
-  /** Selo do hero. Ver docs/OPEN-QUESTIONS.md: confirmar se fica. */
-  availability: t('Aberto a conversas · São Paulo'),
+  /** Selo do hero; `null` tira o selo. Ver docs/OPEN-QUESTIONS.md #3: confirmar se fica. */
+  availability: t('Aberto a conversas · São Paulo') as LocalizedText | null,
   headline: t('Back-end e arquitetura de software.'),
   /** Frase do hero: "Construo" + um destes finais, trocando em ciclo. */
   pitchLead: t('Construo'),
@@ -24,6 +24,11 @@ export const profile = {
     { label: t('Pós'), value: t('Arquitetura de Software · FIAP') },
     { label: t('Foco'), value: t('.NET · DDD · AWS') },
   ],
+  /** Selo circular do hero: texto que gira no círculo e nome do link para a seção Sobre. */
+  scrollBadge: {
+    text: t('role a página · conheça o trabalho · '),
+    label: t('Rolar para a seção Sobre'),
+  },
   languages: t('Português nativo · Inglês B1'),
   links: {
     /** Ver docs/OPEN-QUESTIONS.md: trocar pelo e-mail do domínio quando existir. */

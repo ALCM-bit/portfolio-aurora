@@ -1,0 +1,38 @@
+<section class="hero" appSpy>
+  <app-aurora-canvas />
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    @if (availability; as text) {
+      <p class="kicker"><i></i>{{ text | localize }}</p>
+    }
+    <h1 [attr.aria-label]="profile.name">
+      <span class="ln"><span>{{ name.first }}</span></span>
+      <span class="ln"><span><em>{{ name.rest }}</em></span></span>
+    </h1>
+    <div class="hero-foot">
+      <!-- Sem quebra de linha entre .lead, "Construo " e .rot: o espaço depois de "Construo" faz parte da frase. -->
+      <p class="pitch">
+        <span class="lead">{{ profile.headline | localize }}</span>{{ profile.pitchLead | localize }} <span class="rot" aria-hidden="true"><span class="rot-in">
+          @for (phrase of rotating; track $index) {
+            <span>{{ phrase | localize }}</span>
+          }
+        </span></span><span class="sr">{{ profile.pitchScreenReader | localize }}</span>
+      </p>
+      <dl class="facts">
+        @for (fact of profile.facts; track $index) {
+          <div>
+            <dt>{{ fact.label | localize }}</dt>
+            <dd>{{ fact.value | localize }}</dd>
+          </div>
+        }
+      </dl>
+      <a class="badge" href="#sobre" [attr.aria-label]="profile.scrollBadge.label | localize">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="bp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
+          <text><textPath href="#bp">{{ profile.scrollBadge.text | localize }}</textPath></text>
+        </svg>
+        <b aria-hidden="true">↓</b>
+      </a>
+    </div>
+  </div>
+</section>
