@@ -1,3 +1,4 @@
+import { profile } from './profile';
 import { t } from './types';
 
 /* Seção Contato e rodapé. O formulário (form) só aparece na fase 1.3. */
@@ -5,6 +6,11 @@ import { t } from './types';
 export const contact = {
   eyebrow: t('Contato'),
   title: [{ text: t('Vamos construir') }, { text: t('algo '), lineBreakBefore: true }, { text: t('sólido?'), emphasis: true }],
+  /** Links ao lado do e-mail, na ordem da página; abrem em outra aba. */
+  links: [
+    { label: 'LinkedIn', href: profile.links.linkedin },
+    { label: 'GitHub', href: profile.links.github },
+  ],
   copyButton: { idle: t('copiar e-mail'), done: t('copiado!'), fallback: t('selecionado') },
   /** Link para baixar o PDF de profile.links.cv. */
   cv: { label: t('Currículo (PDF)') },

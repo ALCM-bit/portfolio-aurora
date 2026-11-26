@@ -20,6 +20,7 @@
 .pj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .pj-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:var(--on);color:var(--bgc);border:1px solid var(--on);font-size:.8125rem;font-weight:600;text-decoration:none;transition:background .25s,color .25s,transform .35s var(--ease)}
 .pj-links a::after{content:"↗";transition:transform .35s var(--ease)}
+.pj-links a::after{content:"↗" / ""} /* seta decorativa: fora do nome acessível do link */
 .pj-links a:hover{background:transparent;color:var(--on)}
 .pj-links a:hover::after{transform:translate(2px,-2px)}
 .pj-links a.alt{background:transparent;color:var(--on);border:1px solid color-mix(in srgb,var(--on) 45%,transparent)}

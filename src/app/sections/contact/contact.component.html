@@ -1,0 +1,42 @@
+<section class="contact" id="contato" appSpy>
+  <div class="wrap">
+    <span class="eyebrow">{{ contact.eyebrow | localize }}</span>
+    <h2>
+      @for (segment of contact.title; track $index) {
+        @if (segment.lineBreakBefore) {<br />}
+        @if (segment.emphasis) {<em>{{ segment.text | localize }}</em>} @else {<ng-container>{{ segment.text | localize }}</ng-container>}
+      }
+    </h2>
+    @let feedback = state() === 'idle' ? null : contact.copyButton[state()];
+    <div class="c-row" appReveal>
+      <button class="mag" type="button" appMagnetic (click)="copy()">
+        <span>
+          @if (feedback) {
+            <ng-container>{{ feedback | localize }}</ng-container>
+          } @else {
+            @for (line of idleLines; track $index) {
+              @if (!$first) {<br />}
+              <ng-container>{{ line }}</ng-container>
+            }
+          }
+        </span>
+      </button>
+      <span class="sr" aria-live="polite">
+        @if (feedback) {<ng-container>{{ feedback | localize }}</ng-container>}
+      </span>
+      <div class="c-links">
+        <span class="mail" #mail>{{ profile.links.email }}</span>
+        @for (link of contact.links; track link.href) {
+          <a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
+        }
+        <a class="cv" [href]="profile.links.cv" download>{{ contact.cv.label | localize }}</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true" appReveal>{{ profile.name }}</div>
+    <div class="foot">
+      <span>{{ contact.footer.copyright | localize }}</span>
+      <span>{{ profile.languages | localize }}</span>
+      <a href="#topo">{{ contact.footer.backToTop | localize }}</a>
+    </div>
+  </div>
+</section>
