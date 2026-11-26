@@ -15,7 +15,7 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(page.locator('.hero .kicker')).toHaveText('Aberto a conversas · São Paulo');
   await expect(page.locator('.hero .rot-in span')).toHaveCount(5);
   await expect(page.locator('.hero .facts dd')).toHaveText(['MXM Sistemas', 'Arquitetura de Software · FIAP', '.NET · DDD · AWS']);
-  await expect(page.getByRole('link', { name: 'Rolar para a seção Sobre' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /ir para a seção Sobre$/ })).toBeVisible();
 
   const tracks = page.locator('.bands[aria-hidden="true"] .track');
   await expect(tracks).toHaveCount(2);

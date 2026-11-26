@@ -2,7 +2,7 @@
 :host{display:block}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mod{border:1px solid color-mix(in srgb,var(--on) 28%,transparent);border-radius:20px;padding:20px 18px;display:grid;gap:18px;animation:lit 6s linear var(--d) infinite}
-.mod small{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;color:color-mix(in srgb,var(--on) 80%,transparent)}
+.mod small{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;color:color-mix(in srgb,var(--on) var(--viz-text,80%),transparent)}
 .mod b{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2vw,1.4rem);letter-spacing:-.005em}
 .mod.paid{grid-column:span 2;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:14px 18px;border-style:dashed}
 .mod.paid b{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:0}

@@ -26,7 +26,7 @@
           </div>
         }
       </dl>
-      <a class="badge" href="#sobre" [attr.aria-label]="profile.scrollBadge.label | localize">
+      <a class="badge" href="#sobre" [attr.aria-label]="(profile.scrollBadge.text | localize) + (profile.scrollBadge.label | localize)">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="bp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
           <text><textPath href="#bp">{{ profile.scrollBadge.text | localize }}</textPath></text>

@@ -57,7 +57,8 @@ describe('Nav', () => {
       ['#stack', 'Stack', 'h'],
       ['#contato', 'Contato', 'cta'],
     ]);
-    expect(link('topo').getAttribute('aria-label')).toBe('Início');
+    // o nome acessível contém o texto visível (WCAG 2.5.3): quem navega por voz diz "FM"
+    expect(link('topo').getAttribute('aria-label')).toBe('FM, Início');
   });
 
   it('o botão de tema chama toggle()', () => {

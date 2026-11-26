@@ -19,7 +19,7 @@ export const nav: readonly NavItem[] = [
   { id: 'contato', label: t('Contato'), cta: true },
 ];
 
-/** Rótulos para leitores de tela (os mesmos do protótipo). */
+/** Rótulos para leitores de tela. O do logo vai depois das iniciais visíveis ("FM, Início"; WCAG 2.5.3). */
 export const navLabels = {
   landmark: t('Seções'),
   home: t('Início'),

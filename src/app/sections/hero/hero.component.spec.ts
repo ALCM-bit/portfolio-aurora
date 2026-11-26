@@ -64,12 +64,12 @@ describe('Hero', () => {
     expect(el.querySelector('.pitch .sr')?.textContent).toBe('APIs em C# e .NET, microsserviços e domínios com DDD');
   });
 
-  it('o selo giratório leva para #sobre, com nome acessível e o texto no círculo', async () => {
+  it('o selo giratório leva para #sobre; o nome acessível começa pelo texto do círculo (WCAG 2.5.3)', async () => {
     const el = await render();
     const badge = el.querySelector('a.badge')!;
     expect(badge.getAttribute('href')).toBe('#sobre');
-    expect(badge.getAttribute('aria-label')).toBe('Rolar para a seção Sobre');
     expect(badge.querySelector('textPath')?.textContent).toBe('role a página · conheça o trabalho · ');
+    expect(badge.getAttribute('aria-label')).toBe('role a página · conheça o trabalho · ir para a seção Sobre');
   });
 
   it('sem availability no conteúdo, o selo some', async () => {

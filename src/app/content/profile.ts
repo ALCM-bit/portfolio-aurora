@@ -27,7 +27,8 @@ export const profile = {
   /** Selo circular do hero: texto que gira no círculo e nome do link para a seção Sobre. */
   scrollBadge: {
     text: t('role a página · conheça o trabalho · '),
-    label: t('Rolar para a seção Sobre'),
+    /** Vem depois do texto do círculo no nome acessível: quem navega por voz lê o círculo (WCAG 2.5.3). */
+    label: t('ir para a seção Sobre'),
   },
   languages: t('Português nativo · Inglês B1'),
   links: {

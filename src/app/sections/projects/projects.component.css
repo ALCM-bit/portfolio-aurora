@@ -26,7 +26,9 @@
 .pj-links a.alt{background:transparent;color:var(--on);border:1px solid color-mix(in srgb,var(--on) 45%,transparent)}
 .pj-links a.alt:hover{background:var(--on);color:var(--bgc)}
 .viz{min-width:0;background:#0000001f;border-radius:26px;padding:clamp(16px,2.4vw,28px);display:grid;gap:14px}
-.viz figcaption{font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;color:color-mix(in srgb,var(--on) 80%,transparent);text-align:center}
+.viz figcaption{font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;color:color-mix(in srgb,var(--on) var(--viz-text,80%),transparent);text-align:center}
+/* WCAG AA: no painel do diagrama (12% mais escuro), --on a 80% fica em 3,8:1 sobre a orquídea; ali o texto miúdo vai a 100% (4,9:1). */
+.pj.orchid .viz{--viz-text:100%}
 figure{margin:0}
 @media (max-width:900px){.pj-in{grid-template-columns:minmax(0,1fr);border-radius:28px}.dec{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.viz{padding:14px 10px}}
