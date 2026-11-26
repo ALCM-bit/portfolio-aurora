@@ -1,10 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { CursorRing } from './shared/cursor-ring/cursor-ring.component';
+import { ScrollProgress } from './shared/scroll-progress/scroll-progress.component';
 
 @Component({
   selector: 'app-root',
-  styleUrl: './app.component.css',
+  imports: [ScrollProgress, CursorRing],
   templateUrl: './app.component.html',
 })
-export class App {
-  protected readonly title = signal('portfolio');
-}
+export class App {}

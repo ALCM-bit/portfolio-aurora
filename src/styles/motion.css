@@ -3,3 +3,6 @@
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Enquanto o reveal esconde o que está abaixo da dobra (um quadro, no navegador), nada transiciona. */
+html.reveal-setup *,html.reveal-setup *::before,html.reveal-setup *::after{transition:none!important}

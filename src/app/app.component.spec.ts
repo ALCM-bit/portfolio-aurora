@@ -2,23 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app.component';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
+  it('monta a barra de progresso, o anel do cursor e o main da página', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio');
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('app-scroll-progress')).not.toBeNull();
+    expect(root.querySelector('app-cursor-ring')).not.toBeNull();
+    expect(root.querySelector('main#topo')).not.toBeNull();
   });
 });
