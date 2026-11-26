@@ -1,0 +1,102 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# Portfólio Felipe Magalhães — tema Aurora
+
+Site de portfólio de uma página para Felipe Magalhães, desenvolvedor fullstack com foco em back-end
+e arquitetura (.NET, DDD, microsserviços, AWS). O design já está aprovado: `reference/aurora.html`.
+A tarefa é transformar esse protótipo em um projeto Angular publicado na Vercel.
+
+## Estado atual
+O repositório ainda é só o pacote de passagem: documentação + protótipo, sem `package.json`, sem scaffold
+e sem `git init`. `PROMPT-INICIAL.md` é a primeira mensagem do Felipe: começar pela fase 1.2 (o site, sem
+o formulário) e **mostrar um plano curto de pastas e componentes antes de codar**. A fase 1.1 (domínio, DNS,
+contas) é trabalho de infraestrutura feito pelo Felipe fora do código.
+Depois do scaffold, atualize a seção "Comandos" com os comandos reais (lint, teste único, e2e).
+
+## Leia antes de começar
+1. `docs/SPEC.md` — escopo, arquitetura, formulário de contato, DNS, SEO, CI/CD e critérios de aceite (§12).
+2. `docs/DESIGN.md` — tokens de cor, tipografia, seções (§4, na ordem da página) e o catálogo de 27 animações (§5).
+3. `docs/content.seed.ts` — todo o texto do site, já tipado. Vira `src/app/content/`.
+4. `docs/adr/` — por que Angular com prerender, função serverless e Resend.
+5. `docs/OPEN-QUESTIONS.md` — decisões que só o Felipe pode tomar. Pergunte antes de inventar.
+
+## Fonte da verdade
+- **Visual e comportamento:** `reference/aurora.html`. Abra no navegador e compare lado a lado.
+  Em caso de dúvida sobre cor, espaçamento ou animação, o HTML de referência manda (inclusive sobre o `DESIGN.md`).
+- **Texto:** `docs/content.seed.ts`, até ser migrado; depois, `src/app/content/`.
+  Não invente números, datas, cargos, empresas nem tecnologias.
+- **Arquitetura e requisitos:** `docs/SPEC.md`.
+- **Única divergência intencional do protótipo:** a seção de contato ganha o formulário (SPEC §6, DESIGN §4.8),
+  e o tema salva a escolha em `localStorage` (DESIGN §6). O resto fica igual ao protótipo.
+
+## Stack obrigatória
+- Angular na versão estável mais recente, componentes standalone, signals, sem NgModules.
+- `@angular/ssr` com prerender (`outputMode: "static"`). Nenhum servidor Node para a página.
+- Vercel (plano Hobby) para hospedagem e uma Vercel Function em `api/contact.ts`.
+- Resend para e-mail, Cloudflare Turnstile + honeypot contra spam, Upstash para limite por IP, `zod` para validação.
+- Fontes hospedadas no projeto com `@fontsource` (Funnel Display, Funnel Sans, Fraunces itálico, Martian Mono).
+  Não carregar Google Fonts em produção (LGPD e performance). O protótipo usa Google Fonts; não copie isso.
+- Vercel Web Analytics (sem cookies), salvo resposta diferente em `OPEN-QUESTIONS.md` #8.
+
+## Arquitetura (visão geral)
+A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vários arquivos:
+
+- **Conteúdo:** `docs/content.seed.ts` é dividido em `src/app/content/` (profile, about, career, projects, stack).
+  Todo texto visível é `LocalizedText = { pt; en? }` desde já, para a rota `/en` da fase 2. Componentes de seção
+  só leem desses arquivos; não há texto solto nos templates.
+- **Serviços em `core/` expõem signals:** `ThemeService` (`'dark' | 'light' | null` = sistema),
+  `MotionService` (`prefers-reduced-motion`), `ScrollService` (progresso, velocidade e posição).
+- **Um único laço de `requestAnimationFrame`** na página, dono do `ScrollService`: alimenta canvas da aurora,
+  faixas, cursor e deck empilhado. Pausa quando a área sai da tela e não liga com reduced motion.
+  Não crie outros listeners de scroll nem outros laços rAF.
+- **Diretivas reutilizáveis** (`reveal`, `count-up`, `spotlight`, `magnetic`) cobrem as animações 11–15, 18, 24 e 26.
+  A `RevealDirective` só esconde o que está abaixo da dobra, e só no navegador.
+- **Tema:** atributo `data-theme` no `<html>`; escuro é o padrão. Um script inline pequeno no `index.html`
+  aplica a escolha salva antes da primeira pintura (sem piscar). Trocar o tema também redesenha o canvas
+  e atualiza `<meta name="theme-color">`.
+- **Diagramas** (pipeline, órbita, módulos) são templates SVG Angular gerados a partir dos dados, com
+  `role="img"` e `aria-label`.
+- **Deck de projetos:** `position: sticky` e efeito de empilhar só com largura ≥ 901 px **e** altura ≥ 740 px.
+- **Contato (fase 1.3):** `shared/contact.schema.ts` é o schema `zod` único, importado pelo front e por
+  `api/contact.ts`. A ordem do processamento, os status HTTP (202/400/403/429/502) e os textos de cada estado
+  do front estão em SPEC §6. Honeypot preenchido responde 202 sem enviar. Logar só status e id da Resend.
+- **Ambientes:** `EMAIL_ENABLED=true` só em produção; preview responde 202 sem enviar. A única variável
+  pública no build do Angular é `NG_APP_TURNSTILE_SITE_KEY`; todas as outras (SPEC §10) ficam na função.
+
+## Regras
+- Nada de `window`, `document`, `localStorage`, `IntersectionObserver`, `matchMedia`, `requestAnimationFrame`,
+  `setInterval` (relógio) ou `canvas` fora de `afterNextRender` ou de um guard `isPlatformBrowser`.
+  O prerender roda sem navegador.
+- O HTML gerado pelo prerender precisa mostrar todo o conteúdo. Estados iniciais de animação
+  (opacity 0, translate) só são aplicados pelo JavaScript no navegador, e só em elementos abaixo da dobra.
+- Toda animação respeita `prefers-reduced-motion`: com ela ativa, a página aparece estática e completa
+  (inclusive canvas, `@keyframes` dos diagramas e o laço rAF).
+- Cores só por tokens CSS (`docs/DESIGN.md` §1). Os dois temas (escuro e claro) existem e o botão alterna entre eles.
+  Verde-mar puro (`--sea`) só em áreas grandes; texto pequeno verde usa `#0E6B4C`.
+- `letter-spacing` dos títulos em `-.005em`; valores mais negativos fazem letras da Funnel Display se tocarem.
+- Acessibilidade WCAG 2.1 AA: contraste, foco visível em `--accent2`, tudo operável por teclado,
+  `aria-label` nos diagramas, `aria-expanded`/`aria-controls` no acordeão, decorativos com `aria-hidden`.
+- Nenhum segredo no bundle do Angular. Chaves só em variáveis de ambiente da Vercel.
+  Verificação: procurar `re_` e `TURNSTILE_SECRET` dentro de `dist/`.
+- Nada de rolagem horizontal entre 360 px e 2560 px.
+- `DOMINIO` nos docs é um placeholder até `OPEN-QUESTIONS.md` #1 ser respondida; não invente um domínio.
+  O e-mail público continua `falcm-bit@outlook.com` até a #2.
+
+## Comandos (depois do scaffold)
+- `npm start` — desenvolvimento em `localhost:4200`
+- `npm run build` — build com prerender em `dist/`
+- `npm test` — testes unitários
+- `npx vercel dev` — roda a página e a função `api/contact` juntas
+
+O CI (SPEC §10) roda, nesta ordem: `npm ci` → lint + tipos → testes (componentes e `api/contact`) →
+build com prerender → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas,
+reduced motion) → Lighthouse CI (≥ 95 no celular nas quatro categorias) e axe.
+
+## Como trabalhar
+- Siga as fases de `docs/SPEC.md` §11 (1.1 fundação, 1.2 site, 1.3 contato). Não pule para a 1.3 antes da 1.2
+  estar aceita. Na 1.2, o contato fica só com e-mail e botão de copiar, como no protótipo.
+- Implemente as seções na ordem do `DESIGN.md` §4, uma por vez.
+- Ao terminar cada seção, compare com `reference/aurora.html` nas larguras 390, 768, 1280 e 1440 px, nos dois temas.
+- Registre decisões novas de arquitetura como ADR em `docs/adr/` (próximo número: 0004).
