@@ -1,12 +1,17 @@
 // Servidor estático mínimo para o HTML do prerender (dist/portfolio/browser).
 // Usado pelos testes e2e e pela comparação com o protótipo; não vai para produção.
-// Uso: node scripts/serve-dist.mjs   (PORT=4300 e DIST=dist/portfolio/browser por padrão)
+// Faz o que a Vercel faz e o dist não tem: aplica os cabeçalhos do vercel.json (inclusive o CSP)
+// e responde o script do Web Analytics, que lá vem da plataforma (aqui, um arquivo vazio).
+// Uso: node scripts/serve-dist.mjs   (PORT=4300, DIST=dist/portfolio/browser e VERCEL_CONFIG=vercel.json por padrão)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { headersFor, loadVercelConfig } from './vercel-headers.mjs';
 
 const root = resolve(process.env.DIST ?? 'dist/portfolio/browser');
 const port = Number(process.env.PORT ?? 4300);
+const vercel = loadVercelConfig();
+const ANALYTICS_SCRIPT = '/_vercel/insights/script.js';
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -38,18 +43,15 @@ async function resolveFile(urlPath) {
 }
 
 createServer(async (req, res) => {
-  const file = await resolveFile(req.url ?? '/');
-  if (!file) {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('404');
-    return;
-  }
-  const body = await readFile(file);
-  res.writeHead(200, {
-    'content-type': types[extname(file)] ?? 'application/octet-stream',
-    'cache-control': 'no-store',
-  });
-  res.end(req.method === 'HEAD' ? undefined : body);
+  const path = (req.url ?? '/').split('?')[0];
+  const send = (status, type, body) => {
+    res.writeHead(status, { ...headersFor(vercel, path), 'content-type': type, 'cache-control': 'no-store' });
+    res.end(req.method === 'HEAD' ? undefined : body);
+  };
+  if (path === ANALYTICS_SCRIPT) return send(200, types['.js'], '');
+  const file = await resolveFile(path);
+  if (!file) return send(404, types['.txt'], '404');
+  send(200, types[extname(file)] ?? 'application/octet-stream', await readFile(file));
 }).listen(port, () => {
   console.log(`dist em http://localhost:${port} (${root})`);
 });

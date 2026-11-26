@@ -13,3 +13,11 @@ export const seo = {
     'Felipe Magalhães, desenvolvedor fullstack com foco em back-end e arquitetura de software: APIs em C# e .NET, DDD, microsserviços e AWS. São Paulo.',
   ),
 };
+
+/** Imagem dos links compartilhados (Open Graph e Twitter Card), gerada por scripts/generate-images.mts. */
+export const shareImage = {
+  path: '/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: t('Felipe Magalhães, back-end e arquitetura de software, em letras grandes sobre a aurora púrpura e verde-mar do site.'),
+};

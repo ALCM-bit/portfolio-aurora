@@ -1,14 +1,13 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { injectMediaQuery } from './browser';
+import { THEME_COLORS, type Theme } from './theme-colors';
 
-export type Theme = 'dark' | 'light';
+export { THEME_COLORS, type Theme } from './theme-colors';
 
 /** Mesma chave usada pelo script inline do index.html. */
 export const THEME_STORAGE_KEY = 'aurora-theme';
 export const LIGHT_SCHEME_QUERY = '(prefers-color-scheme: light)';
-/** Valores de --bg em cada tema (docs/DESIGN.md §1), usados no <meta name="theme-color">. */
-export const THEME_COLORS: Record<Theme, string> = { dark: '#170A18', light: '#FBDAF7' };
 
 function readChoice(doc: Document): Theme | null {
   const value = doc.documentElement.getAttribute('data-theme');

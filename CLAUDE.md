@@ -99,4 +99,4 @@ reduced motion) → Lighthouse CI (≥ 95 no celular nas quatro categorias) e ax
   estar aceita. Na 1.2, o contato fica só com e-mail e botão de copiar, como no protótipo.
 - Implemente as seções na ordem do `DESIGN.md` §4, uma por vez.
 - Ao terminar cada seção, compare com `reference/aurora.html` nas larguras 390, 768, 1280 e 1440 px, nos dois temas.
-- Registre decisões novas de arquitetura como ADR em `docs/adr/` (próximo número: 0004).
+- Registre decisões novas de arquitetura como ADR em `docs/adr/` (próximo número: 0006).

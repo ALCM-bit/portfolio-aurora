@@ -1,4 +1,4 @@
-import { THEME_COLORS, type Theme } from '../../core/theme.service';
+import { THEME_COLORS, type Theme } from '../../core/theme-colors';
 
 /** Tamanho real do canvas; o CSS estica para o hero inteiro. */
 export const AURORA_WIDTH = 160;

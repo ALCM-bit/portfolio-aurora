@@ -1,0 +1,103 @@
+import { TestBed } from '@angular/core/testing';
+import { profile, seo, shareImage, siteUrl } from '../content';
+import { SITE_URL, SeoService } from './seo.service';
+
+describe('SeoService', () => {
+  afterEach(() => {
+    document.head
+      .querySelectorAll('meta[name], meta[property], link[rel="canonical"], script[type="application/ld+json"]')
+      .forEach((el) => el.remove());
+    TestBed.resetTestingModule();
+  });
+
+  function apply(origin?: string): SeoService {
+    if (origin) TestBed.configureTestingModule({ providers: [{ provide: SITE_URL, useValue: origin }] });
+    const service = TestBed.inject(SeoService);
+    service.apply();
+    return service;
+  }
+  const head = () => document.head;
+  const canonical = () => head().querySelector('link[rel="canonical"]')?.getAttribute('href');
+  const content = (selector: string) => head().querySelector(selector)?.getAttribute('content');
+  /** { 'og:title': '…', … } com as metas cujo atributo `attr` começa por `prefix`. */
+  const metas = (attr: 'name' | 'property', prefix: string) =>
+    Object.fromEntries(
+      [...head().querySelectorAll(`meta[${attr}^="${prefix}"]`)].map((m) => [m.getAttribute(attr), m.getAttribute('content')]),
+    );
+  const jsonLd = () => JSON.parse(head().querySelector('script[type="application/ld+json"]')!.textContent!);
+
+  it('escreve o título e a descrição de content/site.ts', () => {
+    apply('https://site.test');
+    expect(document.title).toBe(seo.title.pt);
+    expect(content('meta[name="description"]')).toBe(seo.description.pt);
+  });
+
+  it('o canonical é a raiz do endereço público', () => {
+    apply('https://site.test');
+    expect(canonical()).toBe('https://site.test/');
+  });
+
+  it('sem endereço configurado, usa o provisório de content/site.ts', () => {
+    apply();
+    expect(canonical()).toBe(`${siteUrl}/`);
+  });
+
+  it('Open Graph e Twitter Card levam o título, a descrição e a imagem de compartilhamento', () => {
+    apply('https://site.test');
+    expect(metas('property', 'og:')).toEqual({
+      'og:type': 'website',
+      'og:locale': 'pt_BR',
+      'og:site_name': 'Felipe Magalhães',
+      'og:url': 'https://site.test/',
+      'og:title': seo.title.pt,
+      'og:description': seo.description.pt,
+      'og:image': 'https://site.test/og-image.png',
+      'og:image:type': 'image/png',
+      'og:image:width': '1200',
+      'og:image:height': '630',
+      'og:image:alt': shareImage.alt.pt,
+    });
+    expect(metas('name', 'twitter:')).toEqual({
+      'twitter:card': 'summary_large_image',
+      'twitter:title': seo.title.pt,
+      'twitter:description': seo.description.pt,
+      'twitter:image': 'https://site.test/og-image.png',
+      'twitter:image:alt': shareImage.alt.pt,
+    });
+  });
+
+  it('JSON-LD Person com nome, cargo e empresa atuais, contato, perfis e o que ele conhece', () => {
+    apply('https://site.test');
+    expect(jsonLd()).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Felipe Magalhães',
+      url: 'https://site.test/',
+      jobTitle: 'Full Stack Developer Júnior',
+      worksFor: { '@type': 'Organization', name: 'MXM Sistemas' },
+      email: profile.links.email,
+      sameAs: [profile.links.linkedin, profile.links.github],
+      knowsAbout: [
+        'C#', '.NET', 'SQL', 'Oracle', 'MongoDB',
+        'Microsserviços', 'DDD', 'Docker', 'AWS',
+        'Angular', 'TypeScript', 'HTML', 'CSS', 'JavaScript',
+      ],
+    });
+  });
+
+  it('o JSON-LD escapa "<", para nenhum valor fechar o <script> no HTML do prerender', () => {
+    apply('https://site.test/</script><script>alert(1)</script>');
+    const text = head().querySelector('script[type="application/ld+json"]')!.textContent!;
+    expect(text).not.toContain('<');
+    expect(jsonLd().url).toBe('https://site.test/</script><script>alert(1)</script>/');
+  });
+
+  it('chamar de novo atualiza as tags sem duplicar', () => {
+    const service = apply('https://site.test');
+    service.apply();
+    expect(head().querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+    expect(head().querySelectorAll('script[type="application/ld+json"]')).toHaveLength(1);
+    expect(head().querySelectorAll('meta[property="og:title"]')).toHaveLength(1);
+    expect(head().querySelectorAll('meta[name="description"]')).toHaveLength(1);
+  });
+});

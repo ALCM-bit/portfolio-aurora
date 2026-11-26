@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, afterNextRender } from '@angular/core';
+import { inject as injectAnalytics } from '@vercel/analytics';
 import { About } from './sections/about/about.component';
 import { Bands } from './sections/bands/bands.component';
 import { Experience } from './sections/experience/experience.component';
@@ -15,4 +16,10 @@ import { ScrollProgress } from './shared/scroll-progress/scroll-progress.compone
   imports: [ScrollProgress, CursorRing, Nav, Hero, Bands, About, Experience, Projects, Stack, Contact],
   templateUrl: './app.component.html',
 })
-export class App {}
+export class App {
+  constructor() {
+    // Vercel Web Analytics (sem cookies): só no navegador, depois da primeira pintura.
+    // Em produção carrega /_vercel/insights/script.js; em ng serve e nos testes, o script de depuração.
+    afterNextRender(() => injectAnalytics());
+  }
+}

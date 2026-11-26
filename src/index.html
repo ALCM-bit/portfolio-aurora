@@ -11,7 +11,10 @@
   <script>(function(){try{var t=localStorage.getItem('aurora-theme');if(t!=='dark'&&t!=='light')return;document.documentElement.setAttribute('data-theme',t);var c=t==='light'?'#FBDAF7':'#170A18',m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].setAttribute('content',c)}catch(e){}})()</script>
   <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Ícones gerados por scripts/generate-images.mts: SVG nos navegadores atuais, ICO 32×32 nos antigos. -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
   <app-root></app-root>
