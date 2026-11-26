@@ -1,11 +1,13 @@
 // Servidor estático mínimo para o HTML do prerender (dist/portfolio/browser).
 // Usado pelos testes e2e e pela comparação com o protótipo; não vai para produção.
-// Faz o que a Vercel faz e o dist não tem: aplica os cabeçalhos do vercel.json (inclusive o CSP)
-// e responde o script do Web Analytics, que lá vem da plataforma (aqui, um arquivo vazio).
+// Faz o que a Vercel faz e o dist não tem: aplica os cabeçalhos do vercel.json (inclusive o CSP),
+// comprime o que é texto (brotli, senão gzip, conforme o Accept-Encoding; o Lighthouse mede o tamanho
+// transferido) e responde o script do Web Analytics, que lá vem da plataforma (aqui, um arquivo vazio).
 // Uso: node scripts/serve-dist.mjs   (PORT=4300, DIST=dist/portfolio/browser e VERCEL_CONFIG=vercel.json por padrão)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { headersFor, loadVercelConfig } from './vercel-headers.mjs';
 
 const root = resolve(process.env.DIST ?? 'dist/portfolio/browser');
@@ -29,6 +31,18 @@ const types = {
   '.webmanifest': 'application/manifest+json',
 };
 
+const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg\+xml)/;
+
+/** Corpo comprimido como a Vercel entregaria. Brotli no nível 5, o de compressão na hora: não melhora a medição. */
+function encode(acceptEncoding, type, body) {
+  if (!COMPRESSIBLE.test(type)) return { body };
+  if (/\bbr\b/.test(acceptEncoding)) {
+    return { encoding: 'br', body: brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) };
+  }
+  if (/\bgzip\b/.test(acceptEncoding)) return { encoding: 'gzip', body: gzipSync(body) };
+  return { body };
+}
+
 async function resolveFile(urlPath) {
   const decoded = decodeURIComponent(urlPath.split('?')[0]);
   const file = normalize(join(root, decoded));
@@ -45,8 +59,15 @@ async function resolveFile(urlPath) {
 createServer(async (req, res) => {
   const path = (req.url ?? '/').split('?')[0];
   const send = (status, type, body) => {
-    res.writeHead(status, { ...headersFor(vercel, path), 'content-type': type, 'cache-control': 'no-store' });
-    res.end(req.method === 'HEAD' ? undefined : body);
+    const encoded = encode(req.headers['accept-encoding'] ?? '', type, body);
+    res.writeHead(status, {
+      ...headersFor(vercel, path),
+      'content-type': type,
+      'cache-control': 'no-store',
+      ...(COMPRESSIBLE.test(type) && { vary: 'accept-encoding' }),
+      ...(encoded.encoding && { 'content-encoding': encoded.encoding }),
+    });
+    res.end(req.method === 'HEAD' ? undefined : encoded.body);
   };
   if (path === ANALYTICS_SCRIPT) return send(200, types['.js'], '');
   const file = await resolveFile(path);

@@ -12,7 +12,8 @@
     "test:watch": "ng test",
     "e2e": "playwright test --project=e2e",
     "parity": "playwright test --project=parity",
-    "typecheck:e2e": "tsc -p e2e/tsconfig.json"
+    "typecheck:e2e": "tsc -p e2e/tsconfig.json",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
@@ -37,6 +38,7 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.65.1",
     "@types/fontkit": "^2.0.9",
     "@types/node": "^22.12.0",
@@ -44,6 +46,7 @@
     "esbuild": "^0.28.2",
     "fontkit": "^3.0.0",
     "jsdom": "^31.0.0",
+    "lighthouse": "^13.6.0",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.8.1",

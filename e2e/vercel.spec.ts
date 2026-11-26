@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test as base, type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
@@ -30,6 +31,17 @@ async function recordViolations(page: Page): Promise<() => Promise<string[]>> {
   });
   return () => page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations);
 }
+
+base('como a Vercel, o servidor comprime texto com brotli (ou gzip) e deixa os binários como estão', async ({ request }) => {
+  const get = (path: string, encoding: string) => request.get(path, { headers: { 'accept-encoding': encoding } });
+  const brotli = await get('/', 'br');
+  expect(brotli.headers()['content-encoding']).toBe('br');
+  expect(brotli.headers()['vary']).toBe('accept-encoding');
+  expect(await brotli.text()).toBe(readFileSync('dist/portfolio/browser/index.html', 'utf8'));
+  expect((await get('/', 'gzip')).headers()['content-encoding']).toBe('gzip');
+  expect((await get('/', 'identity')).headers()['content-encoding']).toBeUndefined();
+  expect((await get('/og-image.png', 'br')).headers()['content-encoding']).toBeUndefined();
+});
 
 base('a página e os arquivos saem com os cabeçalhos de segurança', async ({ request }) => {
   for (const path of ['/', '/robots.txt', '/og-image.png']) {
@@ -95,4 +107,13 @@ test('o Web Analytics da Vercel entra uma vez, pelo navegador', async ({ page })
   await page.goto('/');
   expect((await (await request).response())?.status()).toBe(200);
   await expect(page.locator(`script[src="${ANALYTICS}"]`)).toHaveCount(1);
+});
+
+test('a página não grava cookie ao carregar, trocar o tema ou rolar até o fim (SPEC §12)', async ({ page, context }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: TOGGLE }).click();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator('#contato h2')).toBeInViewport();
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => document.cookie)).toBe('');
 });
