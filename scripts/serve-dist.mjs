@@ -1,5 +1,6 @@
 // Servidor estático mínimo para o HTML do prerender (dist/portfolio/browser).
-// Usado pelos testes e2e e pela comparação com o protótipo; não vai para produção.
+// Usado pelos testes e2e, pelo Lighthouse e pela comparação com o protótipo; não vai para produção.
+// Escuta só em 127.0.0.1: outra máquina da rede não alcança o servidor.
 // Faz o que a Vercel faz e o dist não tem: aplica os cabeçalhos do vercel.json (inclusive o CSP),
 // comprime o que é texto (brotli, senão gzip, conforme o Accept-Encoding; o Lighthouse mede o tamanho
 // transferido) e responde o script do Web Analytics, que lá vem da plataforma (aqui, um arquivo vazio).
@@ -12,6 +13,7 @@ import { headersFor, loadVercelConfig } from './vercel-headers.mjs';
 
 const root = resolve(process.env.DIST ?? 'dist/portfolio/browser');
 const port = Number(process.env.PORT ?? 4300);
+const HOST = '127.0.0.1';
 const vercel = loadVercelConfig();
 const ANALYTICS_SCRIPT = '/_vercel/insights/script.js';
 
@@ -43,13 +45,22 @@ function encode(acceptEncoding, type, body) {
   return { body };
 }
 
-async function resolveFile(urlPath) {
-  const decoded = decodeURIComponent(urlPath.split('?')[0]);
-  const file = normalize(join(root, decoded));
+/** O caminho do pedido decodificado, ou null se o %-encoding for inválido (o decodeURIComponent lança). */
+function decodePath(urlPath) {
+  try {
+    return decodeURIComponent(urlPath);
+  } catch {
+    return null;
+  }
+}
+
+/** O arquivo do dist para um caminho já decodificado; null se não existir ou se sair da pasta. */
+async function resolveFile(path) {
+  const file = normalize(join(root, path));
   if (file !== root && !file.startsWith(root + sep)) return null;
   try {
     const info = await stat(file);
-    if (info.isDirectory()) return resolveFile(join(decoded, 'index.html'));
+    if (info.isDirectory()) return resolveFile(join(path, 'index.html'));
     return file;
   } catch {
     return null;
@@ -70,9 +81,11 @@ createServer(async (req, res) => {
     res.end(req.method === 'HEAD' ? undefined : encoded.body);
   };
   if (path === ANALYTICS_SCRIPT) return send(200, types['.js'], '');
-  const file = await resolveFile(path);
+  const decoded = decodePath(path);
+  if (decoded === null) return send(400, types['.txt'], '400');
+  const file = await resolveFile(decoded);
   if (!file) return send(404, types['.txt'], '404');
   send(200, types[extname(file)] ?? 'application/octet-stream', await readFile(file));
-}).listen(port, () => {
+}).listen(port, HOST, () => {
   console.log(`dist em http://localhost:${port} (${root})`);
 });

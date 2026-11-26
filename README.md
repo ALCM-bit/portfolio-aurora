@@ -26,7 +26,8 @@ O `npm run build` também gera o `robots.txt` e o `sitemap.xml` e reprova o buil
 - aparecer algum segredo em `dist/`.
 
 O `serve:dist` aplica os cabeçalhos do `vercel.json` (inclusive o CSP), comprime como a Vercel e responde o
-script do Web Analytics com um arquivo vazio. No `npm start`, esses cabeçalhos não valem.
+script do Web Analytics com um arquivo vazio. Ele só atende esta máquina (127.0.0.1), não a rede local.
+No `npm start`, esses cabeçalhos não valem.
 
 ## Testar
 
