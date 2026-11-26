@@ -1,0 +1,31 @@
+/* Deck de projetos de reference/aurora.html; os diagramas têm o CSS deles em shared/*-diagram. */
+:host{display:block}
+/* Cor fixa de cada cartão (DESIGN §1): não muda com o tema. Os diagramas herdam --bgc, --on e --flash. */
+.pj.purple{--bgc:var(--purple);--on:#fff}
+.pj.celadon{--bgc:var(--celadon);--on:var(--deep)}
+.pj.orchid{--bgc:var(--orchid);--on:var(--deep);--flash:var(--rose)}
+.pj{margin-bottom:26px}
+.pj-in{border-radius:36px;background:var(--bgc);color:var(--on);padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;transform-origin:50% 0;will-change:transform;box-shadow:0 -24px 70px -30px color-mix(in srgb,var(--deep) 70%,transparent)}
+@media (min-width:901px) and (min-height:740px){.pj{position:sticky;top:calc(84px + var(--i) * 22px)}.pj-in{min-height:560px}}
+.pj .lb{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--on) 80%,transparent)}
+.pj h3{margin:14px 0 20px;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:.96;letter-spacing:-.005em}
+.pj h3 em{font-weight:300}
+.pj p{margin:0;color:color-mix(in srgb,var(--on) 90%,transparent);max-width:46ch}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:22px 0 0}
+.dec div{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--on) 24%,transparent);display:grid;gap:1px}
+.dec dt{font-size:.8125rem;color:color-mix(in srgb,var(--on) 80%,transparent)}
+.dec dd{margin:0;font-family:var(--mono);font-size:.75rem;font-weight:500}
+.chips{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-family:var(--mono);font-size:.625rem;letter-spacing:.04em;padding:5px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--on) 36%,transparent)}
+.pj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pj-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:var(--on);color:var(--bgc);border:1px solid var(--on);font-size:.8125rem;font-weight:600;text-decoration:none;transition:background .25s,color .25s,transform .35s var(--ease)}
+.pj-links a::after{content:"↗";transition:transform .35s var(--ease)}
+.pj-links a:hover{background:transparent;color:var(--on)}
+.pj-links a:hover::after{transform:translate(2px,-2px)}
+.pj-links a.alt{background:transparent;color:var(--on);border:1px solid color-mix(in srgb,var(--on) 45%,transparent)}
+.pj-links a.alt:hover{background:var(--on);color:var(--bgc)}
+.viz{min-width:0;background:#0000001f;border-radius:26px;padding:clamp(16px,2.4vw,28px);display:grid;gap:14px}
+.viz figcaption{font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;color:color-mix(in srgb,var(--on) 80%,transparent);text-align:center}
+figure{margin:0}
+@media (max-width:900px){.pj-in{grid-template-columns:minmax(0,1fr);border-radius:28px}.dec{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.viz{padding:14px 10px}}

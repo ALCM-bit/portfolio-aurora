@@ -1,0 +1,13 @@
+/* Órbita hexagonal de reference/aurora.html. --on e --bgc vêm do cartão do projeto. */
+:host{display:block}
+.orbit{position:relative;container-type:inline-size;aspect-ratio:1;width:min(100%,360px);margin:0 auto}
+.o-ring{position:absolute;inset:10%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--on) 45%,transparent);animation:spin 60s linear infinite}
+.o-ring.r2{inset:26%;border-style:solid;border-color:color-mix(in srgb,var(--on) 16%,transparent);animation:none}
+.o-core{position:absolute;inset:31%;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);background:var(--on);color:var(--bgc);display:grid;place-content:center;text-align:center;font-family:var(--display);font-weight:800;font-size:8cqw;letter-spacing:-.005em;line-height:1;animation:breathe 4s ease-in-out infinite}
+.o-core small{display:block;font-family:var(--mono);font-weight:500;font-size:2.6cqw;letter-spacing:.1em;text-transform:uppercase;margin-top:1.4cqw}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.o-spin{position:absolute;inset:0;animation:spin 38s linear infinite}
+.sat{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(-40cqw) rotate(calc(-1 * var(--a)))}
+.sat b{position:absolute;left:0;top:0;translate:-50% -50%;animation:spinr 38s linear infinite;white-space:nowrap;font-family:var(--mono);font-weight:500;font-size:.6875rem;padding:7px 12px;border-radius:99px;background:var(--deep);color:var(--rose);border:1px solid color-mix(in srgb,var(--rose) 30%,transparent)}
+@keyframes spin{to{rotate:360deg}}
+@keyframes spinr{to{rotate:-360deg}}

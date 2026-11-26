@@ -1,0 +1,50 @@
+<section class="sx" id="projetos" appSpy="projetos">
+  <div class="wrap">
+    <app-section-header [heading]="heading" />
+    <div class="deck">
+      @for (project of projects; track project.slug) {
+        <article class="pj" #card [class]="project.theme" [style.--i]="$index" appReveal>
+          <div class="pj-in">
+            <div>
+              <span class="lb">{{ project.context | localize }}</span>
+              <h3>{{ project.title.plain }}<em>{{ project.title.emphasis }}</em></h3>
+              <p>{{ project.summary | localize }}</p>
+              @if (project.decisions; as decisions) {
+                <dl class="dec">
+                  @for (row of decisions; track $index) {
+                    <div><dt>{{ row.requirement | localize }}</dt><dd>{{ row.decision }}</dd></div>
+                  }
+                </dl>
+              }
+              <ul class="chips">
+                @for (tag of project.tags; track tag) {
+                  <li>{{ tag }}</li>
+                }
+              </ul>
+              <div class="pj-links">
+                @for (link of project.links; track link.url) {
+                  <a [href]="link.url" [class.alt]="!link.primary" target="_blank" rel="noopener">{{ link.label }}</a>
+                }
+              </div>
+            </div>
+            <figure class="viz">
+              @let diagram = project.diagram;
+              @switch (diagram.kind) {
+                @case ('pipeline') {
+                  <app-pipeline-diagram [diagram]="diagram" />
+                }
+                @case ('orbit') {
+                  <app-orbit-diagram [diagram]="diagram" />
+                }
+                @case ('modules') {
+                  <app-modules-diagram [diagram]="diagram" />
+                }
+              }
+              <figcaption>{{ diagram.caption | localize }}</figcaption>
+            </figure>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

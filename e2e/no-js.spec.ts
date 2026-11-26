@@ -39,6 +39,18 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(xp.getByRole('button', { name: /MXM Sistemas/ })).toHaveAttribute('aria-expanded', 'true');
   await expect(xp.getByText('Modernização de legado')).toBeVisible();
 
+  const pj = page.locator('#projetos');
+  await expect(pj.getByRole('heading', { level: 2, name: 'Trabalhos selecionados' })).toBeVisible();
+  await expect(pj.locator('h3')).toHaveText(['ProcessaVideo', 'SlimeGoals', 'Controle de pedidos']);
+  await expect(pj.locator('.pj')).toHaveClass([/purple/, /celadon/, /orchid/]);
+  expect(await pj.locator('.pj').evaluateAll((cards) => cards.map((card) => getComputedStyle(card).getPropertyValue('--i').trim()))).toEqual(['0', '1', '2']);
+  await expect(pj.getByRole('img')).toHaveCount(3);
+  await expect(pj.getByRole('img', { name: /^Caminho de um vídeo em sete etapas/ })).toBeVisible();
+  await expect(pj.getByRole('img', { name: /^Arquitetura hexagonal/ })).toBeVisible();
+  await expect(pj.getByRole('img', { name: /^Um pedido passa por quatro módulos/ })).toBeVisible();
+  await expect(pj.locator('.pipe .nd')).toHaveCount(7);
+  await expect(pj.locator('.pj-links a')).toHaveCount(6);
+
   // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
   await page.evaluate(() =>
     Promise.all(

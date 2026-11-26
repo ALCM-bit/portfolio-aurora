@@ -25,6 +25,8 @@ export type ModulesDiagram = {
   readonly kind: 'modules';
   readonly ariaLabel: LocalizedText;
   readonly caption: LocalizedText;
+  /** Rótulo de cada módulo no diagrama, seguido do número ("módulo 1"). */
+  readonly moduleLabel: LocalizedText;
   readonly modules: readonly LocalizedText[];
   readonly final: { readonly title: string; readonly status: LocalizedText };
 };
@@ -115,6 +117,7 @@ export const projects: readonly Project[] = [
       kind: 'modules',
       ariaLabel: t('Um pedido passa por quatro módulos: clientes, produtos, pedidos e checkout, e termina com a confirmação de pagamento'),
       caption: t('monólito modular · um pedido atravessa os quatro módulos'),
+      moduleLabel: t('módulo'),
       modules: [t('Clientes'), t('Produtos'), t('Pedidos'), t('Checkout')],
       final: { title: 'webhook Mercado Pago', status: t('pago ✓') },
     },
