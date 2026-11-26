@@ -9,11 +9,11 @@ e arquitetura (.NET, DDD, microsserviços, AWS). O design já está aprovado: `r
 A tarefa é transformar esse protótipo em um projeto Angular publicado na Vercel.
 
 ## Estado atual
-O repositório ainda é só o pacote de passagem: documentação + protótipo, sem `package.json`, sem scaffold
-e sem `git init`. `PROMPT-INICIAL.md` é a primeira mensagem do Felipe: começar pela fase 1.2 (o site, sem
-o formulário) e **mostrar um plano curto de pastas e componentes antes de codar**. A fase 1.1 (domínio, DNS,
-contas) é trabalho de infraestrutura feito pelo Felipe fora do código.
-Depois do scaffold, atualize a seção "Comandos" com os comandos reais (lint, teste único, e2e).
+A fase 1.2 (o site, sem o formulário) está pronta e verificada na branch `feat/fase-1.2-site` e espera o
+Felipe aceitar. A verificação está em `docs/verificacao-fase-1.2.md`. O git é só local: não há remoto até o
+Felipe criar o repositório. O que falta da 1.2 depende dele: PDF do CV, domínio, selo do hero e analytics
+(`OPEN-QUESTIONS.md` #6, #1, #3 e #8). A fase 1.1 (domínio, DNS, contas, repositório) é trabalho de
+infraestrutura feito pelo Felipe fora do código. A próxima fase de código é a 1.3, o formulário de contato.
 
 ## Leia antes de começar
 1. `docs/SPEC.md` — escopo, arquitetura, formulário de contato, DNS, SEO, CI/CD e critérios de aceite (§12).
@@ -84,11 +84,23 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
 - `DOMINIO` nos docs é um placeholder até `OPEN-QUESTIONS.md` #1 ser respondida; não invente um domínio.
   O e-mail público continua `falcm-bit@outlook.com` até a #2.
 
-## Comandos (depois do scaffold)
-- `npm start` — desenvolvimento em `localhost:4200`
-- `npm run build` — build com prerender em `dist/`
-- `npm test` — testes unitários
-- `npx vercel dev` — roda a página e a função `api/contact` juntas
+## Comandos
+Mais detalhes no `README.md`.
+- `npm start` — desenvolvimento em `localhost:4200`, sem os cabeçalhos do `vercel.json`
+- `npm run build` — prerender em `dist/portfolio/browser`, mais `robots.txt`, `sitemap.xml` e as checagens
+  de CSP e de segredos. Um `ng build` sozinho apaga o `robots.txt` e o `sitemap.xml`.
+- `npm run serve:dist` — serve o build na porta 4300 como a Vercel: cabeçalhos do `vercel.json` e compressão
+- `npm test` — unitários (Vitest); só alguns arquivos: `npm test -- --include 'src/app/sections/hero/*.spec.ts'`
+- `npm run e2e` — Playwright contra o build (rode `npm run build` antes); um arquivo:
+  `npx playwright test --project=e2e e2e/keyboard.spec.ts`; um teste: acrescente `-g 'trecho do nome'`
+- `npm run typecheck:e2e` — tipos dos testes e2e e dos scripts
+- `npm run parity` — compara com o protótipo em 390/768/1280/1440 × dois temas; imagens em `test-results/parity/`
+- `npm run lighthouse` — celular, mediana de 3 execuções; falha abaixo de 95 nas quatro categorias
+- `npm run images` — gera `og-image.png` e os favicons
+- Lint: ainda não configurado; entra junto com o CI
+- `npx vercel dev` — roda a página e a função `api/contact` juntas (fase 1.3)
+
+Verificação completa: `npm test && npm run build && npm run typecheck:e2e && npm run e2e`.
 
 O CI (SPEC §10) roda, nesta ordem: `npm ci` → lint + tipos → testes (componentes e `api/contact`) →
 build com prerender → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas,

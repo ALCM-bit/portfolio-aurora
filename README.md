@@ -1,19 +1,117 @@
-# Pacote de passagem — Portfólio Aurora
+# Portfólio Felipe Magalhães — tema Aurora
 
-Tudo o que foi decidido no chat de design, pronto para o Claude Code local.
+Site de uma página: Angular com prerender (HTML estático, sem servidor Node), publicado na Vercel.
+O visual segue o protótipo aprovado em `reference/aurora.html`.
+
+**Situação:** fase 1.2 (o site) pronta e verificada em `docs/verificacao-fase-1.2.md`. Nesta fase, o contato
+tem o e-mail e o botão de copiar; o formulário é a fase 1.3.
+
+## Requisitos
+
+- Node 24 (feito com a 24.19) e npm 11.
+- Os testes e2e, a paridade e o Lighthouse usam o Chromium do Playwright. Na primeira vez:
+  `npx playwright install chromium`.
+
+## Rodar
+
+```bash
+npm ci
+npm start              # desenvolvimento em http://localhost:4200
+npm run build          # build com prerender em dist/portfolio/browser
+npm run serve:dist     # serve o build em http://localhost:4300 como a Vercel serviria
+```
+
+O `npm run build` também gera o `robots.txt` e o `sitemap.xml` e reprova o build se:
+- um script inline não estiver liberado no CSP do `vercel.json` (o erro mostra o hash que falta);
+- aparecer algum segredo em `dist/`.
+
+O `serve:dist` aplica os cabeçalhos do `vercel.json` (inclusive o CSP), comprime como a Vercel e responde o
+script do Web Analytics com um arquivo vazio. No `npm start`, esses cabeçalhos não valem.
+
+## Testar
+
+```bash
+npm test                                                     # unitários (Vitest)
+npm test -- --include 'src/app/sections/hero/*.spec.ts'      # só alguns arquivos
+npm run build && npm run e2e                                 # e2e (Playwright) contra o build
+npx playwright test --project=e2e e2e/keyboard.spec.ts       # um arquivo e2e
+npx playwright test --project=e2e -g 'tema'                  # e2e pelo nome do teste
+npm run typecheck:e2e                                        # tipos dos testes e2e e dos scripts
+```
+
+O e2e sobe o `serve:dist` na porta 4300 sozinho. Se já houver um servidor nessa porta, ele é reaproveitado.
+O e2e testa o build: depois de mudar o código, rode `npm run build` de novo.
+
+A verificação completa, na ordem usada para fechar a fase:
+
+```bash
+npm test && npm run build && npm run typecheck:e2e && npm run e2e
+```
+
+Duas ferramentas de revisão rodam à parte:
+
+- **`npm run parity`** compara o build com o protótipo, seção por seção, em 390, 768, 1280 e 1440 px, nos dois
+  temas. Grava as imagens `[protótipo | build | diferença]` em `test-results/parity/`. Pode ser filtrada com
+  `PARITY_WIDTHS=390,1440`, `PARITY_THEMES=dark` e `PARITY_SECTIONS=hero`. Precisa de internet, porque o
+  protótipo carrega as fontes do Google.
+- **`npm run lighthouse`** mede o build no perfil de celular. Roda 3 vezes, gravando os relatórios em
+  `test-results/lighthouse/`, e falha se a mediana de desempenho, acessibilidade, boas práticas ou SEO ficar
+  abaixo de 95. Rode `npm run build` antes.
+
+Ainda não há lint configurado; ele entra junto com o CI (SPEC §10).
+
+## Editar
+
+- **Textos:** ficam em `src/app/content/`. Cada texto visível é `{ pt, en? }`, já pronto para a versão em inglês
+  da fase 2. Os componentes não têm texto solto.
+- **Imagens geradas:** o `og-image.png`, os favicons e o `apple-touch-icon.png` saem de `npm run images`.
+  Rode de novo se o nome ou as cores mudarem.
+- **Script inline:** ao mudar o script de tema em `src/index.html`, o hash dele no CSP do `vercel.json` muda
+  também. O `npm run build` falha e mostra o valor novo. O mesmo acontece se uma atualização do Angular mudar
+  os scripts que ele próprio põe na página (ADR 0005).
+
+## Publicar (Vercel)
+
+O `vercel.json` já define o comando de build, a pasta publicada e os cabeçalhos de segurança. Quando o
+repositório existir no GitHub (fase 1.1):
+
+1. Importe o repositório na Vercel (plano Hobby). Cada PR ganha um preview, que a Vercel marca com `noindex`.
+   O merge na `main` publica em produção.
+2. O endereço do site (canonical, `og:url`, sitemap) vem do ambiente do build, nesta ordem (ADR 0004):
+   - `SITE_URL`, se definida;
+   - o domínio de produção do projeto na Vercel;
+   - o marcador `https://DOMINIO`, só no build local.
+
+   Defina `SITE_URL` apenas se o canonical tiver de ser outro, como o `www`.
+3. No painel da Vercel:
+   - ligue o Web Analytics, que não usa cookies (`OPEN-QUESTIONS.md` #8);
+   - desligue a Vercel Toolbar nos previews, porque o CSP a bloqueia (ADR 0005).
+4. Configure o domínio quando ele estiver decidido (`OPEN-QUESTIONS.md` #1; DNS no Cloudflare, SPEC §7).
+
+As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na fase 1.3; a lista está no SPEC §10.
+
+## Estrutura
+
+| Pasta | O que tem |
+| --- | --- |
+| `src/app/content/` | Todo o texto do site, tipado |
+| `src/app/sections/` | Um componente por seção, na ordem da página |
+| `src/app/shared/` | Peças reusadas: canvas da aurora, diagramas, relógio |
+| `src/app/directives/` | Revelação, contagem, spotlight, magnético, scroll spy |
+| `src/app/core/` | Tema, reduced motion, o laço único de rolagem, SEO, endereço do site |
+| `src/styles/` | Tokens de cor, fontes e estilos globais |
+| `scripts/` | Checagens do build, servidor local, geração de imagens, Lighthouse |
+| `e2e/` | Testes Playwright e a ferramenta de paridade |
+
+## Documentação
 
 | Arquivo | Para quê |
 | --- | --- |
-| `CLAUDE.md` | Instruções do projeto. Fica na raiz do repositório; o Claude Code lê sozinho. |
-| `PROMPT-INICIAL.md` | A primeira mensagem para colar no Claude local. |
-| `docs/SPEC.md` | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite. |
-| `docs/DESIGN.md` | Cores dos dois temas, tipografia, seções e as 27 animações. |
-| `docs/content.seed.ts` | Todo o texto do site, tipado. |
-| `docs/OPEN-QUESTIONS.md` | Decisões pendentes. |
-| `docs/adr/` | Três decisões de arquitetura. |
-| `reference/aurora.html` | O protótipo aprovado. Abra no navegador. |
-
-## Como usar
-1. Crie a pasta (ou repositório) do projeto e copie todo o conteúdo deste pacote para a raiz dela.
-2. Abra o Claude Code nessa pasta.
-3. Cole o texto de `PROMPT-INICIAL.md`.
+| `docs/SPEC.md` | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
+| `docs/DESIGN.md` | Cores dos dois temas, tipografia, seções e as 27 animações |
+| `docs/OPEN-QUESTIONS.md` | Decisões que dependem do Felipe |
+| `docs/adr/` | Decisões de arquitetura (0001 a 0005) |
+| `docs/verificacao-fase-1.2.md` | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2 |
+| `reference/aurora.html` | O protótipo aprovado; abra no navegador |
+| `CLAUDE.md` | Instruções para o Claude Code neste repositório |
+| `PROMPT-INICIAL.md`, `docs/content.seed.ts` | Material da passagem do design (histórico) |
