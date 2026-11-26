@@ -8,7 +8,10 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "serve:dist": "node scripts/serve-dist.mjs",
-    "test:watch": "ng test"
+    "test:watch": "ng test",
+    "e2e": "playwright test --project=e2e",
+    "parity": "playwright test --project=parity",
+    "typecheck:e2e": "tsc -p e2e/tsconfig.json"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
@@ -32,8 +35,12 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^22.12.0",
+    "@types/pngjs": "^6.0.5",
     "jsdom": "^31.0.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"

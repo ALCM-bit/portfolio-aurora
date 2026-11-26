@@ -42,3 +42,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Testes e2e
+/test-results
+/playwright-report
+/blob-report

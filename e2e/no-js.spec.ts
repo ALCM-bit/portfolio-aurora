@@ -1,0 +1,26 @@
+import { test, expect } from './fixtures';
+
+test.use({ javaScriptEnabled: false });
+
+test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page).toHaveTitle('Felipe Magalhães · Back-end e Arquitetura de Software');
+
+  // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished),
+    ),
+  );
+  const invisible = await page.evaluate(() =>
+    [...document.querySelectorAll('main *')]
+      .filter((el) => !el.closest('[aria-hidden="true"]'))
+      .filter((el) => getComputedStyle(el).opacity === '0')
+      .map((el) => el.outerHTML.slice(0, 120)),
+  );
+  expect(invisible).toEqual([]);
+});
