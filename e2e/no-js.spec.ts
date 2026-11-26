@@ -51,6 +51,15 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(pj.locator('.pipe .nd')).toHaveCount(7);
   await expect(pj.locator('.pj-links a')).toHaveCount(6);
 
+  const st = page.locator('#stack');
+  await expect(st.getByRole('heading', { level: 2, name: 'Ferramentas do dia a dia' })).toBeVisible();
+  await expect(st.locator('h3')).toHaveText(['Back-end', 'Arquitetura e nuvem', 'Front-end']);
+  await expect(st.locator('.lvl li')).toHaveCount(14);
+  await expect(st.locator('.lvl li').first()).toHaveText('C#experiente');
+  expect(await st.locator('.lvl li').evaluateAll((items) => items.map((li) => getComputedStyle(li, '::before').transform))).toEqual(
+    Array(14).fill('none'),
+  );
+
   // Animações CSS de entrada (finitas) terminam sozinhas; espera por elas antes de medir.
   await page.evaluate(() =>
     Promise.all(

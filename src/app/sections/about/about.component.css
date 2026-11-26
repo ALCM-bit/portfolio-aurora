@@ -9,9 +9,6 @@ h2.eyebrow{margin:0;font-weight:inherit}
 .say.dim .wd.lit{opacity:1}
 /* ---------- bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
-.card{position:relative;isolation:isolate;overflow:hidden;min-width:0;border-radius:28px;background:var(--s1);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding:26px;display:grid;align-content:space-between;gap:20px}
-.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--orchid) 42%,transparent),transparent 62%);opacity:0;transition:opacity .45s}
-.card:hover::before{opacity:1}
 .card .lb{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .c-now{grid-column:span 5;grid-row:span 2;background:var(--purple);border-color:transparent;color:#fff;min-height:340px}
 .c-now::before{display:none}
@@ -55,4 +52,4 @@ h2.eyebrow{margin:0;font-weight:inherit}
 .how li:hover{padding-left:10px}
 .how li:hover i{transform:translateX(6px) rotate(-45deg)}
 @media (max-width:980px){.c-now{grid-column:span 12;grid-row:auto;min-height:260px}.c-m,.c-m.sm,.c-clock{grid-column:span 6}.c-edu,.c-how{grid-column:span 12}}
-@media (max-width:560px){.c-m,.c-m.sm,.c-clock{grid-column:span 12}.edu{grid-template-columns:minmax(0,1fr)}.edu::before,.edu::after{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.edu::after{transform-origin:top}.card.pre .edu::after{transform:scaleY(0)}.edu li{padding:0 0 0 32px}.card{padding:22px;border-radius:24px}}
+@media (max-width:560px){.c-m,.c-m.sm,.c-clock{grid-column:span 12}.edu{grid-template-columns:minmax(0,1fr)}.edu::before,.edu::after{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.edu::after{transform-origin:top}.card.pre .edu::after{transform:scaleY(0)}.edu li{padding:0 0 0 32px}}

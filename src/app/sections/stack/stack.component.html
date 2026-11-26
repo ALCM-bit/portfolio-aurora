@@ -1,0 +1,20 @@
+<section class="sx" id="stack" appSpy="stack">
+  <div class="wrap">
+    <app-section-header [heading]="heading" />
+    <div class="stack">
+      @for (column of columns; track $index) {
+        <article class="card" [class.side]="column.secondary" appReveal appSpotlight>
+          <div>
+            <h3>{{ column.name | localize }}</h3>
+            <p>{{ column.note | localize }}</p>
+          </div>
+          <ul class="lvl">
+            @for (skill of column.skills; track skill.name) {
+              <li [style.--p]="skill.width" [style.--dl]="skill.delay"><b>{{ skill.name }}</b><span>{{ skill.label | localize }}</span></li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+/* Stack de reference/aurora.html (lá montada por script; aqui sai pronta no prerender). O .card é global. */
+:host{display:block}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stack .card{align-content:start}
+.stack h3{margin:0;font-family:var(--display);font-weight:800;font-size:1.75rem;letter-spacing:-.005em;line-height:1}
+.stack h3 + p{margin:6px 0 0;font-size:.875rem;color:var(--ink2)}
+.lvl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lvl li{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;background:var(--bg)}
+.lvl li::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--p);background:var(--lvl);border-radius:14px;transform-origin:left;transition:transform 1.2s var(--ease) var(--dl,0s)}
+.card.pre .lvl li::before{transform:scaleX(0)}
+.lvl b{font-weight:600}
+.lvl span{font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.86}
+.stack .side .lvl li::before{background:var(--lvl2)}
+@media (max-width:900px){.stack{grid-template-columns:minmax(0,1fr)}}
