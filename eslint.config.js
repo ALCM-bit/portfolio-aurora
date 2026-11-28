@@ -51,7 +51,7 @@ module.exports = defineConfig([
   },
   // Testes e2e, scripts de build e configs: rodam no Node, fora do Angular.
   {
-    files: ['e2e/**/*.ts', 'scripts/**/*.{mjs,mts}', '*.config.ts', 'api/**/*.ts'],
+    files: ['e2e/**/*.ts', 'scripts/**/*.{mjs,mts}', '*.config.{ts,mjs}', 'api/**/*.ts'],
     extends: [eslint.configs.recommended, tseslint.configs.recommended, tseslint.configs.stylistic],
     languageOptions: {
       globals: { ...globals.node },

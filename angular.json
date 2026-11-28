@@ -124,7 +124,7 @@
               "src/**/*.html",
               "e2e/**/*.ts",
               "scripts/**/*.{mjs,mts}",
-              "*.config.ts",
+              "*.config.{ts,mjs}",
               "eslint.config.js"
             ]
           }

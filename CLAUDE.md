@@ -110,6 +110,7 @@ Mais detalhes no `README.md`.
 - `npm run format` / `npm run format:check` — Prettier; o protótipo em `reference/` fica de fora.
   Texto que precisa ficar colado nas tags (`<text>` do SVG, script de tema do `index.html`, que entra no CSP
   por hash) leva `<!-- prettier-ignore -->`
+- Pre-commit (Husky + lint-staged): `eslint --fix` e `prettier --write` nos arquivos em stage; erro bloqueia o commit
 - `npx vercel dev` — roda a página e a função `api/contact` juntas (fase 1.3)
 
 Verificação completa:

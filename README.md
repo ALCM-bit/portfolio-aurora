@@ -72,6 +72,15 @@ O Prettier não mexe em `reference/` (o protótipo). Nos templates, texto que pr
 (o `<text>` do SVG, por exemplo) leva `<!-- prettier-ignore -->`: quebrar a linha ali cria espaço no texto.
 O script inline de tema do `src/index.html` também leva, porque o CSP libera esse script pelo hash.
 
+### Hook de pre-commit
+
+O `npm install` (script `prepare`) liga o Husky, e cada `git commit` roda o lint-staged
+(`lint-staged.config.mjs`) só nos arquivos em stage: `eslint --fix` e `prettier --write`. O que eles corrigem
+sozinhos entra no commit; um erro que sobra (lint sem correção automática, arquivo que o Prettier não
+consegue ler) bloqueia o commit e mantém os arquivos como estavam.
+
+Para pular o hook numa emergência: `git commit -n`. No CI, use `HUSKY=0`.
+
 ## Editar
 
 - **Textos:** ficam em `src/app/content/`. Cada texto visível é `{ pt, en? }`, já pronto para a versão em inglês

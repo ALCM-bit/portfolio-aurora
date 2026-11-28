@@ -19,7 +19,8 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "lint": "ng lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
@@ -56,8 +57,10 @@
     "eslint-config-prettier": "^10.1.9",
     "fontkit": "^3.0.0",
     "globals": "^17.14.0",
+    "husky": "^9.1.7",
     "jsdom": "^31.0.0",
     "lighthouse": "^13.6.0",
+    "lint-staged": "^17.6.3",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.10.1",
