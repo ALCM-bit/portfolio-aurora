@@ -12,7 +12,8 @@ export default defineConfig({
   outputDir: 'test-results/playwright',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
-  reporter: [['list']],
+  // No CI, o reporter do GitHub anota as falhas no próprio PR.
+  reporter: process.env['CI'] ? [['github'], ['list']] : [['list']],
   use: {
     ...devices['Desktop Chrome'],
     baseURL: `http://localhost:${PORT}`,
