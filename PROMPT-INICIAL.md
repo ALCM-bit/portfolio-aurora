@@ -9,6 +9,7 @@ e `docs/OPEN-QUESTIONS.md`. Abra `reference/aurora.html` no navegador: ele é a 
 e de comportamento, e o resultado precisa ficar igual a ele.
 
 Comece pela fase 1.2 da spec (o site), sem o formulário de contato:
+
 1. Crie o projeto Angular (última versão estável, standalone, signals) com `@angular/ssr` e prerender estático.
 2. Monte os tokens de cor dos dois temas e as fontes via `@fontsource`.
 3. Implemente as seções na ordem do `DESIGN.md` §4, uma por vez, com o texto vindo de `src/app/content/`.

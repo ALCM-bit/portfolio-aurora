@@ -1,18 +1,92 @@
 /* Diagrama em serpentina de reference/aurora.html. --bgc e --on vêm do cartão do projeto. */
-:host{display:block}
-.pipe{display:block;width:100%;height:auto}
-.pipe .p-base{fill:none;stroke:color-mix(in srgb,var(--on) 30%,transparent);stroke-width:2}
-.pipe .p-run{fill:none;stroke:var(--on);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:60 1010;stroke-dashoffset:60;animation:run 6s linear infinite}
-@keyframes run{to{stroke-dashoffset:-940}}
-.pipe circle{fill:var(--bgc);stroke:var(--on);stroke-width:2}
-.pipe .nd circle{animation:hit 6s linear var(--d) infinite}
-@keyframes hit{0%{fill:var(--on)}14%,100%{fill:var(--bgc)}}
-.pipe text{fill:var(--on);font-family:var(--body);text-anchor:middle}
-.pipe .n{font-family:var(--mono);font-size:12px;font-weight:500}
-.pipe .nd .n{animation:hitn 6s linear var(--d) infinite}
-@keyframes hitn{0%{fill:var(--bgc)}14%,100%{fill:var(--on)}}
-.pipe .t{font-size:15px;font-weight:600}
-.pipe .s{font-family:var(--mono);font-size:9.5px;fill:color-mix(in srgb,var(--on) 86%,transparent)}
-.pipe .st{text-anchor:start}
-@media (max-width:560px){.pipe .s{display:none}.pipe .t{font-size:18px}}
-@media (prefers-reduced-motion:reduce){.pipe .p-run{display:none}}
+:host {
+  display: block;
+}
+.pipe {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pipe .p-base {
+  fill: none;
+  stroke: color-mix(in srgb, var(--on) 30%, transparent);
+  stroke-width: 2;
+}
+.pipe .p-run {
+  fill: none;
+  stroke: var(--on);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 60 1010;
+  stroke-dashoffset: 60;
+  animation: run 6s linear infinite;
+}
+@keyframes run {
+  to {
+    stroke-dashoffset: -940;
+  }
+}
+.pipe circle {
+  fill: var(--bgc);
+  stroke: var(--on);
+  stroke-width: 2;
+}
+.pipe .nd circle {
+  animation: hit 6s linear var(--d) infinite;
+}
+@keyframes hit {
+  0% {
+    fill: var(--on);
+  }
+  14%,
+  100% {
+    fill: var(--bgc);
+  }
+}
+.pipe text {
+  fill: var(--on);
+  font-family: var(--body);
+  text-anchor: middle;
+}
+.pipe .n {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+.pipe .nd .n {
+  animation: hitn 6s linear var(--d) infinite;
+}
+@keyframes hitn {
+  0% {
+    fill: var(--bgc);
+  }
+  14%,
+  100% {
+    fill: var(--on);
+  }
+}
+.pipe .t {
+  font-size: 15px;
+  font-weight: 600;
+}
+.pipe .s {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  fill: color-mix(in srgb, var(--on) 86%, transparent);
+}
+.pipe .st {
+  text-anchor: start;
+}
+@media (max-width: 560px) {
+  .pipe .s {
+    display: none;
+  }
+  .pipe .t {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipe .p-run {
+    display: none;
+  }
+}

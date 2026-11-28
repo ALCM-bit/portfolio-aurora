@@ -14,5 +14,9 @@ import { SectionHeader } from '../../shared/section-header/section-header.compon
 })
 export class Experience {
   protected readonly heading = experienceSection;
-  protected readonly jobs = jobs.map((job) => ({ ...job, panelId: `job-${job.id}`, open: signal(job.openByDefault) }));
+  protected readonly jobs = jobs.map((job) => ({
+    ...job,
+    panelId: `job-${job.id}`,
+    open: signal(job.openByDefault),
+  }));
 }

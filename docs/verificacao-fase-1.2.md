@@ -8,21 +8,21 @@ Para repetir: `npm test && npm run build && npm run typecheck:e2e && npm run e2e
 
 ## Critérios de aceite (SPEC §12)
 
-| Critério | Situação | Evidência |
-| --- | --- | --- |
-| Domínio com HTTPS; `www` redireciona | fase 1.1 | depende do domínio (`OPEN-QUESTIONS.md` #1) |
-| HTML de `/` sem JavaScript mostra todas as seções | ok | `e2e/no-js.spec.ts` |
-| Paridade visual em 390/768/1280/1440 × dois temas | ok, três diferenças explicadas | [Paridade](#paridade-com-o-protótipo) |
-| Tema: alterna, segue o sistema, guarda a escolha | ok | `e2e/theme.spec.ts` |
-| Animações do catálogo funcionam e somem com reduced motion | ok | `e2e/reduced-motion.spec.ts`, specs de cada seção, [inspeção com movimento](#com-movimento) |
-| Preview no LinkedIn e WhatsApp | tags ok; o preview real só com o site publicado | `e2e/seo.spec.ts`, `og-image.png` 1200×630 |
-| Lighthouse no celular ≥ 95 nas quatro categorias | ok: 99 · 96 · 100 · 100 | [Lighthouse](#lighthouse-no-celular) |
-| Sem rolagem horizontal | ok em 360, 390, 768, 1280, 1440, 1920 e 2560 px | `e2e/layout.spec.ts` |
-| Experiência, diagramas e botões só com teclado | ok | `e2e/keyboard.spec.ts`, `e2e/experience.spec.ts` |
-| E-mail do formulário, 429, honeypot, Turnstile, Email Routing, mail-tester | fase 1.3 | — |
-| securityheaders.com nota A; nenhum cookie | cabeçalhos e "nenhum cookie" ok aqui; a nota sai do site publicado | `vercel.json`, `e2e/vercel.spec.ts` |
-| O link do CV baixa o PDF | falta o PDF (`OPEN-QUESTIONS.md` #6) | `e2e/contact.spec.ts` pula o teste até o arquivo chegar |
-| README e ADRs | ok | `README.md`, `docs/adr/0001` a `0005` |
+| Critério                                                                   | Situação                                                           | Evidência                                                                                   |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Domínio com HTTPS; `www` redireciona                                       | fase 1.1                                                           | depende do domínio (`OPEN-QUESTIONS.md` #1)                                                 |
+| HTML de `/` sem JavaScript mostra todas as seções                          | ok                                                                 | `e2e/no-js.spec.ts`                                                                         |
+| Paridade visual em 390/768/1280/1440 × dois temas                          | ok, três diferenças explicadas                                     | [Paridade](#paridade-com-o-protótipo)                                                       |
+| Tema: alterna, segue o sistema, guarda a escolha                           | ok                                                                 | `e2e/theme.spec.ts`                                                                         |
+| Animações do catálogo funcionam e somem com reduced motion                 | ok                                                                 | `e2e/reduced-motion.spec.ts`, specs de cada seção, [inspeção com movimento](#com-movimento) |
+| Preview no LinkedIn e WhatsApp                                             | tags ok; o preview real só com o site publicado                    | `e2e/seo.spec.ts`, `og-image.png` 1200×630                                                  |
+| Lighthouse no celular ≥ 95 nas quatro categorias                           | ok: 99 · 96 · 100 · 100                                            | [Lighthouse](#lighthouse-no-celular)                                                        |
+| Sem rolagem horizontal                                                     | ok em 360, 390, 768, 1280, 1440, 1920 e 2560 px                    | `e2e/layout.spec.ts`                                                                        |
+| Experiência, diagramas e botões só com teclado                             | ok                                                                 | `e2e/keyboard.spec.ts`, `e2e/experience.spec.ts`                                            |
+| E-mail do formulário, 429, honeypot, Turnstile, Email Routing, mail-tester | fase 1.3                                                           | —                                                                                           |
+| securityheaders.com nota A; nenhum cookie                                  | cabeçalhos e "nenhum cookie" ok aqui; a nota sai do site publicado | `vercel.json`, `e2e/vercel.spec.ts`                                                         |
+| O link do CV baixa o PDF                                                   | falta o PDF (`OPEN-QUESTIONS.md` #6)                               | `e2e/contact.spec.ts` pula o teste até o arquivo chegar                                     |
+| README e ADRs                                                              | ok                                                                 | `README.md`, `docs/adr/0001` a `0005`                                                       |
 
 ## Testes
 
@@ -30,15 +30,15 @@ Para repetir: `npm test && npm run build && npm run typecheck:e2e && npm run e2e
 - e2e: 66 passam e 1 fica pulado (o download do CV).
 - Cada spec novo da fase foi conferido com uma quebra de propósito, depois desfeita:
 
-| Quebra | O que reprovou |
-| --- | --- |
-| Tirar o `animation:none` do reduced motion | "animações ao carregar" e "depois de rolar" |
-| Tirar o reduced motion do reveal e do Sobre | ".pre/.dim ao carregar" e "depois de rolar" |
+| Quebra                                                | O que reprovou                                      |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| Tirar o `animation:none` do reduced motion            | "animações ao carregar" e "depois de rolar"         |
+| Tirar o reduced motion do reveal e do Sobre           | ".pre/.dim ao carregar" e "depois de rolar"         |
 | Tirar o reduced motion do laço de quadros e da aurora | "requestAnimationFrame em 1 s parado" (62 chamadas) |
-| Tirar o contorno de `:focus-visible` | o contorno da 1ª parada de Tab, nos dois temas |
-| `tabindex="-1"` no botão de tema | a 7ª parada de Tab |
-| Tirar o `role="img"` da órbita | "os três diagramas são imagens" |
-| O botão de tema gravar um cookie | "a página não grava cookie" |
+| Tirar o contorno de `:focus-visible`                  | o contorno da 1ª parada de Tab, nos dois temas      |
+| `tabindex="-1"` no botão de tema                      | a 7ª parada de Tab                                  |
+| Tirar o `role="img"` da órbita                        | "os três diagramas são imagens"                     |
+| O botão de tema gravar um cookie                      | "a página não grava cookie"                         |
 
 ## Lighthouse no celular
 
@@ -46,18 +46,19 @@ Perfil padrão do Lighthouse: tela de 412×823, 4G lenta simulada (150 ms de RTT
 O `serve-dist` entrega o build com os cabeçalhos do `vercel.json` e com brotli, como a Vercel. Vale a mediana de
 3 execuções, como no Lighthouse CI.
 
-| Execução | Desempenho | Acessibilidade | Boas práticas | SEO | Navegação por agentes¹ |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 97 | 96 | 100 | 100 | 100 |
-| 2 | 99 | 96 | 100 | 100 | 100 |
-| 3 | 100 | 96 | 100 | 100 | 100 |
-| **Mediana** | **99** | **96** | **100** | **100** | 100 |
+| Execução    | Desempenho | Acessibilidade | Boas práticas | SEO     | Navegação por agentes¹ |
+| ----------- | ---------- | -------------- | ------------- | ------- | ---------------------- |
+| 1           | 97         | 96             | 100           | 100     | 100                    |
+| 2           | 99         | 96             | 100           | 100     | 100                    |
+| 3           | 100        | 96             | 100           | 100     | 100                    |
+| **Mediana** | **99**     | **96**         | **100**       | **100** | 100                    |
 
 ¹ Categoria nova do Lighthouse 13 ("Agentic Browsing"), fora do critério; o script mostra só como informação.
 
 Execução mediana: FCP 0,8 s · LCP 1,7 s · TBT 80 ms · CLS 0,021 · Speed Index 1,0 s.
 
 O que custou ponto:
+
 - **Desempenho:** LCP e TBT, os dois com nota 0,99. O elemento do LCP é a textura granulada do hero
   (`div.grain`, decorativa), que cobre a primeira tela.
 - **Acessibilidade:** `color-contrast`, só nas palavras da frase do Sobre que ainda não acenderam (opacidade .14,
@@ -74,6 +75,7 @@ o nível de compressão na hora. Os relatórios completos ficam em `test-results
 
 Regras WCAG 2.0 e 2.1, níveis A e AA, a 1280 px, nos dois temas, depois de rolar a página inteira: nenhuma
 violação. Três problemas encontrados nesta verificação, todos herdados do protótipo, foram corrigidos:
+
 - **Nome do logo:** passou de "Início" para "FM, Início". Quem navega por voz diz o que vê ("FM"), então o nome
   precisa conter o texto visível (WCAG 2.5.3).
 - **Nome do selo giratório:** pelo mesmo motivo, passou de "Rolar para a seção Sobre" para "role a página ·
@@ -100,12 +102,12 @@ esperando a revelação (`.pre`) nem palavra apagada (`.dim`); menos de 5 chamad
 `npm run parity`, com reduced motion, compara pixel a pixel cada seção. Quando há dois números, o primeiro é o
 tema escuro e o segundo o claro.
 
-| Seção | 390 px | 768 px | 1280 px | 1440 px |
-| --- | --- | --- | --- | --- |
-| Menu, hero, Sobre, Experiência, Stack | 0,00% | 0,00% | 0,00% | 0,00% |
-| Projetos | 0,04% | 0,02% | 0,02% | 0,01% |
-| Faixas | 4,35 / 4,41% | 4,32% | 4,52 / 4,63% | 3,95 / 4,02% |
-| Contato | 2,73 / 2,62% | 1,94 / 1,86% | 7,05 / 6,82% | 6,23 / 6,03% |
+| Seção                                 | 390 px       | 768 px       | 1280 px      | 1440 px      |
+| ------------------------------------- | ------------ | ------------ | ------------ | ------------ |
+| Menu, hero, Sobre, Experiência, Stack | 0,00%        | 0,00%        | 0,00%        | 0,00%        |
+| Projetos                              | 0,04%        | 0,02%        | 0,02%        | 0,01%        |
+| Faixas                                | 4,35 / 4,41% | 4,32%        | 4,52 / 4,63% | 3,95 / 4,02% |
+| Contato                               | 2,73 / 2,62% | 1,94 / 1,86% | 7,05 / 6,82% | 6,23 / 6,03% |
 
 - **Projetos:** é a correção de contraste do diagrama do cartão orquídea (acima).
 - **Faixas:** a segunda trilha começa em outro ponto. O protótipo mede a trilha antes de a fonte web chegar;

@@ -10,7 +10,9 @@
           </div>
           <ul class="lvl">
             @for (skill of column.skills; track skill.name) {
-              <li [style.--p]="skill.width" [style.--dl]="skill.delay"><b>{{ skill.name }}</b><span>{{ skill.label | localize }}</span></li>
+              <li [style.--p]="skill.width" [style.--dl]="skill.delay">
+                <b>{{ skill.name }}</b><span>{{ skill.label | localize }}</span>
+              </li>
             }
           </ul>
         </article>

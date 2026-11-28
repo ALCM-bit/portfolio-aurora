@@ -7,7 +7,9 @@ import { stubRects } from '../../testing/fake-rect';
 
 @Component({
   imports: [MagneticDirective],
-  template: `<button appMagnetic data-left="100" data-top="50" data-width="200" data-height="100"></button>`,
+  template: `<button appMagnetic data-left="100" data-top="50" data-width="200" data-height="100">
+    Enviar
+  </button>`,
 })
 class MagneticHost {}
 

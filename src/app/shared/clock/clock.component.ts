@@ -1,6 +1,9 @@
 import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
 
-export type ClockTime = { readonly h: string; readonly m: string };
+export interface ClockTime {
+  readonly h: string;
+  readonly m: string;
+}
 
 let format: Intl.DateTimeFormat | undefined;
 

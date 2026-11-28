@@ -9,6 +9,7 @@ e arquitetura (.NET, DDD, microsserviços, AWS). O design já está aprovado: `r
 A tarefa é transformar esse protótipo em um projeto Angular publicado na Vercel.
 
 ## Estado atual
+
 A fase 1.2 (o site, sem o formulário) está na `main` desde 2026-11-26; a verificação está em
 `docs/verificacao-fase-1.2.md`. O git é só local: não há remoto até o Felipe criar o repositório.
 O que falta da 1.2 depende dele: PDF do CV, domínio, selo do hero e analytics (`OPEN-QUESTIONS.md` #6, #1,
@@ -17,6 +18,7 @@ repositório) é trabalho de infraestrutura feito pelo Felipe fora do código. A
 o formulário de contato, numa branch nova a partir da `main`.
 
 ## Leia antes de começar
+
 1. `docs/SPEC.md` — escopo, arquitetura, formulário de contato, DNS, SEO, CI/CD e critérios de aceite (§12).
 2. `docs/DESIGN.md` — tokens de cor, tipografia, seções (§4, na ordem da página) e o catálogo de 27 animações (§5).
 3. `docs/content.seed.ts` — todo o texto do site, já tipado. Vira `src/app/content/`.
@@ -24,6 +26,7 @@ o formulário de contato, numa branch nova a partir da `main`.
 5. `docs/OPEN-QUESTIONS.md` — decisões que só o Felipe pode tomar. Pergunte antes de inventar.
 
 ## Fonte da verdade
+
 - **Visual e comportamento:** `reference/aurora.html`. Abra no navegador e compare lado a lado.
   Em caso de dúvida sobre cor, espaçamento ou animação, o HTML de referência manda (inclusive sobre o `DESIGN.md`).
 - **Texto:** `docs/content.seed.ts`, até ser migrado; depois, `src/app/content/`.
@@ -33,6 +36,7 @@ o formulário de contato, numa branch nova a partir da `main`.
   e o tema salva a escolha em `localStorage` (DESIGN §6). O resto fica igual ao protótipo.
 
 ## Stack obrigatória
+
 - Angular na versão estável mais recente, componentes standalone, signals, sem NgModules.
 - `@angular/ssr` com prerender (`outputMode: "static"`). Nenhum servidor Node para a página.
 - Vercel (plano Hobby) para hospedagem e uma Vercel Function em `api/contact.ts`.
@@ -42,6 +46,7 @@ o formulário de contato, numa branch nova a partir da `main`.
 - Vercel Web Analytics (sem cookies), salvo resposta diferente em `OPEN-QUESTIONS.md` #8.
 
 ## Arquitetura (visão geral)
+
 A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vários arquivos:
 
 - **Conteúdo:** `docs/content.seed.ts` é dividido em `src/app/content/` (profile, about, career, projects, stack).
@@ -67,6 +72,7 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
   pública no build do Angular é `NG_APP_TURNSTILE_SITE_KEY`; todas as outras (SPEC §10) ficam na função.
 
 ## Regras
+
 - Nada de `window`, `document`, `localStorage`, `IntersectionObserver`, `matchMedia`, `requestAnimationFrame`,
   `setInterval` (relógio) ou `canvas` fora de `afterNextRender` ou de um guard `isPlatformBrowser`.
   O prerender roda sem navegador.
@@ -86,7 +92,9 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
   O e-mail público continua `falcm-bit@outlook.com` até a #2.
 
 ## Comandos
+
 Mais detalhes no `README.md`.
+
 - `npm start` — desenvolvimento em `localhost:4200`, sem os cabeçalhos do `vercel.json`
 - `npm run build` — prerender em `dist/portfolio/browser`, mais `robots.txt`, `sitemap.xml` e as checagens
   de CSP e de segredos. Um `ng build` sozinho apaga o `robots.txt` e o `sitemap.xml`.
@@ -98,16 +106,21 @@ Mais detalhes no `README.md`.
 - `npm run parity` — compara com o protótipo em 390/768/1280/1440 × dois temas; imagens em `test-results/parity/`
 - `npm run lighthouse` — celular, mediana de 3 execuções; falha abaixo de 95 nas quatro categorias
 - `npm run images` — gera `og-image.png` e os favicons
-- Lint: ainda não configurado; entra junto com o CI
+- `npm run lint` — ESLint (angular-eslint) em `src/`, `e2e/`, `scripts/` e nos configs
+- `npm run format` / `npm run format:check` — Prettier; o protótipo em `reference/` fica de fora.
+  Texto que precisa ficar colado nas tags (`<text>` do SVG, script de tema do `index.html`, que entra no CSP
+  por hash) leva `<!-- prettier-ignore -->`
 - `npx vercel dev` — roda a página e a função `api/contact` juntas (fase 1.3)
 
-Verificação completa: `npm test && npm run build && npm run typecheck:e2e && npm run e2e`.
+Verificação completa:
+`npm run lint && npm run format:check && npm test && npm run build && npm run typecheck:e2e && npm run e2e`.
 
 O CI (SPEC §10) roda, nesta ordem: `npm ci` → lint + tipos → testes (componentes e `api/contact`) →
 build com prerender → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas,
 reduced motion) → Lighthouse CI (≥ 95 no celular nas quatro categorias) e axe.
 
 ## Como trabalhar
+
 - Siga as fases de `docs/SPEC.md` §11 (1.1 fundação, 1.2 site, 1.3 contato). Não pule para a 1.3 antes da 1.2
   estar aceita. Na 1.2, o contato fica só com e-mail e botão de copiar, como no protótipo.
 - Implemente as seções na ordem do `DESIGN.md` §4, uma por vez.

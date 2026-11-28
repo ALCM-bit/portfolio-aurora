@@ -1,26 +1,128 @@
 /* Regras globais de reference/aurora.html (esqueleto da página + base tipográfica). */
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0}
-img{max-width:100%}
-[hidden]{display:none!important}
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body {
+  margin: 0;
+}
+img {
+  max-width: 100%;
+}
+[hidden] {
+  display: none !important;
+}
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-main{overflow-x:clip}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:4px;border-radius:6px}
-::selection{background:var(--purple);color:#fff}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-em{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.02em}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent2)}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--bg);
+}
+main {
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+::selection {
+  background: var(--purple);
+  color: #fff;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent2);
+}
 /* Seções de conteúdo, do Sobre ao Contato. */
-section.sx > .wrap{padding-block:clamp(72px,10vw,130px)}
+section.sx > .wrap {
+  padding-block: clamp(72px, 10vw, 130px);
+}
 /* Cartão de conteúdo (bento do Sobre e colunas da Stack), com a luz que segue o ponteiro (--mx, --my). */
-.card{position:relative;isolation:isolate;overflow:hidden;min-width:0;border-radius:28px;background:var(--s1);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding:26px;display:grid;align-content:space-between;gap:20px}
-.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,-60%),color-mix(in srgb,var(--orchid) 42%,transparent),transparent 62%);opacity:0;transition:opacity .45s}
-.card:hover::before{opacity:1}
-@media (max-width:560px){.card{padding:22px;border-radius:24px}}
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 28px;
+  background: var(--s1);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  padding: 26px;
+  display: grid;
+  align-content: space-between;
+  gap: 20px;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, -60%),
+    color-mix(in srgb, var(--orchid) 42%, transparent),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.card:hover::before {
+  opacity: 1;
+}
+@media (max-width: 560px) {
+  .card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+}

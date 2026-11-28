@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app.component';
 
 /** Script que o @vercel/analytics coloca no <head> (data-sdkn="@vercel/analytics"). */
-const analyticsScripts = () => document.head.querySelectorAll('script[data-sdkn^="@vercel/analytics"]');
+const analyticsScripts = () =>
+  document.head.querySelectorAll('script[data-sdkn^="@vercel/analytics"]');
 
 describe('App', () => {
   afterEach(() => {

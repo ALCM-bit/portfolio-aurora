@@ -1,6 +1,6 @@
 import { LocalizedText, t } from './types';
 
-export type NavItem = {
+export interface NavItem {
   /** id da seção de destino. */
   readonly id: string;
   readonly label: LocalizedText;
@@ -8,7 +8,7 @@ export type NavItem = {
   readonly hideOnMobile?: boolean;
   /** Pílula invertida no fim do menu. */
   readonly cta?: boolean;
-};
+}
 
 /** Itens do menu, na ordem da página. `id` é o id da seção. */
 export const nav: readonly NavItem[] = [

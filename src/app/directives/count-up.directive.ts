@@ -36,19 +36,19 @@ export class CountUpDirective {
       write: (hide) => {
         if (!hide) return;
         this.progress.set(0);
-        let stopFrames = () => {};
+        let stopFrames: (() => void) | undefined;
         const stopWatching = inView.once(el, () => {
           let start: number | undefined;
           stopFrames = scroll.onFrame((t) => {
             start ??= t;
             const p = Math.min(1, (t - start) / 1300);
             this.progress.set(easeOutQuart(p));
-            if (p === 1) stopFrames();
+            if (p === 1) stopFrames?.();
           });
         });
         destroyRef.onDestroy(() => {
           stopWatching();
-          stopFrames();
+          stopFrames?.();
         });
       },
     });

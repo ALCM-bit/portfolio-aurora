@@ -32,7 +32,9 @@ describe('InViewService.watch', () => {
 
   it('sem IntersectionObserver, trata o elemento como visível', () => {
     const seen: boolean[] = [];
-    TestBed.inject(InViewService).watch(document.createElement('div'), (visible) => seen.push(visible));
+    TestBed.inject(InViewService).watch(document.createElement('div'), (visible) =>
+      seen.push(visible),
+    );
     expect(seen).toEqual([true]);
   });
 });

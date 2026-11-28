@@ -29,13 +29,21 @@ describe('Stack', () => {
     return fixture;
   }
   const host = (f: ComponentFixture<Stack>): HTMLElement => f.nativeElement;
-  const columns = (f: ComponentFixture<Stack>) => [...host(f).querySelectorAll<HTMLElement>('.stack > .card')];
+  const columns = (f: ComponentFixture<Stack>) => [
+    ...host(f).querySelectorAll<HTMLElement>('.stack > .card'),
+  ];
   const bars = (card: HTMLElement) => [...card.querySelectorAll<HTMLElement>(':scope > .lvl > li')];
-  const texts = (root: Element, selector: string) => [...root.querySelectorAll(selector)].map((el) => el.textContent);
+  const texts = (root: Element, selector: string) =>
+    [...root.querySelectorAll(selector)].map((el) => el.textContent);
 
   it('mostra o cabeçalho com a explicação dos níveis', async () => {
     const header = host(await render()).querySelector('header.sec')!;
-    expect([texts(header, '.eyebrow'), texts(header, 'h2'), texts(header, 'h2 em'), texts(header, 'p')]).toEqual([
+    expect([
+      texts(header, '.eyebrow'),
+      texts(header, 'h2'),
+      texts(header, 'h2 em'),
+      texts(header, 'p'),
+    ]).toEqual([
       ['Stack'],
       ['Ferramentas do dia a dia'],
       ['dia a dia'],
@@ -45,7 +53,9 @@ describe('Stack', () => {
 
   it('três colunas na ordem, com título e nota; só Front-end é secundária (.side)', async () => {
     const all = columns(await render());
-    expect(all.map((card) => [texts(card, ':scope > div > h3')[0], texts(card, ':scope > div > p')[0]])).toEqual([
+    expect(
+      all.map((card) => [texts(card, ':scope > div > h3')[0], texts(card, ':scope > div > p')[0]]),
+    ).toEqual([
       ['Back-end', 'onde passo a maior parte do tempo'],
       ['Arquitetura e nuvem', 'como as peças se encaixam'],
       ['Front-end', 'o bastante para entregar ponta a ponta'],
@@ -56,7 +66,11 @@ describe('Stack', () => {
   it('cada ferramenta mostra o nível em texto e a barra na largura do nível (34/67/100 %)', async () => {
     const all = columns(await render());
     const rows = all.map((card) =>
-      bars(card).map((li) => [li.querySelector('b')?.textContent, li.querySelector('span')?.textContent, li.style.getPropertyValue('--p')]),
+      bars(card).map((li) => [
+        li.querySelector('b')?.textContent,
+        li.querySelector('span')?.textContent,
+        li.style.getPropertyValue('--p'),
+      ]),
     );
     expect(rows).toEqual([
       [
@@ -93,10 +107,20 @@ describe('Stack', () => {
 
   it('abaixo da dobra, as colunas entram ao aparecer e o título sobe pela máscara', async () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 2000, bottom: 2100, left: 0, right: 100, width: 100, height: 100, x: 0, y: 2000, toJSON: () => ({}),
+      top: 2000,
+      bottom: 2100,
+      left: 0,
+      right: 100,
+      width: 100,
+      height: 100,
+      x: 0,
+      y: 2000,
+      toJSON: () => ({}),
     } as DOMRect);
     const f = await render();
-    expect(columns(f).map((card) => [card.classList.contains('rv'), card.classList.contains('pre')])).toEqual([
+    expect(
+      columns(f).map((card) => [card.classList.contains('rv'), card.classList.contains('pre')]),
+    ).toEqual([
       [true, true],
       [true, true],
       [true, true],
@@ -108,9 +132,15 @@ describe('Stack', () => {
     media = installFakeMatchMedia({ [FINE_POINTER_QUERY]: true });
     const f = await render();
     for (const card of columns(f)) {
-      card.dispatchEvent(new MouseEvent('pointermove', { clientX: 30, clientY: 40, bubbles: true }));
+      card.dispatchEvent(
+        new MouseEvent('pointermove', { clientX: 30, clientY: 40, bubbles: true }),
+      );
     }
-    expect(columns(f).map((card) => card.style.getPropertyValue('--mx'))).toEqual(['30px', '30px', '30px']);
+    expect(columns(f).map((card) => card.style.getPropertyValue('--mx'))).toEqual([
+      '30px',
+      '30px',
+      '30px',
+    ]);
   });
 
   it('é a seção "stack" do scroll spy', async () => {
@@ -126,8 +156,14 @@ describe('Stack', () => {
       TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
       const f = await render();
       expect(texts(host(f), '.lvl b')).toHaveLength(14);
-      expect(new Set(texts(host(f), '.lvl span'))).toEqual(new Set(['básico', 'competente', 'experiente']));
-      expect(columns(f).map((card) => card.classList.contains('pre'))).toEqual([false, false, false]);
+      expect(new Set(texts(host(f), '.lvl span'))).toEqual(
+        new Set(['básico', 'competente', 'experiente']),
+      );
+      expect(columns(f).map((card) => card.classList.contains('pre'))).toEqual([
+        false,
+        false,
+        false,
+      ]);
     } finally {
       delete server.ngServerMode;
     }

@@ -1,7 +1,10 @@
 import * as content from './index';
 import type { LocalizedText } from './types';
 
-type Found = { path: string; text: LocalizedText };
+interface Found {
+  path: string;
+  text: LocalizedText;
+}
 
 /** Percorre todo o conteúdo exportado e junta cada LocalizedText (objeto com `pt`). */
 function collectLocalized(value: unknown, path: string, out: Found[]): Found[] {
@@ -11,7 +14,8 @@ function collectLocalized(value: unknown, path: string, out: Found[]): Found[] {
     if ('pt' in value) {
       out.push({ path, text: value as LocalizedText });
     } else {
-      for (const [key, item] of Object.entries(value)) collectLocalized(item, `${path}.${key}`, out);
+      for (const [key, item] of Object.entries(value))
+        collectLocalized(item, `${path}.${key}`, out);
     }
   }
   return out;
@@ -30,7 +34,9 @@ describe('conteúdo', () => {
   });
 
   it('LocalizedText só tem as chaves pt e en', () => {
-    const odd = all.filter(({ text }) => Object.keys(text).some((key) => key !== 'pt' && key !== 'en'));
+    const odd = all.filter(({ text }) =>
+      Object.keys(text).some((key) => key !== 'pt' && key !== 'en'),
+    );
     expect(odd.map(({ path }) => path)).toEqual([]);
   });
 

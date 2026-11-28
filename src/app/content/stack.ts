@@ -9,7 +9,11 @@ export const skillLevelLabel: Record<SkillLevel, LocalizedText> = {
   experienced: t('experiente'),
 };
 /** Largura da barra de nível. */
-export const skillLevelWidth: Record<SkillLevel, string> = { basic: '34%', competent: '67%', experienced: '100%' };
+export const skillLevelWidth: Record<SkillLevel, string> = {
+  basic: '34%',
+  competent: '67%',
+  experienced: '100%',
+};
 
 export const stackSection: SectionHeading = {
   eyebrow: t('Stack'),
@@ -17,7 +21,12 @@ export const stackSection: SectionHeading = {
   intro: t('Os níveis são os do meu currículo: básico, competente e experiente.'),
 };
 
-export const stack: { name: LocalizedText; note: LocalizedText; secondary?: boolean; skills: { name: string; level: SkillLevel }[] }[] = [
+export const stack: {
+  name: LocalizedText;
+  note: LocalizedText;
+  secondary?: boolean;
+  skills: { name: string; level: SkillLevel }[];
+}[] = [
   {
     name: t('Back-end'),
     note: t('onde passo a maior parte do tempo'),

@@ -24,7 +24,9 @@ describe('Experience', () => {
     return fixture;
   }
   const host = (f: ComponentFixture<Experience>): HTMLElement => f.nativeElement;
-  const jobs = (f: ComponentFixture<Experience>) => [...host(f).querySelectorAll<HTMLElement>('.xp > .job')];
+  const jobs = (f: ComponentFixture<Experience>) => [
+    ...host(f).querySelectorAll<HTMLElement>('.xp > .job'),
+  ];
   const button = (job: HTMLElement) => job.querySelector<HTMLButtonElement>('button.job-h')!;
   const texts = (f: ComponentFixture<Experience>, selector: string) =>
     [...host(f).querySelectorAll(selector)].map((el) => el.textContent);
@@ -41,19 +43,31 @@ describe('Experience', () => {
     const controls = all.map((job) => button(job).getAttribute('aria-controls'));
     expect(all.map((job) => job.querySelector('.job-b')?.id)).toEqual(controls);
     expect(new Set(controls).size).toBe(2);
-    expect(all.map((job) => job.querySelector('.plus')?.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
+    expect(all.map((job) => job.querySelector('.plus')?.getAttribute('aria-hidden'))).toEqual([
+      'true',
+      'true',
+    ]);
   });
 
   it('o clique alterna aria-expanded e a classe open, um emprego de cada vez', async () => {
     const f = await render();
     const [mxm, pgfn] = jobs(f);
     await click(f, pgfn);
-    expect([pgfn.classList.contains('open'), button(pgfn).getAttribute('aria-expanded')]).toEqual([true, 'true']);
+    expect([pgfn.classList.contains('open'), button(pgfn).getAttribute('aria-expanded')]).toEqual([
+      true,
+      'true',
+    ]);
     expect(mxm.classList).toContain('open');
     await click(f, pgfn);
-    expect([pgfn.classList.contains('open'), button(pgfn).getAttribute('aria-expanded')]).toEqual([false, 'false']);
+    expect([pgfn.classList.contains('open'), button(pgfn).getAttribute('aria-expanded')]).toEqual([
+      false,
+      'false',
+    ]);
     await click(f, mxm);
-    expect([mxm.classList.contains('open'), button(mxm).getAttribute('aria-expanded')]).toEqual([false, 'false']);
+    expect([mxm.classList.contains('open'), button(mxm).getAttribute('aria-expanded')]).toEqual([
+      false,
+      'false',
+    ]);
   });
 
   it('no prerender, o título e o texto de todos os empregos estão no HTML, inclusive o fechado', async () => {
@@ -65,10 +79,17 @@ describe('Experience', () => {
       expect(texts(f, 'h2')).toEqual(['Onde eu trabalhei']);
       expect(texts(f, '.when')).toEqual(['ago 2023 — agora', 'nov 2021 — set 2023']);
       expect(texts(f, '.co')).toEqual(['MXM Sistemas', 'PGFN']);
-      expect(texts(f, '.ro')).toEqual(['Full Stack Developer Júnior', 'Software Developer · Procuradoria-Geral da Fazenda Nacional']);
+      expect(texts(f, '.ro')).toEqual([
+        'Full Stack Developer Júnior',
+        'Software Developer · Procuradoria-Geral da Fazenda Nacional',
+      ]);
       expect(texts(f, '.job-b li b')).toEqual([
-        'Modernização de legado', 'Sustentação crítica', 'Framework interna',
-        'Distribuição automática', 'Download seletivo', 'Sistema de ponto',
+        'Modernização de legado',
+        'Sustentação crítica',
+        'Framework interna',
+        'Distribuição automática',
+        'Download seletivo',
+        'Sistema de ponto',
       ]);
     } finally {
       delete server.ngServerMode;
@@ -77,10 +98,20 @@ describe('Experience', () => {
 
   it('abaixo da dobra, os empregos entram ao aparecer', async () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 2000, bottom: 2100, left: 0, right: 100, width: 100, height: 100, x: 0, y: 2000, toJSON: () => ({}),
+      top: 2000,
+      bottom: 2100,
+      left: 0,
+      right: 100,
+      width: 100,
+      height: 100,
+      x: 0,
+      y: 2000,
+      toJSON: () => ({}),
     } as DOMRect);
     const f = await render();
-    expect(jobs(f).map((job) => [job.classList.contains('rv'), job.classList.contains('pre')])).toEqual([
+    expect(
+      jobs(f).map((job) => [job.classList.contains('rv'), job.classList.contains('pre')]),
+    ).toEqual([
       [true, true],
       [true, true],
     ]);

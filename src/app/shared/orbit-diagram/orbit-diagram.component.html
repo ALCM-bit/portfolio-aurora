@@ -1,10 +1,13 @@
 <div class="orbit" role="img" [attr.aria-label]="diagram().ariaLabel | localize">
   <div class="o-ring"></div>
   <div class="o-ring r2"></div>
+  <!-- prettier-ignore -->
   <div class="o-core">{{ diagram().core.title }}<small>{{ diagram().core.sub | localize }}</small></div>
   <div class="o-spin">
     @for (adapter of diagram().adapters; track adapter) {
-      <span class="sat" [style.--a]="angles[$index]"><b>{{ adapter }}</b></span>
+      <span class="sat" [style.--a]="angles[$index]"
+        ><b>{{ adapter }}</b></span
+      >
     }
   </div>
 </div>

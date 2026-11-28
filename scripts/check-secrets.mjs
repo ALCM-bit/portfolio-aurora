@@ -42,7 +42,9 @@ if (scanned === 0) {
 if (findings.length) {
   console.error(`check-secrets: segredo ou nome de variável secreta em ${root}:`);
   for (const finding of findings) console.error(`  ${finding}`);
-  console.error('Chaves ficam só nas variáveis de ambiente da Vercel, lidas pela função em api/ (SPEC §10).');
+  console.error(
+    'Chaves ficam só nas variáveis de ambiente da Vercel, lidas pela função em api/ (SPEC §10).',
+  );
   process.exit(1);
 }
 console.log(`check-secrets: nenhum segredo nos ${scanned} arquivos de texto de ${root}`);

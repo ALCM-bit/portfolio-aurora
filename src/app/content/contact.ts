@@ -5,7 +5,11 @@ import { t } from './types';
 
 export const contact = {
   eyebrow: t('Contato'),
-  title: [{ text: t('Vamos construir') }, { text: t('algo '), lineBreakBefore: true }, { text: t('sólido?'), emphasis: true }],
+  title: [
+    { text: t('Vamos construir') },
+    { text: t('algo '), lineBreakBefore: true },
+    { text: t('sólido?'), emphasis: true },
+  ],
   /** Links ao lado do e-mail, na ordem da página; abrem em outra aba. */
   links: [
     { label: 'LinkedIn', href: profile.links.linkedin },

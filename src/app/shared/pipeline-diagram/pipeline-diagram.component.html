@@ -1,11 +1,19 @@
-<svg class="pipe" viewBox="0 0 400 340" role="img" [attr.aria-label]="diagram().ariaLabel | localize">
+<svg
+  class="pipe"
+  viewBox="0 0 400 340"
+  role="img"
+  [attr.aria-label]="diagram().ariaLabel | localize"
+>
   <path class="p-base" [attr.d]="path" />
   <path class="p-run" [attr.d]="path" />
   @for (node of nodes(); track node.n) {
     <g class="nd" [style.--d]="node.d">
       <circle [attr.cx]="node.x" [attr.cy]="node.y" r="15" />
       <text class="n" [attr.x]="node.x" [attr.y]="node.y + 4.5">{{ node.n }}</text>
+      <!-- Texto colado nas tags: quebrar a linha criaria espaço em volta do texto do SVG. -->
+      <!-- prettier-ignore -->
       <text class="t" [class.st]="node.start" [attr.x]="node.tx" [attr.y]="node.ty">{{ node.title | localize }}</text>
+      <!-- prettier-ignore -->
       <text class="s" [class.st]="node.start" [attr.x]="node.tx" [attr.y]="node.ty + 16">{{ node.service }}</text>
     </g>
   }

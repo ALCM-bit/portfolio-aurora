@@ -9,7 +9,10 @@ import { dirname, join } from 'node:path';
  * Cada caso monta um dist/ falso em test-results e roda o script como o build roda; sem navegador.
  */
 
-function run(script: string, env: Record<string, string> = {}): { status: number | null; output: string } {
+function run(
+  script: string,
+  env: Record<string, string> = {},
+): { status: number | null; output: string } {
   const result = spawnSync(process.execPath, [join('scripts', script)], {
     env: { ...process.env, ...env },
     encoding: 'utf8',
@@ -27,7 +30,8 @@ function files(name: string, entries: Record<string, string>): string {
   return root;
 }
 
-const sha256 = (code: string) => `'sha256-${createHash('sha256').update(code, 'utf8').digest('base64')}'`;
+const sha256 = (code: string) =>
+  `'sha256-${createHash('sha256').update(code, 'utf8').digest('base64')}'`;
 
 test.describe('check-secrets', () => {
   // Montada em partes, para o formato de chave não ficar literal no repositório.
@@ -40,7 +44,10 @@ test.describe('check-secrets', () => {
   });
 
   test('reprova uma chave da Resend e aponta o arquivo, sem mostrar a chave', () => {
-    const dist = files('dist', { 'browser/main-X1.js': `const k="${resendKey}";`, 'browser/index.html': '<p>ok</p>' });
+    const dist = files('dist', {
+      'browser/main-X1.js': `const k="${resendKey}";`,
+      'browser/index.html': '<p>ok</p>',
+    });
     const result = run('check-secrets.mjs', { DIST: dist });
     expect(result.status).toBe(1);
     expect(result.output).toContain(join('browser', 'main-X1.js'));
@@ -54,12 +61,17 @@ test.describe('check-secrets', () => {
       const result = run('check-secrets.mjs', { DIST: dist });
       expect(result.status, name).toBe(1);
       expect(result.output, name).toContain(`index.html`);
-      expect(result.output, name).toContain(name.startsWith('TURNSTILE') ? 'TURNSTILE_SECRET' : name);
+      expect(result.output, name).toContain(
+        name.startsWith('TURNSTILE') ? 'TURNSTILE_SECRET' : name,
+      );
     }
   });
 
   test('aceita os "re_" que o próprio Angular tem no meio de nomes', () => {
-    const dist = files('dist', { 'main.js': 'a.__ignore_ng_zone__=!0;mark_feature_usage("x");var store_value_for_a_long_time=1;' });
+    const dist = files('dist', {
+      'main.js':
+        'a.__ignore_ng_zone__=!0;mark_feature_usage("x");var store_value_for_a_long_time=1;',
+    });
     const result = run('check-secrets.mjs', { DIST: dist });
     expect(result.status, result.output).toBe(0);
   });
@@ -72,11 +84,17 @@ test.describe('check-csp', () => {
       headers: [
         {
           source: '/(.*)',
-          headers: [{ key: 'Content-Security-Policy', value: `default-src 'self'; script-src 'self' ${hashes.join(' ')}`.trim() }],
+          headers: [
+            {
+              key: 'Content-Security-Policy',
+              value: `default-src 'self'; script-src 'self' ${hashes.join(' ')}`.trim(),
+            },
+          ],
         },
       ],
     });
-  const check = (dist: string) => run('check-csp.mjs', { DIST: dist, VERCEL_CONFIG: join(dist, 'vercel.json') });
+  const check = (dist: string) =>
+    run('check-csp.mjs', { DIST: dist, VERCEL_CONFIG: join(dist, 'vercel.json') });
 
   test('passa no build com o vercel.json do projeto', () => {
     const result = run('check-csp.mjs');

@@ -10,10 +10,18 @@ const home = `${origin}/`;
 test.use({ javaScriptEnabled: false });
 
 /** { 'og:title': '…', … } das metas cujo atributo `attr` começa por `prefix`. */
-function metas(page: Page, attr: 'name' | 'property', prefix: string): Promise<Record<string, string>> {
+function metas(
+  page: Page,
+  attr: 'name' | 'property',
+  prefix: string,
+): Promise<Record<string, string>> {
   return page
     .locator(`meta[${attr}^="${prefix}"]`)
-    .evaluateAll((els, a) => Object.fromEntries(els.map((el) => [el.getAttribute(a), el.getAttribute('content')])), attr);
+    .evaluateAll(
+      (els, a) =>
+        Object.fromEntries(els.map((el) => [el.getAttribute(a), el.getAttribute('content')])),
+      attr,
+    );
 }
 
 /** [largura, altura] de uma resposta PNG, lidas do cabeçalho IHDR. */
@@ -25,10 +33,15 @@ async function pngSize(response: APIResponse): Promise<[number, number]> {
   return [png.readUInt32BE(16), png.readUInt32BE(20)];
 }
 
-test('o HTML do prerender traz título, descrição, canonical, Open Graph e Twitter Card', async ({ page }) => {
+test('o HTML do prerender traz título, descrição, canonical, Open Graph e Twitter Card', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(page).toHaveTitle(seo.title.pt);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', seo.description.pt);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    seo.description.pt,
+  );
   expect(seo.description.pt.length).toBeLessThanOrEqual(155);
 
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
@@ -44,10 +57,15 @@ test('o HTML do prerender traz título, descrição, canonical, Open Graph e Twi
     'og:image:height': '630',
   });
   const twitter = await metas(page, 'name', 'twitter:');
-  expect(twitter).toMatchObject({ 'twitter:card': 'summary_large_image', 'twitter:image': og['og:image'] });
+  expect(twitter).toMatchObject({
+    'twitter:card': 'summary_large_image',
+    'twitter:image': og['og:image'],
+  });
 });
 
-test('o JSON-LD Person do HTML é válido, com nome, cargo, sameAs e knowsAbout', async ({ page }) => {
+test('o JSON-LD Person do HTML é válido, com nome, cargo, sameAs e knowsAbout', async ({
+  page,
+}) => {
   await page.goto('/');
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(blocks).toHaveLength(1);
@@ -60,7 +78,9 @@ test('o JSON-LD Person do HTML é válido, com nome, cargo, sameAs e knowsAbout'
     jobTitle: 'Full Stack Developer Júnior',
     sameAs: [profile.links.linkedin, profile.links.github],
   });
-  expect(person.knowsAbout).toEqual(expect.arrayContaining(['C#', '.NET', 'DDD', 'Microsserviços', 'AWS']));
+  expect(person.knowsAbout).toEqual(
+    expect.arrayContaining(['C#', '.NET', 'DDD', 'Microsserviços', 'AWS']),
+  );
 });
 
 test('robots.txt libera o site e aponta o sitemap, que lista a página', async ({ request }) => {
@@ -79,23 +99,41 @@ test('robots.txt libera o site e aponta o sitemap, que lista a página', async (
   expect([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])).toEqual([home]);
 });
 
-test('a imagem de compartilhamento e os ícones existem, nos tamanhos certos', async ({ page, request }) => {
+test('a imagem de compartilhamento e os ícones existem, nos tamanhos certos', async ({
+  page,
+  request,
+}) => {
   await page.goto('/');
-  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg');
-  await expect(page.locator('link[rel="icon"][sizes="32x32"]')).toHaveAttribute('href', '/favicon.ico');
-  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
+    'href',
+    '/favicon.svg',
+  );
+  await expect(page.locator('link[rel="icon"][sizes="32x32"]')).toHaveAttribute(
+    'href',
+    '/favicon.ico',
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    'href',
+    '/apple-touch-icon.png',
+  );
 
   expect(await pngSize(await request.get(shareImage.path))).toEqual([1200, 630]);
   expect(await pngSize(await request.get('/apple-touch-icon.png'))).toEqual([180, 180]);
 
   const svg = await request.get('/favicon.svg');
   expect(svg.headers()['content-type']).toBe('image/svg+xml');
-  expect(await svg.text()).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 64 64"/);
+  expect(await svg.text()).toMatch(
+    /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 64 64"/,
+  );
 
   // ICO com uma imagem PNG de 32×32 (cabeçalho de 6 bytes + entrada de 16; 0 na largura/altura vale 256).
   const ico = await (await request.get('/favicon.ico')).body();
-  expect([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4), ico[6], ico[7]]).toEqual([0, 1, 1, 32, 32]);
-  expect(ico.subarray(ico.readUInt32LE(18), ico.readUInt32LE(18) + 8).toString('hex')).toBe('89504e470d0a1a0a');
+  expect([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4), ico[6], ico[7]]).toEqual([
+    0, 1, 1, 32, 32,
+  ]);
+  expect(ico.subarray(ico.readUInt32LE(18), ico.readUInt32LE(18) + 8).toString('hex')).toBe(
+    '89504e470d0a1a0a',
+  );
 });
 
 test('sem JavaScript, o Web Analytics não está no HTML', async ({ page }) => {

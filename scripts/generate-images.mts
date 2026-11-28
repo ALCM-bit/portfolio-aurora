@@ -15,7 +15,8 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-type Site = typeof import('../src/app/content') & typeof import('../src/app/shared/aurora-canvas/aurora');
+type Site = typeof import('../src/app/content') &
+  typeof import('../src/app/shared/aurora-canvas/aurora');
 
 /**
  * Instante da aurora no cartão (ms): o quadro em que o verde-mar e o púrpura dividem o campo (SPEC §8).
@@ -33,7 +34,8 @@ const escapeHtml = (text: string) =>
 async function bundleSite(): Promise<{ code: string; site: Site }> {
   const result = await build({
     stdin: {
-      contents: "export * from './src/app/content';\nexport * from './src/app/shared/aurora-canvas/aurora';",
+      contents:
+        "export * from './src/app/content';\nexport * from './src/app/shared/aurora-canvas/aurora';",
       resolveDir: root,
       loader: 'ts',
     },
@@ -53,7 +55,10 @@ async function fontFiles(): Promise<(name: string) => string> {
   const angular = JSON.parse(await read('angular.json'));
   const assets: unknown[] = angular.projects.portfolio.architect.build.options.assets;
   const dirs = assets
-    .filter((a): a is { input: string; output: string } => typeof a === 'object' && (a as { output?: string }).output === 'fonts')
+    .filter(
+      (a): a is { input: string; output: string } =>
+        typeof a === 'object' && (a as { output?: string }).output === 'fonts',
+    )
     .map((a) => join(root, a.input));
   return (name) => {
     const dir = dirs.find((d) => existsSync(join(d, name)));
@@ -74,7 +79,9 @@ async function siteStyles(fontPath: (name: string) => string): Promise<string> {
 
 /** Valor hexadecimal de um token de cor de tokens.css (o primeiro, que vale nos dois temas ou no escuro). */
 async function token(name: string): Promise<string> {
-  const value = new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{3,8})`).exec(await read('src/styles/tokens.css'))?.[1];
+  const value = new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{3,8})`).exec(
+    await read('src/styles/tokens.css'),
+  )?.[1];
   if (!value) throw new Error(`Token --${name} não encontrado em tokens.css`);
   return value;
 }
@@ -84,7 +91,13 @@ async function token(name: string): Promise<string> {
  * letter-spacing -.02em. As letras ocupam 60% da largura (no menu, 46%) para continuarem legíveis em 16 px.
  * `shape` "circle" no favicon; "square" no ícone da Apple, que arredonda os cantos sozinho.
  */
-function badgeSvg(font: Font, initials: string, purple: string, shape: 'circle' | 'square', size?: number): string {
+function badgeSvg(
+  font: Font,
+  initials: string,
+  purple: string,
+  shape: 'circle' | 'square',
+  size?: number,
+): string {
   const box = 64;
   const bold = font.getVariation({ wght: 800 });
   const run = bold.layout(initials);
@@ -101,10 +114,18 @@ function badgeSvg(font: Font, initials: string, purple: string, shape: 'circle' 
   const dx = (box / scale - (maxX - minX)) / 2 - minX;
   const baseline = (box + bold.capHeight * scale) / 2;
   const d = glyphs
-    .map((g) => g.path.translate(g.x + dx, 0).scale(scale, -scale).translate(0, baseline).toSVG())
+    .map((g) =>
+      g.path
+        .translate(g.x + dx, 0)
+        .scale(scale, -scale)
+        .translate(0, baseline)
+        .toSVG(),
+    )
     .join('');
   const shapeEl =
-    shape === 'circle' ? `<circle cx="32" cy="32" r="32" fill="${purple}"/>` : `<rect width="64" height="64" fill="${purple}"/>`;
+    shape === 'circle'
+      ? `<circle cx="32" cy="32" r="32" fill="${purple}"/>`
+      : `<rect width="64" height="64" fill="${purple}"/>`;
   const dims = size ? ` width="${size}" height="${size}"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"${dims}>${shapeEl}<path fill="#fff" d="${d}"/></svg>\n`;
 }
@@ -175,12 +196,21 @@ async function main(): Promise<void> {
 
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({
+      viewport: { width: 1200, height: 630 },
+      deviceScaleFactor: 1,
+    });
     await page.setContent(ogHtml(site, styles, favicon));
     await page.addScriptTag({ content: code });
     await page.evaluate((t) => {
-      const { drawAurora, AURORA_PALETTE, newAuroraPointer } = (window as unknown as { site: Site }).site;
-      drawAurora(document.querySelector('canvas')!.getContext('2d')!, t, AURORA_PALETTE.dark, newAuroraPointer());
+      const { drawAurora, AURORA_PALETTE, newAuroraPointer } = (window as unknown as { site: Site })
+        .site;
+      drawAurora(
+        document.querySelector('canvas')!.getContext('2d')!,
+        t,
+        AURORA_PALETTE.dark,
+        newAuroraPointer(),
+      );
     }, OG_AURORA_T);
     await fontsReady(page);
     await page.screenshot({ path: publicFile('og-image.png') });
@@ -188,9 +218,16 @@ async function main(): Promise<void> {
     const icon = async (svg: string, size: number, transparent: boolean): Promise<Buffer> => {
       await page.setViewportSize({ width: size, height: size });
       await page.setContent(`<!doctype html><html><body style="margin:0">${svg}</body></html>`);
-      return page.screenshot({ omitBackground: transparent, clip: { x: 0, y: 0, width: size, height: size } });
+      return page.screenshot({
+        omitBackground: transparent,
+        clip: { x: 0, y: 0, width: size, height: size },
+      });
     };
-    const ico = await icon(badgeSvg(display, site.profile.initials, purple, 'circle', 32), 32, true);
+    const ico = await icon(
+      badgeSvg(display, site.profile.initials, purple, 'circle', 32),
+      32,
+      true,
+    );
     await writeFile(publicFile('favicon.ico'), icoFromPng(ico, 32));
     await writeFile(
       publicFile('apple-touch-icon.png'),

@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { projects, type ModulesDiagram as ModulesData } from '../../content';
 import { ModulesDiagram } from './modules-diagram.component';
 
-const modules = projects.find((project) => project.diagram.kind === 'modules')!.diagram as ModulesData;
+const modules = projects.find((project) => project.diagram.kind === 'modules')!
+  .diagram as ModulesData;
 
 describe('ModulesDiagram', () => {
   afterEach(() => TestBed.resetTestingModule());
@@ -25,15 +26,32 @@ describe('ModulesDiagram', () => {
 
   it('os quatro módulos, numerados, acendem um a cada 1,2 s, e o webhook do pagamento por último', async () => {
     const all = cells(await render());
-    expect(all.map((cell) => [cell.querySelector('small')?.textContent, cell.querySelector('b')?.textContent])).toEqual([
+    expect(
+      all.map((cell) => [
+        cell.querySelector('small')?.textContent,
+        cell.querySelector('b')?.textContent,
+      ]),
+    ).toEqual([
       ['módulo 1', 'Clientes'],
       ['módulo 2', 'Produtos'],
       ['módulo 3', 'Pedidos'],
       ['módulo 4', 'Checkout'],
       ['pago ✓', 'webhook Mercado Pago'],
     ]);
-    expect(all.map((cell) => cell.style.getPropertyValue('--d'))).toEqual(['0s', '1.2s', '2.4s', '3.6s', '4.8s']);
-    expect(all.map((cell) => cell.classList.contains('paid'))).toEqual([false, false, false, false, true]);
+    expect(all.map((cell) => cell.style.getPropertyValue('--d'))).toEqual([
+      '0s',
+      '1.2s',
+      '2.4s',
+      '3.6s',
+      '4.8s',
+    ]);
+    expect(all.map((cell) => cell.classList.contains('paid'))).toEqual([
+      false,
+      false,
+      false,
+      false,
+      true,
+    ]);
     // No webhook, o nome vem antes do status (como no protótipo).
     expect([...all[4].children].map((child) => child.tagName)).toEqual(['B', 'SMALL']);
   });

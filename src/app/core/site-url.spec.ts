@@ -10,10 +10,15 @@ describe('resolveSiteUrl', () => {
   });
 
   it('sem SITE_URL, usa o domínio de produção que a Vercel informa no build', () => {
-    expect(resolveSiteUrl({ VERCEL_PROJECT_PRODUCTION_URL: 'projeto.test' })).toBe('https://projeto.test');
-    expect(resolveSiteUrl({ SITE_URL: 'https://site.test', VERCEL_PROJECT_PRODUCTION_URL: 'projeto.test' })).toBe(
-      'https://site.test',
+    expect(resolveSiteUrl({ VERCEL_PROJECT_PRODUCTION_URL: 'projeto.test' })).toBe(
+      'https://projeto.test',
     );
+    expect(
+      resolveSiteUrl({
+        SITE_URL: 'https://site.test',
+        VERCEL_PROJECT_PRODUCTION_URL: 'projeto.test',
+      }),
+    ).toBe('https://site.test');
   });
 
   it('fora da Vercel e sem SITE_URL, fica o endereço provisório de content/site.ts', () => {

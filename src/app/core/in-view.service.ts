@@ -68,7 +68,8 @@ export class InViewService {
   }
 
   private getVisibilityObserver(): IntersectionObserver | undefined {
-    if (this.visibility || typeof this.win?.IntersectionObserver !== 'function') return this.visibility;
+    if (this.visibility || typeof this.win?.IntersectionObserver !== 'function')
+      return this.visibility;
     this.visibility = new this.win.IntersectionObserver((entries) => {
       for (const entry of entries) this.watching.get(entry.target)?.(entry.isIntersecting);
     });

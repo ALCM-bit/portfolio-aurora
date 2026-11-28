@@ -26,7 +26,8 @@ async function waitForServer(server) {
   let exited = null;
   server.once('exit', (code) => (exited = code));
   for (let i = 0; i < 100; i++) {
-    if (exited !== null) throw new Error(`lighthouse: o serve-dist saiu com ${exited} (a porta ${port} está livre?)`);
+    if (exited !== null)
+      throw new Error(`lighthouse: o serve-dist saiu com ${exited} (a porta ${port} está livre?)`);
     try {
       if ((await fetch(url)).ok) return;
     } catch {
@@ -44,43 +45,70 @@ const server = spawn(process.execPath, ['scripts/serve-dist.mjs'], {
 try {
   await waitForServer(server);
   // channel 'chromium': o Chromium completo no headless novo, o modo que o Lighthouse recomenda.
-  const browser = await chromium.launch({ channel: 'chromium', args: [`--remote-debugging-port=${debugPort}`] });
+  const browser = await chromium.launch({
+    channel: 'chromium',
+    args: [`--remote-debugging-port=${debugPort}`],
+  });
   try {
     await mkdir(OUT, { recursive: true });
     const score = (category) => (category.score === null ? 0 : Math.round(category.score * 100));
     const results = [];
     for (let i = 1; i <= runs; i++) {
-      const { lhr, report } = await lighthouse(url, { port: debugPort, output: ['html', 'json'], logLevel: 'error' });
+      const { lhr, report } = await lighthouse(url, {
+        port: debugPort,
+        output: ['html', 'json'],
+        logLevel: 'error',
+      });
       await writeFile(join(OUT, `run-${i}.html`), report[0]);
       await writeFile(join(OUT, `run-${i}.json`), report[1]);
       results.push(lhr);
-      console.log(`execução ${i}: ${Object.values(lhr.categories).map((c) => `${c.title} ${score(c)}`).join(' · ')}`);
+      console.log(
+        `execução ${i}: ${Object.values(lhr.categories)
+          .map((c) => `${c.title} ${score(c)}`)
+          .join(' · ')}`,
+      );
     }
 
     const median = (values) => values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];
     for (const [id, category] of Object.entries(results[0].categories)) {
       const value = median(results.map((lhr) => score(lhr.categories[id])));
       const gated = GATED.includes(id);
-      console.log(`${!gated ? 'info ' : value >= MIN ? 'ok   ' : 'BAIXO'} ${category.title}: ${value} (mediana)`);
+      console.log(
+        `${!gated ? 'info ' : value >= MIN ? 'ok   ' : 'BAIXO'} ${category.title}: ${value} (mediana)`,
+      );
       if (gated && value < MIN) process.exitCode = 1;
     }
 
     // A execução mediana em desempenho: métricas e o que custou ponto (auditorias com peso e nota abaixo de 1).
-    const byPerformance = results.map((lhr, i) => ({ lhr, i })).toSorted(
-      (a, b) => score(a.lhr.categories.performance) - score(b.lhr.categories.performance),
-    );
+    const byPerformance = results
+      .map((lhr, i) => ({ lhr, i }))
+      .toSorted(
+        (a, b) => score(a.lhr.categories.performance) - score(b.lhr.categories.performance),
+      );
     const { lhr, i } = byPerformance[Math.floor(runs / 2)];
-    const metrics = ['first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift', 'speed-index'];
-    console.log(`execução mediana (${i + 1}): ${metrics.map((id) => `${lhr.audits[id].title}: ${lhr.audits[id].displayValue}`).join(' · ')}`);
+    const metrics = [
+      'first-contentful-paint',
+      'largest-contentful-paint',
+      'total-blocking-time',
+      'cumulative-layout-shift',
+      'speed-index',
+    ];
+    console.log(
+      `execução mediana (${i + 1}): ${metrics.map((id) => `${lhr.audits[id].title}: ${lhr.audits[id].displayValue}`).join(' · ')}`,
+    );
     for (const category of Object.values(lhr.categories)) {
       for (const ref of category.auditRefs) {
         const audit = lhr.audits[ref.id];
         if (ref.weight > 0 && audit.score !== null && audit.score < 1) {
-          console.log(`  ${category.id} · ${audit.id}: ${audit.score}${audit.displayValue ? ` (${audit.displayValue})` : ''}`);
+          console.log(
+            `  ${category.id} · ${audit.id}: ${audit.score}${audit.displayValue ? ` (${audit.displayValue})` : ''}`,
+          );
         }
       }
     }
-    console.log(`Lighthouse ${lhr.lighthouseVersion} · ${lhr.environment.hostUserAgent} · relatórios em ${OUT}/run-N.html`);
+    console.log(
+      `Lighthouse ${lhr.lighthouseVersion} · ${lhr.environment.hostUserAgent} · relatórios em ${OUT}/run-N.html`,
+    );
   } finally {
     await browser.close();
   }

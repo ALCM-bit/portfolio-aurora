@@ -1,7 +1,8 @@
 <div class="mods" role="img" [attr.aria-label]="diagram().ariaLabel | localize">
   @for (module of diagram().modules; track $index) {
     <div class="mod" [style.--d]="delays[$index]">
-      <small>{{ diagram().moduleLabel | localize }} {{ $index + 1 }}</small><b>{{ module | localize }}</b>
+      <small>{{ diagram().moduleLabel | localize }} {{ $index + 1 }}</small
+      ><b>{{ module | localize }}</b>
     </div>
   }
   <div class="mod paid" [style.--d]="delays[diagram().modules.length]">

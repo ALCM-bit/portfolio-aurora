@@ -84,7 +84,9 @@ describe('AuroraCanvas', () => {
     raf.frame(16);
     expect(fake.frames(canvas)).toHaveLength(2);
     const b = AURORA_BLOBS[0];
-    expect(fake.gradients(canvas).at(-4)!.x).toBeCloseTo((b.px + Math.sin(9016 * b.sx + b.o) * b.ax) * 160);
+    expect(fake.gradients(canvas).at(-4)!.x).toBeCloseTo(
+      (b.px + Math.sin(9016 * b.sx + b.o) * b.ax) * 160,
+    );
 
     io.leave(hostOf(f));
     expect(raf.pending()).toBe(0);

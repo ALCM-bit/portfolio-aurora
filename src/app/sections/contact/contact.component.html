@@ -3,8 +3,14 @@
     <span class="eyebrow">{{ contact.eyebrow | localize }}</span>
     <h2>
       @for (segment of contact.title; track $index) {
-        @if (segment.lineBreakBefore) {<br />}
-        @if (segment.emphasis) {<em>{{ segment.text | localize }}</em>} @else {<ng-container>{{ segment.text | localize }}</ng-container>}
+        @if (segment.lineBreakBefore) {
+          <br />
+        }
+        @if (segment.emphasis) {
+          <em>{{ segment.text | localize }}</em>
+        } @else {
+          <ng-container>{{ segment.text | localize }}</ng-container>
+        }
       }
     </h2>
     @let feedback = state() === 'idle' ? null : contact.copyButton[state()];
@@ -15,14 +21,18 @@
             <ng-container>{{ feedback | localize }}</ng-container>
           } @else {
             @for (line of idleLines; track $index) {
-              @if (!$first) {<br />}
+              @if (!$first) {
+                <br />
+              }
               <ng-container>{{ line }}</ng-container>
             }
           }
         </span>
       </button>
       <span class="sr" aria-live="polite">
-        @if (feedback) {<ng-container>{{ feedback | localize }}</ng-container>}
+        @if (feedback) {
+          <ng-container>{{ feedback | localize }}</ng-container>
+        }
       </span>
       <div class="c-links">
         <span class="mail" #mail>{{ profile.links.email }}</span>

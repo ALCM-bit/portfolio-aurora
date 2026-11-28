@@ -5,7 +5,7 @@ import { LocalizePipe } from '../localize.pipe';
 /** Serpentina de reference/aurora.html (viewBox 400 × 340). */
 const PATH = 'M56 90H344V200H56V310H200';
 
-type NodeGeometry = {
+interface NodeGeometry {
   /** Centro do nó. */
   readonly x: number;
   readonly y: number;
@@ -16,7 +16,7 @@ type NodeGeometry = {
   readonly d: string;
   /** Texto à direita do nó, alinhado pelo começo. */
   readonly start?: boolean;
-};
+}
 
 /** Geometria do protótipo, casada por índice com as etapas do conteúdo. */
 const NODES: readonly NodeGeometry[] = [
@@ -39,5 +39,7 @@ const NODES: readonly NodeGeometry[] = [
 export class PipelineDiagram {
   readonly diagram = input.required<PipelineData>();
   protected readonly path = PATH;
-  protected readonly nodes = computed(() => this.diagram().steps.map((step, i) => ({ ...NODES[i], ...step })));
+  protected readonly nodes = computed(() =>
+    this.diagram().steps.map((step, i) => ({ ...NODES[i], ...step })),
+  );
 }

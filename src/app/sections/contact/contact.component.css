@@ -1,32 +1,177 @@
 /* Contato de reference/aurora.html (sem o formulário, que é da fase 1.3), mais o link do currículo.
    A regra .mag de 560 px do protótipo (linha 294) fica antes da regra base e nunca vale: o botão tem 156 px em toda largura. */
-:host{display:block}
-@keyframes breathe{50%{transform:scale(1.06)}}
-.contact{position:relative;isolation:isolate;border-top:1px solid var(--line);overflow:hidden}
-.contact::before{content:"";position:absolute;z-index:-1;left:50%;top:-10%;width:min(1100px,150%);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--orb1) 60%,transparent),color-mix(in srgb,var(--orb2) 34%,transparent) 58%,transparent);animation:breathe 9s ease-in-out infinite}
-.contact .wrap{container-type:inline-size;padding-block:clamp(80px,11vw,150px) 28px}
-.contact h2{margin:22px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9.4cqi,8rem);line-height:.92;letter-spacing:-.005em}
-.contact h2 em{font-weight:300}
-.c-row{display:flex;align-items:center;gap:clamp(24px,5vw,64px);flex-wrap:wrap;margin-top:clamp(36px,6vw,64px)}
-.mag{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:156px;height:156px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:1.0625rem;letter-spacing:-.005em;line-height:1.1;transition:background .3s,color .3s,transform .5s var(--ease)}
-.mag:hover{background:var(--purple);color:#fff}
-.mag:focus-visible{outline:2px solid var(--accent2);outline-offset:6px}
-.c-links{display:grid;gap:4px;min-width:0}
-.c-links .mail{font-family:var(--mono);font-size:clamp(.875rem,2vw,1.125rem);overflow-wrap:anywhere;user-select:all;margin-bottom:10px}
-.c-links a{display:inline-flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.005em;text-decoration:none;width:fit-content;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0 2px;transition:background-size .5s var(--ease),color .3s}
-.c-links a::after{content:"↗";font-weight:400;transition:transform .4s var(--ease)}
-.c-links a:hover{background-size:100% 2px;color:var(--accent)}
-.c-links a:hover::after{transform:translate(4px,-4px)}
-.wordmark{margin:clamp(48px,8vw,96px) 0 0;font-family:var(--display);font-weight:800;font-size:11.3cqi;line-height:.8;letter-spacing:-.005em;white-space:nowrap;color:transparent;background:linear-gradient(var(--ink) 10%,transparent 92%);-webkit-background-clip:text;background-clip:text;opacity:.5;user-select:none}
-.foot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;color:var(--ink2)}
-.foot a{text-decoration:none}
-.foot a:hover{color:var(--accent)}
+:host {
+  display: block;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+.contact {
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -10%;
+  width: min(1100px, 150%);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--orb1) 60%, transparent),
+    color-mix(in srgb, var(--orb2) 34%, transparent) 58%,
+    transparent
+  );
+  animation: breathe 9s ease-in-out infinite;
+}
+.contact .wrap {
+  container-type: inline-size;
+  padding-block: clamp(80px, 11vw, 150px) 28px;
+}
+.contact h2 {
+  margin: 22px 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 9.4cqi, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+.contact h2 em {
+  font-weight: 300;
+}
+.c-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  flex-wrap: wrap;
+  margin-top: clamp(36px, 6vw, 64px);
+}
+.mag {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: none;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.5s var(--ease);
+}
+.mag:hover {
+  background: var(--purple);
+  color: #fff;
+}
+.mag:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 6px;
+}
+.c-links {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.c-links .mail {
+  font-family: var(--mono);
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
+  overflow-wrap: anywhere;
+  user-select: all;
+  margin-bottom: 10px;
+}
+.c-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  width: fit-content;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100%/0 2px;
+  transition:
+    background-size 0.5s var(--ease),
+    color 0.3s;
+}
+.c-links a::after {
+  content: '↗';
+  font-weight: 400;
+  transition: transform 0.4s var(--ease);
+}
+.c-links a:hover {
+  background-size: 100% 2px;
+  color: var(--accent);
+}
+.c-links a:hover::after {
+  transform: translate(4px, -4px);
+}
+.wordmark {
+  margin: clamp(48px, 8vw, 96px) 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 11.3cqi;
+  line-height: 0.8;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(var(--ink) 10%, transparent 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.5;
+  user-select: none;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+}
+.foot a {
+  text-decoration: none;
+}
+.foot a:hover {
+  color: var(--accent);
+}
 /* Com o escopo do componente, .wordmark empata em especificidade com o .rv.pre global e vem depois;
    sem esta regra a marca d'água ficaria em .5 em vez de começar transparente. */
-.wordmark.pre{opacity:0}
+.wordmark.pre {
+  opacity: 0;
+}
 /* Setas decorativas: o texto alternativo vazio tira a seta do nome acessível ("LinkedIn", não "LinkedIn ↗").
    Navegador sem suporte ignora a declaração e fica com a seta da regra de cima. */
-.c-links a::after{content:"↗" / ""}
+.c-links a::after {
+  content: '↗' / '';
+}
 /* O currículo é download, não outra aba: seta para baixo. */
-.c-links a.cv::after{content:"↓";content:"↓" / ""}
-.c-links a.cv:hover::after{transform:translateY(4px)}
+.c-links a.cv::after {
+  content: '↓';
+  content: '↓' / '';
+}
+.c-links a.cv:hover::after {
+  transform: translateY(4px);
+}

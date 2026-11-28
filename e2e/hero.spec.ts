@@ -7,9 +7,13 @@ const TOGGLE = 'Alternar entre tema claro e escuro';
 const corner = (page: Page) =>
   page
     .locator('.hero canvas')
-    .evaluate((canvas: HTMLCanvasElement) => [...canvas.getContext('2d')!.getImageData(0, 0, 1, 1).data]);
+    .evaluate((canvas: HTMLCanvasElement) => [
+      ...canvas.getContext('2d')!.getImageData(0, 0, 1, 1).data,
+    ]);
 
-test('a aurora pinta o canvas e redesenha com a outra paleta ao trocar o tema', async ({ page }) => {
+test('a aurora pinta o canvas e redesenha com a outra paleta ao trocar o tema', async ({
+  page,
+}) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/');
   await expect.poll(() => corner(page)).not.toEqual([0, 0, 0, 0]);

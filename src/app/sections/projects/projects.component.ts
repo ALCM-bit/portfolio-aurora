@@ -1,4 +1,12 @@
-import { afterNextRender, afterRenderEffect, Component, DestroyRef, ElementRef, inject, viewChildren } from '@angular/core';
+import {
+  afterNextRender,
+  afterRenderEffect,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  viewChildren,
+} from '@angular/core';
 import { projects, projectsSection } from '../../content';
 import { injectMediaQuery } from '../../core/browser';
 import { deckDepth } from '../../core/motion-math';
@@ -22,7 +30,15 @@ export const DECK_QUERY = '(min-width: 901px) and (min-height: 740px)';
  */
 @Component({
   selector: 'app-projects',
-  imports: [LocalizePipe, ModulesDiagram, OrbitDiagram, PipelineDiagram, RevealDirective, SectionHeader, SpyDirective],
+  imports: [
+    LocalizePipe,
+    ModulesDiagram,
+    OrbitDiagram,
+    PipelineDiagram,
+    RevealDirective,
+    SectionHeader,
+    SpyDirective,
+  ],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
 })

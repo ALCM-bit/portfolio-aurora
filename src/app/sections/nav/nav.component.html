@@ -1,15 +1,25 @@
 <nav class="nav" [attr.aria-label]="labels.landmark | localize">
-  <a class="logo" href="#topo" [attr.aria-label]="initials + ', ' + (labels.home | localize)">{{ initials }}</a>
+  <a class="logo" href="#topo" [attr.aria-label]="initials + ', ' + (labels.home | localize)">{{
+    initials
+  }}</a>
   @for (item of items; track item.id) {
     @if (item.cta) {
       <a class="cta" [href]="'#' + item.id">{{ item.label | localize }}</a>
     } @else {
-      <a [href]="'#' + item.id" [class.h]="item.hideOnMobile" [class.on]="spy.active() === item.id">{{
-        item.label | localize
-      }}</a>
+      <a
+        [href]="'#' + item.id"
+        [class.h]="item.hideOnMobile"
+        [class.on]="spy.active() === item.id"
+        >{{ item.label | localize }}</a
+      >
     }
   }
-  <button class="tg" type="button" [attr.aria-label]="labels.themeToggle | localize" (click)="theme.toggle()">
+  <button
+    class="tg"
+    type="button"
+    [attr.aria-label]="labels.themeToggle | localize"
+    (click)="theme.toggle()"
+  >
     <svg viewBox="0 0 20 20" aria-hidden="true">
       <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
       <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />

@@ -1,55 +1,325 @@
 /* Sobre: frase e bento de reference/aurora.html. O .clock fica no componente do relógio. */
-:host{display:block}
+:host {
+  display: block;
+}
 /* O rótulo "Sobre" é o h2 da seção (no protótipo era um span): mesma aparência. */
-h2.eyebrow{margin:0;font-weight:inherit}
+h2.eyebrow {
+  margin: 0;
+  font-weight: inherit;
+}
 /* ---------- statement ---------- */
-.say{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4.1vw,3.3rem);line-height:1.14;letter-spacing:-.005em;margin:22px 0 0;max-width:22em;text-wrap:balance}
-.say em{color:var(--accent)}
-.say.dim .wd{opacity:.14;transition:opacity .4s ease}
-.say.dim .wd.lit{opacity:1}
+.say {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4.1vw, 3.3rem);
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  margin: 22px 0 0;
+  max-width: 22em;
+  text-wrap: balance;
+}
+.say em {
+  color: var(--accent);
+}
+.say.dim .wd {
+  opacity: 0.14;
+  transition: opacity 0.4s ease;
+}
+.say.dim .wd.lit {
+  opacity: 1;
+}
 /* ---------- bento ---------- */
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
-.card .lb{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-.c-now{grid-column:span 5;grid-row:span 2;background:var(--purple);border-color:transparent;color:#fff;min-height:340px}
-.c-now::before{display:none}
-.c-now .lb{color:var(--rose);display:flex;align-items:center;gap:8px}
-.c-now .lb i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.5s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-.c-now h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5vw,4rem);line-height:.92;letter-spacing:-.005em}
-.c-now p{margin:10px 0 0;max-width:30ch;color:var(--rose)}
-.c-now .since{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em}
-.pulse i{position:absolute;z-index:-1;right:-90px;bottom:-90px;width:300px;height:300px;border-radius:50%;border:1px solid #ffffff66;animation:ringo 4.5s linear infinite}
-.pulse i:nth-child(2){animation-delay:1.5s}.pulse i:nth-child(3){animation-delay:3s}
-@keyframes ringo{from{transform:scale(.25);opacity:1}to{transform:scale(1.5);opacity:0}}
-.c-m{grid-column:span 4}
-.c-m.sm{grid-column:span 3}
-.num{font-family:var(--display);font-weight:800;font-size:clamp(3rem,6.2vw,5.2rem);line-height:.86;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
-.num small{font-family:var(--serif);font-style:italic;font-weight:300;font-size:.5em;letter-spacing:0;color:var(--accent);margin-left:.08em}
-.card p.d{margin:0;font-size:.9375rem;color:var(--ink2);max-width:28ch}
-.c-clock{grid-column:span 3;background:var(--s2)}
-.c-edu{grid-column:span 7}
-.c-edu h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.05;letter-spacing:-.005em;max-width:16em;text-wrap:balance}
-.c-edu h3 em{color:var(--accent)}
-.edu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
-.edu::before,.edu::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
-.edu::after{background:linear-gradient(90deg,var(--purple),var(--sea));transform-origin:left;transition:transform 1.6s var(--ease) .3s}
-.card.pre .edu::after{transform:scaleX(0)}
-.edu li{position:relative;padding-top:28px;display:grid;gap:3px;align-content:start}
-.edu li::before{content:"";position:absolute;z-index:1;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--s1);border:2px solid var(--accent)}
-.edu li:last-child::before{background:var(--accent)}
-.edu small{font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;color:var(--mute)}
-.edu b{font-weight:600;line-height:1.25}
-.edu span{font-size:.875rem;color:var(--ink2)}
-.c-how{grid-column:span 5;background:var(--celadon);border-color:transparent;color:var(--deep)}
-.c-how::before{display:none}
-.c-how .lb{color:color-mix(in srgb,var(--deep) 78%,transparent)}
-.how{list-style:none;margin:0;padding:0;display:grid}
-.how li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--deep) 20%,transparent);transition:padding .35s var(--ease)}
-.how li:first-child{border-top:0}
-.how li b{font-weight:600}
-.how li span{font-size:.8125rem;color:color-mix(in srgb,var(--deep) 80%,transparent);grid-column:1}
-.how li i{grid-row:1 / span 2;grid-column:2;font-style:normal;color:var(--purple);transition:transform .35s var(--ease)}
-.how li:hover{padding-left:10px}
-.how li:hover i{transform:translateX(6px) rotate(-45deg)}
-@media (max-width:980px){.c-now{grid-column:span 12;grid-row:auto;min-height:260px}.c-m,.c-m.sm,.c-clock{grid-column:span 6}.c-edu,.c-how{grid-column:span 12}}
-@media (max-width:560px){.c-m,.c-m.sm,.c-clock{grid-column:span 12}.edu{grid-template-columns:minmax(0,1fr)}.edu::before,.edu::after{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.edu::after{transform-origin:top}.card.pre .edu::after{transform:scaleY(0)}.edu li{padding:0 0 0 32px}}
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.card .lb {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.c-now {
+  grid-column: span 5;
+  grid-row: span 2;
+  background: var(--purple);
+  border-color: transparent;
+  color: #fff;
+  min-height: 340px;
+}
+.c-now::before {
+  display: none;
+}
+.c-now .lb {
+  color: var(--rose);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.c-now .lb i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.c-now h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+.c-now p {
+  margin: 10px 0 0;
+  max-width: 30ch;
+  color: var(--rose);
+}
+.c-now .since {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+.pulse i {
+  position: absolute;
+  z-index: -1;
+  right: -90px;
+  bottom: -90px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid #ffffff66;
+  animation: ringo 4.5s linear infinite;
+}
+.pulse i:nth-child(2) {
+  animation-delay: 1.5s;
+}
+.pulse i:nth-child(3) {
+  animation-delay: 3s;
+}
+@keyframes ringo {
+  from {
+    transform: scale(0.25);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.c-m {
+  grid-column: span 4;
+}
+.c-m.sm {
+  grid-column: span 3;
+}
+.num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3rem, 6.2vw, 5.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+}
+.num small {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.5em;
+  letter-spacing: 0;
+  color: var(--accent);
+  margin-left: 0.08em;
+}
+.card p.d {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink2);
+  max-width: 28ch;
+}
+.c-clock {
+  grid-column: span 3;
+  background: var(--s2);
+}
+.c-edu {
+  grid-column: span 7;
+}
+.c-edu h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  max-width: 16em;
+  text-wrap: balance;
+}
+.c-edu h3 em {
+  color: var(--accent);
+}
+.edu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+}
+.edu::before,
+.edu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 2px;
+  background: var(--line);
+}
+.edu::after {
+  background: linear-gradient(90deg, var(--purple), var(--sea));
+  transform-origin: left;
+  transition: transform 1.6s var(--ease) 0.3s;
+}
+.card.pre .edu::after {
+  transform: scaleX(0);
+}
+.edu li {
+  position: relative;
+  padding-top: 28px;
+  display: grid;
+  gap: 3px;
+  align-content: start;
+}
+.edu li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--s1);
+  border: 2px solid var(--accent);
+}
+.edu li:last-child::before {
+  background: var(--accent);
+}
+.edu small {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+}
+.edu b {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.edu span {
+  font-size: 0.875rem;
+  color: var(--ink2);
+}
+.c-how {
+  grid-column: span 5;
+  background: var(--celadon);
+  border-color: transparent;
+  color: var(--deep);
+}
+.c-how::before {
+  display: none;
+}
+.c-how .lb {
+  color: color-mix(in srgb, var(--deep) 78%, transparent);
+}
+.how {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.how li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid color-mix(in srgb, var(--deep) 20%, transparent);
+  transition: padding 0.35s var(--ease);
+}
+.how li:first-child {
+  border-top: 0;
+}
+.how li b {
+  font-weight: 600;
+}
+.how li span {
+  font-size: 0.8125rem;
+  color: color-mix(in srgb, var(--deep) 80%, transparent);
+  grid-column: 1;
+}
+.how li i {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-style: normal;
+  color: var(--purple);
+  transition: transform 0.35s var(--ease);
+}
+.how li:hover {
+  padding-left: 10px;
+}
+.how li:hover i {
+  transform: translateX(6px) rotate(-45deg);
+}
+@media (max-width: 980px) {
+  .c-now {
+    grid-column: span 12;
+    grid-row: auto;
+    min-height: 260px;
+  }
+  .c-m,
+  .c-m.sm,
+  .c-clock {
+    grid-column: span 6;
+  }
+  .c-edu,
+  .c-how {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 560px) {
+  .c-m,
+  .c-m.sm,
+  .c-clock {
+    grid-column: span 12;
+  }
+  .edu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .edu::before,
+  .edu::after {
+    left: 7px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+  }
+  .edu::after {
+    transform-origin: top;
+  }
+  .card.pre .edu::after {
+    transform: scaleY(0);
+  }
+  .edu li {
+    padding: 0 0 0 32px;
+  }
+}

@@ -7,7 +7,7 @@ export const AURORA_HEIGHT = 100;
 export const AURORA_T0 = 9000;
 
 /** Centro (px, py) e raio (r) relativos ao canvas; cada blob oscila com amplitude a e velocidade s. */
-export type AuroraBlob = {
+export interface AuroraBlob {
   readonly r: number;
   readonly px: number;
   readonly py: number;
@@ -16,7 +16,7 @@ export type AuroraBlob = {
   readonly sx: number;
   readonly sy: number;
   readonly o: number;
-};
+}
 
 /** Copiados de reference/aurora.html. */
 export const AURORA_BLOBS: readonly AuroraBlob[] = [
@@ -29,14 +29,14 @@ export const AURORA_BLOBS: readonly AuroraBlob[] = [
 /** "r,g,b" e opacidade no centro do brilho. */
 export type AuroraColor = readonly [rgb: string, alpha: number];
 
-export type AuroraPalette = {
+export interface AuroraPalette {
   /** O mesmo --bg do tema, para o canvas sumir na página. */
   readonly bg: string;
   readonly op: GlobalCompositeOperation;
   /** Uma cor por blob, na ordem de AURORA_BLOBS. */
   readonly colors: readonly AuroraColor[];
   readonly pointer: AuroraColor;
-};
+}
 
 /* Copiadas de reference/aurora.html: púrpura 114,48,115 · verde-mar 19,141,100 · orquídea 208,119,175 · celadon 157,221,162 */
 export const AURORA_PALETTE: Record<Theme, AuroraPalette> = {
@@ -65,9 +65,21 @@ export const AURORA_PALETTE: Record<Theme, AuroraPalette> = {
 };
 
 /** Brilho que segue o ponteiro: posição atual (x, y) e alvo (tx, ty), relativos ao canvas. */
-export type AuroraPointer = { x: number; y: number; tx: number; ty: number; on: boolean };
+export interface AuroraPointer {
+  x: number;
+  y: number;
+  tx: number;
+  ty: number;
+  on: boolean;
+}
 
-export const newAuroraPointer = (): AuroraPointer => ({ x: 0.5, y: 0.3, tx: 0.5, ty: 0.3, on: false });
+export const newAuroraPointer = (): AuroraPointer => ({
+  x: 0.5,
+  y: 0.3,
+  tx: 0.5,
+  ty: 0.3,
+  on: false,
+});
 
 /**
  * Pinta um quadro: fundo do tema e um gradiente radial por blob, na posição do instante `t` (ms).

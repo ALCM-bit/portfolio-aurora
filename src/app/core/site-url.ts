@@ -32,7 +32,9 @@ function httpOrigin(value: string, variable: string): string {
     url = undefined;
   }
   if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:')) {
-    throw new Error(`${variable} precisa ser um endereço http(s) completo, como https://example.com; veio "${value}".`);
+    throw new Error(
+      `${variable} precisa ser um endereço http(s) completo, como https://example.com; veio "${value}".`,
+    );
   }
   return url.origin;
 }

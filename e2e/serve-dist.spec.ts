@@ -20,15 +20,20 @@ base('uma URL com % malformado recebe 400 e o servidor continua de pé', async (
   expect((await request.get('/')).status()).toBe(200);
 });
 
-base('o servidor atende pelo loopback e não pelo IP da rede local', async ({ request, baseURL }) => {
-  const lan = lanAddress();
-  base.skip(!lan, 'a máquina não tem IPv4 fora do loopback');
-  expect((await request.get('/')).status()).toBe(200);
+base(
+  'o servidor atende pelo loopback e não pelo IP da rede local',
+  async ({ request, baseURL }) => {
+    const lan = lanAddress();
+    base.skip(!lan, 'a máquina não tem IPv4 fora do loopback');
+    expect((await request.get('/')).status()).toBe(200);
 
-  const port = new URL(baseURL!).port;
-  const reached = await fetch(`http://${lan}:${port}/`, { signal: AbortSignal.timeout(2_000) }).then(
-    () => true,
-    () => false,
-  );
-  expect(reached, 'o IP da rede local não deveria responder').toBe(false);
-});
+    const port = new URL(baseURL!).port;
+    const reached = await fetch(`http://${lan}:${port}/`, {
+      signal: AbortSignal.timeout(2_000),
+    }).then(
+      () => true,
+      () => false,
+    );
+    expect(reached, 'o IP da rede local não deveria responder').toBe(false);
+  },
+);

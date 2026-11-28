@@ -7,7 +7,13 @@ import { stubRects } from '../../testing/fake-rect';
 
 @Component({
   imports: [SpotlightDirective],
-  template: `<div appSpotlight data-left="100" data-top="50" data-width="300" data-height="200"></div>`,
+  template: `<div
+    appSpotlight
+    data-left="100"
+    data-top="50"
+    data-width="300"
+    data-height="200"
+  ></div>`,
 })
 class SpotlightHost {}
 

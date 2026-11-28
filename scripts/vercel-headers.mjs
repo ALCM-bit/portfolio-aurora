@@ -15,7 +15,9 @@ export function loadVercelConfig(path = process.env.VERCEL_CONFIG ?? 'vercel.jso
  */
 export function sourcePattern(source) {
   if (!/^\/[\w\-.~/]*(\(\.\*\)[\w\-.~/]*)*$/.test(source)) {
-    throw new Error(`vercel.json: o source "${source}" usa sintaxe que scripts/vercel-headers.mjs não emula`);
+    throw new Error(
+      `vercel.json: o source "${source}" usa sintaxe que scripts/vercel-headers.mjs não emula`,
+    );
   }
   const literal = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`^${source.split('(.*)').map(literal).join('(.*)')}$`);

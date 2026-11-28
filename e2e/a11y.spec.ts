@@ -33,9 +33,15 @@ for (const scheme of ['dark', 'light'] as const) {
     await page.goto('/');
     await revealAll(page);
 
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
     const summary = violations.map(
-      (v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 6).map((node) => node.target.join(' ')).join(' | ')}`,
+      (v) =>
+        `${v.id} (${v.impact}): ${v.nodes
+          .slice(0, 6)
+          .map((node) => node.target.join(' '))
+          .join(' | ')}`,
     );
     expect(summary).toEqual([]);
   });

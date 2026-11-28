@@ -14,8 +14,16 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-type Box = { x: number; y: number; w: number; h: number };
-type Capture = { png: PNG; boxes: Record<string, Box | null> };
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+interface Capture {
+  png: PNG;
+  boxes: Record<string, Box | null>;
+}
 
 const REFERENCE = pathToFileURL(resolve('reference/aurora.html')).href;
 const OUT = resolve('test-results/parity');
@@ -45,16 +53,21 @@ async function capture(page: Page, url: string): Promise<Capture> {
   await page.evaluate(() => document.fonts.ready);
   const missing = await page.evaluate((families) => {
     const loaded = new Set(
-      [...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/["']/g, '')),
+      [...document.fonts]
+        .filter((face) => face.status === 'loaded')
+        .map((face) => face.family.replace(/["']/g, '')),
     );
     return families.filter((family) => !loaded.has(family));
   }, FAMILIES);
-  if (missing.length) throw new Error(`fontes sem carregar em ${url}: ${missing.join(', ')} (rede?)`);
+  if (missing.length)
+    throw new Error(`fontes sem carregar em ${url}: ${missing.join(', ')} (rede?)`);
   // O relógio muda com o tempo: fixa a mesma hora nas duas páginas. Troca só os textos da hora e
   // do minuto, para o <span> dos dois pontos manter o estilo do componente no build.
   await page.evaluate(() => {
     const clock = document.querySelector('.clock');
-    const texts = clock ? [...clock.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE) : [];
+    const texts = clock
+      ? [...clock.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE)
+      : [];
     if (texts.length === 2) {
       texts[0].textContent = '12';
       texts[1].textContent = '00';

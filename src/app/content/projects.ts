@@ -3,25 +3,33 @@ import { LocalizedText, SectionHeading, t } from './types';
 /* Seção Projetos: o deck de cartões, cada um com o seu diagrama. */
 
 export type ProjectTheme = 'purple' | 'celadon' | 'orchid';
-export type ProjectLink = { readonly label: string; readonly url: string; readonly primary?: boolean };
+export interface ProjectLink {
+  readonly label: string;
+  readonly url: string;
+  readonly primary?: boolean;
+}
 
 /** Caminho em etapas numeradas (ProcessaVideo). */
-export type PipelineDiagram = {
+export interface PipelineDiagram {
   readonly kind: 'pipeline';
   readonly ariaLabel: LocalizedText;
   readonly caption: LocalizedText;
-  readonly steps: readonly { readonly n: number; readonly title: LocalizedText; readonly service: string }[];
-};
+  readonly steps: readonly {
+    readonly n: number;
+    readonly title: LocalizedText;
+    readonly service: string;
+  }[];
+}
 /** Núcleo com adaptadores em órbita (SlimeGoals). */
-export type OrbitDiagram = {
+export interface OrbitDiagram {
   readonly kind: 'orbit';
   readonly ariaLabel: LocalizedText;
   readonly caption: LocalizedText;
   readonly core: { readonly title: string; readonly sub: LocalizedText };
   readonly adapters: readonly string[];
-};
+}
 /** Pedido atravessando módulos (Controle de pedidos). */
-export type ModulesDiagram = {
+export interface ModulesDiagram {
   readonly kind: 'modules';
   readonly ariaLabel: LocalizedText;
   readonly caption: LocalizedText;
@@ -29,22 +37,25 @@ export type ModulesDiagram = {
   readonly moduleLabel: LocalizedText;
   readonly modules: readonly LocalizedText[];
   readonly final: { readonly title: string; readonly status: LocalizedText };
-};
+}
 export type ProjectDiagram = PipelineDiagram | OrbitDiagram | ModulesDiagram;
 
-export type Project = {
+export interface Project {
   readonly slug: string;
   readonly theme: ProjectTheme;
   readonly context: LocalizedText;
   readonly title: { readonly plain: string; readonly emphasis: string };
   readonly summary: LocalizedText;
   /** Requisito → decisão de arquitetura. */
-  readonly decisions?: readonly { readonly requirement: LocalizedText; readonly decision: string }[];
+  readonly decisions?: readonly {
+    readonly requirement: LocalizedText;
+    readonly decision: string;
+  }[];
   readonly tags: readonly string[];
   readonly links: readonly ProjectLink[];
   readonly team?: readonly string[];
   readonly diagram: ProjectDiagram;
-};
+}
 
 export const projectsSection: SectionHeading = {
   eyebrow: t('Projetos'),
@@ -59,7 +70,9 @@ export const projects: readonly Project[] = [
     theme: 'purple',
     context: t('Hackathon FIAP · equipe de 5 · três repositórios'),
     title: { plain: 'Processa', emphasis: 'Video' },
-    summary: t('O usuário envia vídeos e recebe um .zip com os quadros extraídos. A API em .NET responde rápido e entrega o trabalho pesado a uma fila, para aguentar picos sem perder pedidos.'),
+    summary: t(
+      'O usuário envia vídeos e recebe um .zip com os quadros extraídos. A API em .NET responde rápido e entrega o trabalho pesado a uma fila, para aguentar picos sem perder pedidos.',
+    ),
     decisions: [
       { requirement: t('Não perder pedidos em pico'), decision: 'fila SQS' },
       { requirement: t('Vários vídeos ao mesmo tempo'), decision: 'Lambda + auto scaling' },
@@ -76,7 +89,9 @@ export const projects: readonly Project[] = [
     team: ['Eric Silva', 'Felipe Magalhães', 'Higor Hotz', 'Paulo Avelino', 'Victor Duarte'],
     diagram: {
       kind: 'pipeline',
-      ariaLabel: t('Caminho de um vídeo em sete etapas: login, upload, guardar, enfileirar, processar, empacotar e avisar'),
+      ariaLabel: t(
+        'Caminho de um vídeo em sete etapas: login, upload, guardar, enfileirar, processar, empacotar e avisar',
+      ),
       caption: t('1 a 3 respondem na hora · 4 a 7 rodam em segundo plano'),
       steps: [
         { n: 1, title: t('Login'), service: 'Cognito' },
@@ -94,7 +109,9 @@ export const projects: readonly Project[] = [
     theme: 'celadon',
     context: t('Projeto pessoal · em desenvolvimento'),
     title: { plain: 'Slime', emphasis: 'Goals' },
-    summary: t('Gerenciador de metas diárias e semanais com lembretes, check-ins e relatórios. Roda primeiro no Linux e depois no Android. O Core não conhece UI, banco nem plataforma, e um teste de arquitetura garante isso.'),
+    summary: t(
+      'Gerenciador de metas diárias e semanais com lembretes, check-ins e relatórios. Roda primeiro no Linux e depois no Android. O Core não conhece UI, banco nem plataforma, e um teste de arquitetura garante isso.',
+    ),
     tags: ['.NET 10', 'Avalonia 12', 'MVVM', 'SQLite', 'Dapper', 'xUnit v3'],
     links: [{ label: 'Repositório', url: 'https://github.com/ALCM-bit/SlimeGoals', primary: true }],
     diagram: {
@@ -110,12 +127,22 @@ export const projects: readonly Project[] = [
     theme: 'orchid',
     context: t('Tech Challenge FIAP · em equipe'),
     title: { plain: 'Controle de ', emphasis: 'pedidos' },
-    summary: t('Autoatendimento de fast-food com quatro módulos definidos por Event Storming, pagamento por webhook do Mercado Pago e deploy em Docker Compose e Kubernetes.'),
+    summary: t(
+      'Autoatendimento de fast-food com quatro módulos definidos por Event Storming, pagamento por webhook do Mercado Pago e deploy em Docker Compose e Kubernetes.',
+    ),
     tags: ['C# · .NET', 'DDD', 'Clean Architecture', 'MongoDB Atlas', 'Docker', 'Kubernetes'],
-    links: [{ label: 'Repositório', url: 'https://github.com/ALCM-bit/TechChalange_ControleDePedidos', primary: true }],
+    links: [
+      {
+        label: 'Repositório',
+        url: 'https://github.com/ALCM-bit/TechChalange_ControleDePedidos',
+        primary: true,
+      },
+    ],
     diagram: {
       kind: 'modules',
-      ariaLabel: t('Um pedido passa por quatro módulos: clientes, produtos, pedidos e checkout, e termina com a confirmação de pagamento'),
+      ariaLabel: t(
+        'Um pedido passa por quatro módulos: clientes, produtos, pedidos e checkout, e termina com a confirmação de pagamento',
+      ),
       caption: t('monólito modular · um pedido atravessa os quatro módulos'),
       moduleLabel: t('módulo'),
       modules: [t('Clientes'), t('Produtos'), t('Pedidos'), t('Checkout')],

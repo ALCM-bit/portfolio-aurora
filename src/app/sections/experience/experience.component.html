@@ -20,7 +20,9 @@
             <div>
               <ul>
                 @for (item of job.highlights; track $index) {
-                  <li><b>{{ item.title | localize }}</b><span>{{ item.text | localize }}</span></li>
+                  <li>
+                    <b>{{ item.title | localize }}</b><span>{{ item.text | localize }}</span>
+                  </li>
                 }
               </ul>
             </div>

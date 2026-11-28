@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { projects, type PipelineDiagram as PipelineData } from '../../content';
 import { PipelineDiagram } from './pipeline-diagram.component';
 
-const pipeline = projects.find((project) => project.diagram.kind === 'pipeline')!.diagram as PipelineData;
+const pipeline = projects.find((project) => project.diagram.kind === 'pipeline')!
+  .diagram as PipelineData;
 
 describe('PipelineDiagram', () => {
   afterEach(() => TestBed.resetTestingModule());
@@ -29,12 +30,32 @@ describe('PipelineDiagram', () => {
   it('desenha os 7 nós com número, etapa e serviço, na ordem do conteúdo', async () => {
     const all = nodes(await render());
     expect(all).toHaveLength(7);
-    expect(all.map((node) => text(node, 'n').textContent)).toEqual(['1', '2', '3', '4', '5', '6', '7']);
+    expect(all.map((node) => text(node, 'n').textContent)).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+    ]);
     expect(all.map((node) => text(node, 't').textContent)).toEqual([
-      'Login', 'Upload', 'Guardar', 'Enfileirar', 'Processar', 'Empacotar', 'Avisar',
+      'Login',
+      'Upload',
+      'Guardar',
+      'Enfileirar',
+      'Processar',
+      'Empacotar',
+      'Avisar',
     ]);
     expect(all.map((node) => text(node, 's').textContent)).toEqual([
-      'Cognito', 'API .NET · ECS', 'DynamoDB · S3', 'SQS', 'Lambda · Python', '.zip no S3', 'e-mail pelo SES',
+      'Cognito',
+      'API .NET · ECS',
+      'DynamoDB · S3',
+      'SQS',
+      'Lambda · Python',
+      '.zip no S3',
+      'e-mail pelo SES',
     ]);
   });
 
@@ -46,27 +67,60 @@ describe('PipelineDiagram', () => {
     ]);
     const all = nodes(svg);
     expect(all.map((node) => attrs(node.querySelector('circle')!, 'cx', 'cy', 'r'))).toEqual([
-      ['56', '90', '15'], ['200', '90', '15'], ['344', '90', '15'], ['344', '200', '15'],
-      ['200', '200', '15'], ['56', '200', '15'], ['200', '310', '15'],
+      ['56', '90', '15'],
+      ['200', '90', '15'],
+      ['344', '90', '15'],
+      ['344', '200', '15'],
+      ['200', '200', '15'],
+      ['56', '200', '15'],
+      ['200', '310', '15'],
     ]);
     expect(all.map((node) => attrs(text(node, 'n'), 'x', 'y'))).toEqual([
-      ['56', '94.5'], ['200', '94.5'], ['344', '94.5'], ['344', '204.5'],
-      ['200', '204.5'], ['56', '204.5'], ['200', '314.5'],
+      ['56', '94.5'],
+      ['200', '94.5'],
+      ['344', '94.5'],
+      ['344', '204.5'],
+      ['200', '204.5'],
+      ['56', '204.5'],
+      ['200', '314.5'],
     ]);
     // Título e serviço: acima dos nós da 1ª linha e do 6º, abaixo do 4º e do 5º, à direita do 7º.
-    expect(all.map((node) => [...attrs(text(node, 't'), 'x', 'y'), ...attrs(text(node, 's'), 'x', 'y')])).toEqual([
-      ['56', '50', '56', '66'], ['200', '50', '200', '66'], ['344', '50', '344', '66'], ['344', '240', '344', '256'],
-      ['200', '240', '200', '256'], ['56', '158', '56', '174'], ['226', '308', '226', '324'],
+    expect(
+      all.map((node) => [...attrs(text(node, 't'), 'x', 'y'), ...attrs(text(node, 's'), 'x', 'y')]),
+    ).toEqual([
+      ['56', '50', '56', '66'],
+      ['200', '50', '200', '66'],
+      ['344', '50', '344', '66'],
+      ['344', '240', '344', '256'],
+      ['200', '240', '200', '256'],
+      ['56', '158', '56', '174'],
+      ['226', '308', '226', '324'],
     ]);
     expect(all.map((node) => node.style.getPropertyValue('--d'))).toEqual([
-      '0s', '.86s', '1.73s', '2.39s', '3.25s', '4.12s', '5.64s',
+      '0s',
+      '.86s',
+      '1.73s',
+      '2.39s',
+      '3.25s',
+      '4.12s',
+      '5.64s',
     ]);
   });
 
   it('só a última etapa alinha o texto pelo começo (.st), ao lado do nó', async () => {
     const all = nodes(await render());
-    expect(all.map((node) => [text(node, 't'), text(node, 's')].map((el) => el.classList.contains('st')))).toEqual([
-      [false, false], [false, false], [false, false], [false, false], [false, false], [false, false], [true, true],
+    expect(
+      all.map((node) =>
+        [text(node, 't'), text(node, 's')].map((el) => el.classList.contains('st')),
+      ),
+    ).toEqual([
+      [false, false],
+      [false, false],
+      [false, false],
+      [false, false],
+      [false, false],
+      [false, false],
+      [true, true],
     ]);
   });
 });

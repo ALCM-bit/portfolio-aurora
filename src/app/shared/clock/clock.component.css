@@ -1,4 +1,18 @@
 /* O .clock de reference/aurora.html: dois pontos piscando em --accent2. */
-:host{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-span{color:var(--accent2);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:.25}}
+:host {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+span {
+  color: var(--accent2);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}

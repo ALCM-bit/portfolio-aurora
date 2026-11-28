@@ -32,7 +32,17 @@ describe('About', () => {
       this: HTMLElement,
     ) {
       const { top, height } = this.classList.contains('say') ? say : { top: pageTop, height: 100 };
-      return { top, height, bottom: top + height, left: 0, right: 100, width: 100, x: 0, y: top, toJSON: () => ({}) } as DOMRect;
+      return {
+        top,
+        height,
+        bottom: top + height,
+        left: 0,
+        right: 100,
+        width: 100,
+        x: 0,
+        y: top,
+        toJSON: () => ({}),
+      } as DOMRect;
     });
   });
 
@@ -53,11 +63,15 @@ describe('About', () => {
   }
   const host = (f: ComponentFixture<About>): HTMLElement => f.nativeElement;
   const statement = (f: ComponentFixture<About>) => host(f).querySelector<HTMLElement>('p.say')!;
-  const words = (f: ComponentFixture<About>) => [...host(f).querySelectorAll<HTMLElement>('.say .wd')];
+  const words = (f: ComponentFixture<About>) => [
+    ...host(f).querySelectorAll<HTMLElement>('.say .wd'),
+  ];
   const litFlags = (f: ComponentFixture<About>) => words(f).map((w) => w.classList.contains('lit'));
   const texts = (f: ComponentFixture<About>, selector: string) =>
     [...host(f).querySelectorAll(selector)].map((el) => el.textContent);
-  const cards = (f: ComponentFixture<About>) => [...host(f).querySelectorAll<HTMLElement>('.bento > .card')];
+  const cards = (f: ComponentFixture<About>) => [
+    ...host(f).querySelectorAll<HTMLElement>('.bento > .card'),
+  ];
 
   /** Põe o topo da frase em `top` e entrega o quadro de scroll. */
   async function moveStatementTo(f: ComponentFixture<About>, top: number) {
@@ -110,8 +124,17 @@ describe('About', () => {
     expect(host(f).querySelector('.c-clock .clock')).not.toBeNull();
     expect(texts(f, '.c-edu h3')).toEqual(['Da mecatrônica à arquitetura de software.']);
     expect(texts(f, '.c-edu h3 em')).toEqual(['arquitetura de software.']);
-    expect(texts(f, '.edu b')).toEqual(['Técnico em Mecatrônica', 'Ciência da Computação', 'Pós em Arquitetura de Software']);
-    expect(texts(f, '.how b')).toEqual(['Domínio primeiro', 'Acoplamento baixo', 'Migração em fatias', 'Observável']);
+    expect(texts(f, '.edu b')).toEqual([
+      'Técnico em Mecatrônica',
+      'Ciência da Computação',
+      'Pós em Arquitetura de Software',
+    ]);
+    expect(texts(f, '.how b')).toEqual([
+      'Domínio primeiro',
+      'Acoplamento baixo',
+      'Migração em fatias',
+      'Observável',
+    ]);
   });
 
   it('"Sobre" é o h2 da seção; anéis e setas decorativos ficam fora do leitor de tela', async () => {
@@ -121,13 +144,20 @@ describe('About', () => {
     expect(heading?.classList).toContain('eyebrow');
     expect(host(f).querySelector('.pulse')?.getAttribute('aria-hidden')).toBe('true');
     const arrows = [...host(f).querySelectorAll('.how i')];
-    expect(arrows.map((i) => i.getAttribute('aria-hidden'))).toEqual(['true', 'true', 'true', 'true']);
+    expect(arrows.map((i) => i.getAttribute('aria-hidden'))).toEqual([
+      'true',
+      'true',
+      'true',
+      'true',
+    ]);
   });
 
   it('abaixo da dobra, os cartões entram ao aparecer e os números contam a partir de zero', async () => {
     pageTop = 2000;
     const f = await render();
-    expect(cards(f).map((card) => card.classList.contains('pre'))).toEqual(cards(f).map(() => true));
+    expect(cards(f).map((card) => card.classList.contains('pre'))).toEqual(
+      cards(f).map(() => true),
+    );
     expect(texts(f, '.num')).toEqual(['~0/semana', '0–0h', '0–0']);
   });
 
@@ -135,9 +165,13 @@ describe('About', () => {
     media = installFakeMatchMedia({ [FINE_POINTER_QUERY]: true });
     const f = await render();
     for (const card of cards(f)) {
-      card.dispatchEvent(new MouseEvent('pointermove', { clientX: 30, clientY: 40, bubbles: true }));
+      card.dispatchEvent(
+        new MouseEvent('pointermove', { clientX: 30, clientY: 40, bubbles: true }),
+      );
     }
-    expect(cards(f).map((card) => card.style.getPropertyValue('--mx'))).toEqual(cards(f).map(() => '30px'));
+    expect(cards(f).map((card) => card.style.getPropertyValue('--mx'))).toEqual(
+      cards(f).map(() => '30px'),
+    );
   });
 
   it('é a seção "sobre" do scroll spy', async () => {

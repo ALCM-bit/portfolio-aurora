@@ -8,7 +8,10 @@ import { localize } from '../shared/localize.pipe';
  * Origem pública do site, sem barra no fim. No prerender vem do ambiente do build
  * (app.config.server.ts, docs/adr/0004); sem isso, fica o endereço provisório de content/site.ts.
  */
-export const SITE_URL = new InjectionToken<string>('SITE_URL', { providedIn: 'root', factory: () => siteUrl });
+export const SITE_URL = new InjectionToken<string>('SITE_URL', {
+  providedIn: 'root',
+  factory: () => siteUrl,
+});
 
 /**
  * Metadados no <head>: título, descrição, canonical, Open Graph, Twitter Card e JSON-LD Person (SPEC §8).
@@ -45,7 +48,8 @@ export class SeoService {
       'image:height': String(shareImage.height),
       'image:alt': imageAlt,
     };
-    for (const [key, content] of Object.entries(openGraph)) this.meta.updateTag({ property: `og:${key}`, content });
+    for (const [key, content] of Object.entries(openGraph))
+      this.meta.updateTag({ property: `og:${key}`, content });
 
     const twitter: Record<string, string> = {
       card: 'summary_large_image',
@@ -54,7 +58,8 @@ export class SeoService {
       image,
       'image:alt': imageAlt,
     };
-    for (const [key, content] of Object.entries(twitter)) this.meta.updateTag({ name: `twitter:${key}`, content });
+    for (const [key, content] of Object.entries(twitter))
+      this.meta.updateTag({ name: `twitter:${key}`, content });
 
     this.jsonLd(person(page));
   }

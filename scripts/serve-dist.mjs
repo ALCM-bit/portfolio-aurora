@@ -39,7 +39,10 @@ const COMPRESSIBLE = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg
 function encode(acceptEncoding, type, body) {
   if (!COMPRESSIBLE.test(type)) return { body };
   if (/\bbr\b/.test(acceptEncoding)) {
-    return { encoding: 'br', body: brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) };
+    return {
+      encoding: 'br',
+      body: brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }),
+    };
   }
   if (/\bgzip\b/.test(acceptEncoding)) return { encoding: 'gzip', body: gzipSync(body) };
   return { body };

@@ -7,12 +7,16 @@
           <div class="pj-in">
             <div>
               <span class="lb">{{ project.context | localize }}</span>
+              <!-- prettier-ignore -->
               <h3>{{ project.title.plain }}<em>{{ project.title.emphasis }}</em></h3>
               <p>{{ project.summary | localize }}</p>
               @if (project.decisions; as decisions) {
                 <dl class="dec">
                   @for (row of decisions; track $index) {
-                    <div><dt>{{ row.requirement | localize }}</dt><dd>{{ row.decision }}</dd></div>
+                    <div>
+                      <dt>{{ row.requirement | localize }}</dt>
+                      <dd>{{ row.decision }}</dd>
+                    </div>
                   }
                 </dl>
               }
@@ -23,7 +27,9 @@
               </ul>
               <div class="pj-links">
                 @for (link of project.links; track link.url) {
-                  <a [href]="link.url" [class.alt]="!link.primary" target="_blank" rel="noopener">{{ link.label }}</a>
+                  <a [href]="link.url" [class.alt]="!link.primary" target="_blank" rel="noopener">{{
+                    link.label
+                  }}</a>
                 }
               </div>
             </div>

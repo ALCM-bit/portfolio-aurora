@@ -26,7 +26,9 @@ function tabStops(page: Page): Locator[] {
   const contact = page.locator('#contato');
   return [
     nav.getByRole('link', { name: 'FM, Início' }),
-    ...['Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato'].map((name) => nav.getByRole('link', { name, exact: true })),
+    ...['Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato'].map((name) =>
+      nav.getByRole('link', { name, exact: true }),
+    ),
     nav.getByRole('button', { name: TOGGLE }),
     page.getByRole('link', { name: /ir para a seção Sobre$/ }),
     page.locator('#experiencia').getByRole('button', { name: /MXM Sistemas/ }),
@@ -41,10 +43,19 @@ function tabStops(page: Page): Locator[] {
 }
 
 for (const scheme of ['dark', 'light'] as const) {
-  test(`o Tab passa por menu, tema, empresas, projetos e contato, com o foco visível (${scheme})`, async ({ page }) => {
+  test(`o Tab passa por menu, tema, empresas, projetos e contato, com o foco visível (${scheme})`, async ({
+    page,
+  }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/');
-    await expect(page.locator('#projetos').getByRole('link')).toHaveText(['API', 'Lambda', 'Infra', 'Vídeo', 'Repositório', 'Repositório']);
+    await expect(page.locator('#projetos').getByRole('link')).toHaveText([
+      'API',
+      'Lambda',
+      'Infra',
+      'Vídeo',
+      'Repositório',
+      'Repositório',
+    ]);
     const color = await accent2(page);
 
     for (const [i, stop] of tabStops(page).entries()) {
@@ -56,7 +67,9 @@ for (const scheme of ['dark', 'light'] as const) {
     }
     // depois do "voltar ao topo", o foco sai da página: não há armadilha nem parada escondida
     await page.keyboard.press('Tab');
-    await expect.poll(() => page.evaluate(() => document.activeElement === document.body)).toBe(true);
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement === document.body))
+      .toBe(true);
   });
 }
 

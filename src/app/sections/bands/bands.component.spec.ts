@@ -45,7 +45,9 @@ describe('Bands', () => {
     await fixture.whenStable();
     return fixture;
   }
-  const tracks = (f: ComponentFixture<Bands>): HTMLElement[] => [...f.nativeElement.querySelectorAll('.track')];
+  const tracks = (f: ComponentFixture<Bands>): HTMLElement[] => [
+    ...f.nativeElement.querySelectorAll('.track'),
+  ];
   /** Quanto cada trilha andou para a esquerda (o -x do translate3d). */
   const positions = (f: ComponentFixture<Bands>) =>
     tracks(f).map((el) => {
@@ -56,10 +58,21 @@ describe('Bands', () => {
   it('duas trilhas com quatro cópias das palavras, escondidas de leitores de tela', async () => {
     const f = await render();
     expect(f.nativeElement.querySelector('.bands')?.getAttribute('aria-hidden')).toBe('true');
-    const words = (el: HTMLElement) => [...el.querySelectorAll('span')].map((span) => span.textContent);
+    const words = (el: HTMLElement) =>
+      [...el.querySelectorAll('span')].map((span) => span.textContent);
     const [one, two] = tracks(f);
-    expect(words(one)).toEqual([...bands.primary, ...bands.primary, ...bands.primary, ...bands.primary]);
-    expect(words(two)).toEqual([...bands.secondary, ...bands.secondary, ...bands.secondary, ...bands.secondary]);
+    expect(words(one)).toEqual([
+      ...bands.primary,
+      ...bands.primary,
+      ...bands.primary,
+      ...bands.primary,
+    ]);
+    expect(words(two)).toEqual([
+      ...bands.secondary,
+      ...bands.secondary,
+      ...bands.secondary,
+      ...bands.secondary,
+    ]);
   });
 
   it('a 2ª trilha começa meia unidade adiante', async () => {

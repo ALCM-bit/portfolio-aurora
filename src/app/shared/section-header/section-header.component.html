@@ -3,7 +3,11 @@
   <h2>
     <span>
       @for (segment of heading().title; track $index) {
-        @if (segment.emphasis) {<em>{{ segment.text | localize }}</em>} @else {<ng-container>{{ segment.text | localize }}</ng-container>}
+        @if (segment.emphasis) {
+          <em>{{ segment.text | localize }}</em>
+        } @else {
+          <ng-container>{{ segment.text | localize }}</ng-container>
+        }
       }
     </span>
   </h2>

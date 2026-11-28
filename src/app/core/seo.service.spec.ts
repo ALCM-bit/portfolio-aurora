@@ -5,13 +5,16 @@ import { SITE_URL, SeoService } from './seo.service';
 describe('SeoService', () => {
   afterEach(() => {
     document.head
-      .querySelectorAll('meta[name], meta[property], link[rel="canonical"], script[type="application/ld+json"]')
+      .querySelectorAll(
+        'meta[name], meta[property], link[rel="canonical"], script[type="application/ld+json"]',
+      )
       .forEach((el) => el.remove());
     TestBed.resetTestingModule();
   });
 
   function apply(origin?: string): SeoService {
-    if (origin) TestBed.configureTestingModule({ providers: [{ provide: SITE_URL, useValue: origin }] });
+    if (origin)
+      TestBed.configureTestingModule({ providers: [{ provide: SITE_URL, useValue: origin }] });
     const service = TestBed.inject(SeoService);
     service.apply();
     return service;
@@ -22,9 +25,13 @@ describe('SeoService', () => {
   /** { 'og:title': '…', … } com as metas cujo atributo `attr` começa por `prefix`. */
   const metas = (attr: 'name' | 'property', prefix: string) =>
     Object.fromEntries(
-      [...head().querySelectorAll(`meta[${attr}^="${prefix}"]`)].map((m) => [m.getAttribute(attr), m.getAttribute('content')]),
+      [...head().querySelectorAll(`meta[${attr}^="${prefix}"]`)].map((m) => [
+        m.getAttribute(attr),
+        m.getAttribute('content'),
+      ]),
     );
-  const jsonLd = () => JSON.parse(head().querySelector('script[type="application/ld+json"]')!.textContent!);
+  const jsonLd = () =>
+    JSON.parse(head().querySelector('script[type="application/ld+json"]')!.textContent!);
 
   it('escreve o título e a descrição de content/site.ts', () => {
     apply('https://site.test');
@@ -78,9 +85,20 @@ describe('SeoService', () => {
       email: profile.links.email,
       sameAs: [profile.links.linkedin, profile.links.github],
       knowsAbout: [
-        'C#', '.NET', 'SQL', 'Oracle', 'MongoDB',
-        'Microsserviços', 'DDD', 'Docker', 'AWS',
-        'Angular', 'TypeScript', 'HTML', 'CSS', 'JavaScript',
+        'C#',
+        '.NET',
+        'SQL',
+        'Oracle',
+        'MongoDB',
+        'Microsserviços',
+        'DDD',
+        'Docker',
+        'AWS',
+        'Angular',
+        'TypeScript',
+        'HTML',
+        'CSS',
+        'JavaScript',
       ],
     });
   });

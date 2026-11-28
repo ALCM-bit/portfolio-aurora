@@ -49,8 +49,26 @@ export const profile = {
 /* ------------------------------------------------------------------ faixas */
 
 export const bands = {
-  primary: ['C#', '.NET 8', 'DDD', 'Microsserviços', 'AWS', 'Clean Architecture', 'Docker', 'Mensageria'],
-  secondary: ['Angular', 'TypeScript', 'SQL', 'Oracle', 'MongoDB', 'Terraform', 'Kubernetes', 'SpecFlow'],
+  primary: [
+    'C#',
+    '.NET 8',
+    'DDD',
+    'Microsserviços',
+    'AWS',
+    'Clean Architecture',
+    'Docker',
+    'Mensageria',
+  ],
+  secondary: [
+    'Angular',
+    'TypeScript',
+    'SQL',
+    'Oracle',
+    'MongoDB',
+    'Terraform',
+    'Kubernetes',
+    'SpecFlow',
+  ],
 } as const;
 
 /* ------------------------------------------------------------------ sobre */
@@ -59,22 +77,47 @@ export const bands = {
 export const aboutStatement: { text: LocalizedText; emphasis?: boolean }[] = [
   { text: t('Fullstack no papel, ') },
   { text: t('back-end por escolha.'), emphasis: true },
-  { text: t(' Construo APIs em C# e .NET, modelo domínios com DDD e ajudo sistemas legados a virarem microsserviços ') },
+  {
+    text: t(
+      ' Construo APIs em C# e .NET, modelo domínios com DDD e ajudo sistemas legados a virarem microsserviços ',
+    ),
+  },
   { text: t('sem parar a operação.'), emphasis: true },
 ];
 
 export const now = {
   label: t('Agora'),
   company: 'MXM Sistemas',
-  summary: t('Full Stack Developer no módulo de Compras: modernização de legado e sustentação crítica.'),
+  summary: t(
+    'Full Stack Developer no módulo de Compras: modernização de legado e sustentação crítica.',
+  ),
   since: t('desde ago 2023'),
 };
 
 /** value é animado contando do zero; prefixo "~" e separador "–" são mantidos. */
-export const metrics: { label: LocalizedText; value: string; unit?: LocalizedText; detail: LocalizedText }[] = [
-  { label: t('Incidentes urgentes'), value: '~6', unit: t('/semana'), detail: t('Resolvidos no módulo de Compras, mantendo o sistema estável.') },
-  { label: t('SLA cumprido'), value: '8–40', unit: t('h'), detail: t('Conforme a criticidade de cada chamado.') },
-  { label: t('Processos por mês'), value: '50–100', detail: t('Baixados só nas partes necessárias na PGFN, acelerando a análise jurídica.') },
+export const metrics: {
+  label: LocalizedText;
+  value: string;
+  unit?: LocalizedText;
+  detail: LocalizedText;
+}[] = [
+  {
+    label: t('Incidentes urgentes'),
+    value: '~6',
+    unit: t('/semana'),
+    detail: t('Resolvidos no módulo de Compras, mantendo o sistema estável.'),
+  },
+  {
+    label: t('SLA cumprido'),
+    value: '8–40',
+    unit: t('h'),
+    detail: t('Conforme a criticidade de cada chamado.'),
+  },
+  {
+    label: t('Processos por mês'),
+    value: '50–100',
+    detail: t('Baixados só nas partes necessárias na PGFN, acelerando a análise jurídica.'),
+  },
 ];
 
 export const clockCard = {
@@ -84,11 +127,32 @@ export const clockCard = {
 
 export const education = {
   label: t('Formação'),
-  title: [{ text: t('Da mecatrônica à ') }, { text: t('arquitetura de software.'), emphasis: true }],
+  title: [
+    { text: t('Da mecatrônica à ') },
+    { text: t('arquitetura de software.'), emphasis: true },
+  ],
   items: [
-    { years: '2017 – 2020', from: '2017-07', to: '2020-06', course: t('Técnico em Mecatrônica'), school: 'ETEC Martin Luther King' },
-    { years: '2020 – 2023', from: '2020-01', to: '2023-12', course: t('Ciência da Computação'), school: 'Centro Universitário das Américas' },
-    { years: '2024 – 2025', from: '2024-02', to: '2025-03', course: t('Pós em Arquitetura de Software'), school: 'FIAP' },
+    {
+      years: '2017 – 2020',
+      from: '2017-07',
+      to: '2020-06',
+      course: t('Técnico em Mecatrônica'),
+      school: 'ETEC Martin Luther King',
+    },
+    {
+      years: '2020 – 2023',
+      from: '2020-01',
+      to: '2023-12',
+      course: t('Ciência da Computação'),
+      school: 'Centro Universitário das Américas',
+    },
+    {
+      years: '2024 – 2025',
+      from: '2024-02',
+      to: '2025-03',
+      course: t('Pós em Arquitetura de Software'),
+      school: 'FIAP',
+    },
   ],
 };
 
@@ -119,9 +183,24 @@ export const jobs = [
     role: t('Full Stack Developer Júnior'),
     openByDefault: true,
     highlights: [
-      { title: t('Modernização de legado'), text: t('Migro telas de .NET Framework para microbackends em .NET 8 e microfrontends em Angular.') },
-      { title: t('Sustentação crítica'), text: t('Resolvo cerca de 6 incidentes urgentes por semana em Compras, com SLAs de 8 a 40 horas.') },
-      { title: t('Framework interna'), text: t('Desenvolvo telas críticas e componentes reutilizáveis que padronizam novas funcionalidades.') },
+      {
+        title: t('Modernização de legado'),
+        text: t(
+          'Migro telas de .NET Framework para microbackends em .NET 8 e microfrontends em Angular.',
+        ),
+      },
+      {
+        title: t('Sustentação crítica'),
+        text: t(
+          'Resolvo cerca de 6 incidentes urgentes por semana em Compras, com SLAs de 8 a 40 horas.',
+        ),
+      },
+      {
+        title: t('Framework interna'),
+        text: t(
+          'Desenvolvo telas críticas e componentes reutilizáveis que padronizam novas funcionalidades.',
+        ),
+      },
     ],
   },
   {
@@ -133,9 +212,20 @@ export const jobs = [
     role: t('Software Developer · Procuradoria-Geral da Fazenda Nacional'),
     openByDefault: false,
     highlights: [
-      { title: t('Distribuição automática'), text: t('Em equipe, automação que encaminha processos aos responsáveis corretos e reduz retrabalho.') },
-      { title: t('Download seletivo'), text: t('Rotina que baixa só as partes necessárias de 50 a 100 processos por mês.') },
-      { title: t('Sistema de ponto'), text: t('Registro de entradas e saídas do departamento, com relatório mensal.') },
+      {
+        title: t('Distribuição automática'),
+        text: t(
+          'Em equipe, automação que encaminha processos aos responsáveis corretos e reduz retrabalho.',
+        ),
+      },
+      {
+        title: t('Download seletivo'),
+        text: t('Rotina que baixa só as partes necessárias de 50 a 100 processos por mês.'),
+      },
+      {
+        title: t('Sistema de ponto'),
+        text: t('Registro de entradas e saídas do departamento, com relatório mensal.'),
+      },
     ],
   },
 ];
@@ -155,7 +245,9 @@ export const projects = [
     theme: 'purple',
     context: t('Hackathon FIAP · equipe de 5 · três repositórios'),
     title: { plain: 'Processa', emphasis: 'Video' },
-    summary: t('O usuário envia vídeos e recebe um .zip com os quadros extraídos. A API em .NET responde rápido e entrega o trabalho pesado a uma fila, para aguentar picos sem perder pedidos.'),
+    summary: t(
+      'O usuário envia vídeos e recebe um .zip com os quadros extraídos. A API em .NET responde rápido e entrega o trabalho pesado a uma fila, para aguentar picos sem perder pedidos.',
+    ),
     decisions: [
       { requirement: t('Não perder pedidos em pico'), decision: 'fila SQS' },
       { requirement: t('Vários vídeos ao mesmo tempo'), decision: 'Lambda + auto scaling' },
@@ -172,7 +264,9 @@ export const projects = [
     team: ['Eric Silva', 'Felipe Magalhães', 'Higor Hotz', 'Paulo Avelino', 'Victor Duarte'],
     diagram: {
       kind: 'pipeline',
-      ariaLabel: t('Caminho de um vídeo em sete etapas: login, upload, guardar, enfileirar, processar, empacotar e avisar'),
+      ariaLabel: t(
+        'Caminho de um vídeo em sete etapas: login, upload, guardar, enfileirar, processar, empacotar e avisar',
+      ),
       caption: t('1 a 3 respondem na hora · 4 a 7 rodam em segundo plano'),
       steps: [
         { n: 1, title: t('Login'), service: 'Cognito' },
@@ -190,7 +284,9 @@ export const projects = [
     theme: 'celadon',
     context: t('Projeto pessoal · em desenvolvimento'),
     title: { plain: 'Slime', emphasis: 'Goals' },
-    summary: t('Gerenciador de metas diárias e semanais com lembretes, check-ins e relatórios. Roda primeiro no Linux e depois no Android. O Core não conhece UI, banco nem plataforma, e um teste de arquitetura garante isso.'),
+    summary: t(
+      'Gerenciador de metas diárias e semanais com lembretes, check-ins e relatórios. Roda primeiro no Linux e depois no Android. O Core não conhece UI, banco nem plataforma, e um teste de arquitetura garante isso.',
+    ),
     tags: ['.NET 10', 'Avalonia 12', 'MVVM', 'SQLite', 'Dapper', 'xUnit v3'],
     links: [{ label: 'Repositório', url: 'https://github.com/ALCM-bit/SlimeGoals', primary: true }],
     diagram: {
@@ -206,12 +302,22 @@ export const projects = [
     theme: 'orchid',
     context: t('Tech Challenge FIAP · em equipe'),
     title: { plain: 'Controle de ', emphasis: 'pedidos' },
-    summary: t('Autoatendimento de fast-food com quatro módulos definidos por Event Storming, pagamento por webhook do Mercado Pago e deploy em Docker Compose e Kubernetes.'),
+    summary: t(
+      'Autoatendimento de fast-food com quatro módulos definidos por Event Storming, pagamento por webhook do Mercado Pago e deploy em Docker Compose e Kubernetes.',
+    ),
     tags: ['C# · .NET', 'DDD', 'Clean Architecture', 'MongoDB Atlas', 'Docker', 'Kubernetes'],
-    links: [{ label: 'Repositório', url: 'https://github.com/ALCM-bit/TechChalange_ControleDePedidos', primary: true }],
+    links: [
+      {
+        label: 'Repositório',
+        url: 'https://github.com/ALCM-bit/TechChalange_ControleDePedidos',
+        primary: true,
+      },
+    ],
     diagram: {
       kind: 'modules',
-      ariaLabel: t('Um pedido passa por quatro módulos: clientes, produtos, pedidos e checkout, e termina com a confirmação de pagamento'),
+      ariaLabel: t(
+        'Um pedido passa por quatro módulos: clientes, produtos, pedidos e checkout, e termina com a confirmação de pagamento',
+      ),
       caption: t('monólito modular · um pedido atravessa os quatro módulos'),
       modules: [t('Clientes'), t('Produtos'), t('Pedidos'), t('Checkout')],
       final: { title: 'webhook Mercado Pago', status: t('pago ✓') },
@@ -228,7 +334,11 @@ export const skillLevelLabel: Record<SkillLevel, LocalizedText> = {
   experienced: t('experiente'),
 };
 /** Largura da barra de nível. */
-export const skillLevelWidth: Record<SkillLevel, string> = { basic: '34%', competent: '67%', experienced: '100%' };
+export const skillLevelWidth: Record<SkillLevel, string> = {
+  basic: '34%',
+  competent: '67%',
+  experienced: '100%',
+};
 
 export const stackSection = {
   eyebrow: t('Stack'),
@@ -236,7 +346,12 @@ export const stackSection = {
   intro: t('Os níveis são os do meu currículo: básico, competente e experiente.'),
 };
 
-export const stack: { name: LocalizedText; note: LocalizedText; secondary?: boolean; skills: { name: string; level: SkillLevel }[] }[] = [
+export const stack: {
+  name: LocalizedText;
+  note: LocalizedText;
+  secondary?: boolean;
+  skills: { name: string; level: SkillLevel }[];
+}[] = [
   {
     name: t('Back-end'),
     note: t('onde passo a maior parte do tempo'),
@@ -276,7 +391,11 @@ export const stack: { name: LocalizedText; note: LocalizedText; secondary?: bool
 
 export const contact = {
   eyebrow: t('Contato'),
-  title: [{ text: t('Vamos construir') }, { text: t('algo '), lineBreakBefore: true }, { text: t('sólido?'), emphasis: true }],
+  title: [
+    { text: t('Vamos construir') },
+    { text: t('algo '), lineBreakBefore: true },
+    { text: t('sólido?'), emphasis: true },
+  ],
   copyButton: { idle: t('copiar e-mail'), done: t('copiado!'), fallback: t('selecionado') },
   form: {
     fields: {

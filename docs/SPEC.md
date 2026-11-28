@@ -12,10 +12,12 @@ e um formulário de contato que envia e-mail pela Resend. O design é o tema **A
 (.NET, DDD, microsserviços, AWS) e gerar contatos de recrutadores e líderes técnicos.
 
 **Público:**
+
 - Recrutadores técnicos, que leem em 30 a 60 segundos e procuram stack, senioridade e contato.
 - Tech leads e arquitetos, que abrem os projetos e os repositórios para avaliar decisões técnicas.
 
 **Sucesso na v1:**
+
 - Lighthouse ≥ 95 em Performance, Acessibilidade, Boas práticas e SEO, no celular.
 - O link colado no LinkedIn e no WhatsApp mostra título, descrição e imagem.
 - Uma mensagem do formulário chega ao Outlook em menos de 1 minuto, fora do spam.
@@ -23,20 +25,20 @@ e um formulário de contato que envia e-mail pela Resend. O design é o tema **A
 
 ## 2. Escopo
 
-| Item | v1 | Depois |
-| --- | --- | --- |
-| Página única com as seções do Aurora | sim | |
-| Todas as animações do Aurora | sim | |
-| Tema escuro e claro, com botão de alternar | sim | |
-| Formulário de contato com Resend e anti-spam | sim | |
-| Domínio próprio e e-mail encaminhado para o Outlook | sim | |
-| Open Graph, sitemap, robots, JSON-LD | sim | |
-| Analytics sem cookies | sim | |
-| Link para baixar o CV em PDF | sim | |
-| Versão em inglês (`/en`) | | fase 2 |
-| Página de detalhe por projeto (`/projetos/:slug`) | | fase 2 |
-| Blog ou notas técnicas | | fase 3 |
-| API em .NET hospedada fora da Vercel | | fase 3 |
+| Item                                                | v1  | Depois |
+| --------------------------------------------------- | --- | ------ |
+| Página única com as seções do Aurora                | sim |        |
+| Todas as animações do Aurora                        | sim |        |
+| Tema escuro e claro, com botão de alternar          | sim |        |
+| Formulário de contato com Resend e anti-spam        | sim |        |
+| Domínio próprio e e-mail encaminhado para o Outlook | sim |        |
+| Open Graph, sitemap, robots, JSON-LD                | sim |        |
+| Analytics sem cookies                               | sim |        |
+| Link para baixar o CV em PDF                        | sim |        |
+| Versão em inglês (`/en`)                            |     | fase 2 |
+| Página de detalhe por projeto (`/projetos/:slug`)   |     | fase 2 |
+| Blog ou notas técnicas                              |     | fase 3 |
+| API em .NET hospedada fora da Vercel                |     | fase 3 |
 
 Fora do escopo: CMS, login, painel administrativo e banco de dados. O conteúdo vive em arquivos TypeScript versionados.
 
@@ -57,17 +59,17 @@ GitHub (push na main) ──deploy──▶ Vercel
 
 Só a função de contato roda código no servidor. O resto é HTML estático.
 
-| Camada | Escolha | Por quê |
-| --- | --- | --- |
-| Front-end | Angular (última estável), standalone, signals | Mostra a stack do Felipe; tipagem forte |
-| Renderização | Prerender (SSG) com `@angular/ssr` | HTML completo para SEO e preview de link, sem servidor |
-| Hospedagem | Vercel Hobby | Grátis, domínio próprio, HTTPS e preview por PR |
-| Contato | Vercel Function em TypeScript + `zod` | Guarda a chave da Resend fora do navegador |
-| E-mail de saída | Resend | API simples, plano grátis suficiente, DKIM no domínio |
-| Anti-spam | Cloudflare Turnstile + honeypot | Captcha grátis e quase invisível |
-| Limite por IP | Upstash Redis + `@upstash/ratelimit` | Grátis e feito para serverless |
-| DNS e e-mail de entrada | Cloudflare DNS + Email Routing | Grátis; encaminha o e-mail do domínio |
-| Analytics | Vercel Web Analytics | Sem cookies, sem banner |
+| Camada                  | Escolha                                       | Por quê                                                |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------ |
+| Front-end               | Angular (última estável), standalone, signals | Mostra a stack do Felipe; tipagem forte                |
+| Renderização            | Prerender (SSG) com `@angular/ssr`            | HTML completo para SEO e preview de link, sem servidor |
+| Hospedagem              | Vercel Hobby                                  | Grátis, domínio próprio, HTTPS e preview por PR        |
+| Contato                 | Vercel Function em TypeScript + `zod`         | Guarda a chave da Resend fora do navegador             |
+| E-mail de saída         | Resend                                        | API simples, plano grátis suficiente, DKIM no domínio  |
+| Anti-spam               | Cloudflare Turnstile + honeypot               | Captcha grátis e quase invisível                       |
+| Limite por IP           | Upstash Redis + `@upstash/ratelimit`          | Grátis e feito para serverless                         |
+| DNS e e-mail de entrada | Cloudflare DNS + Email Routing                | Grátis; encaminha o e-mail do domínio                  |
+| Analytics               | Vercel Web Analytics                          | Sem cookies, sem banner                                |
 
 Os limites dos planos grátis mudam. Confira nos sites antes de começar.
 
@@ -112,6 +114,7 @@ portfolio/
 ```
 
 Regras:
+
 - Prerender via `@angular/ssr`, `outputMode: "static"`.
 - Código de navegador só dentro de `afterNextRender` ou com `isPlatformBrowser`.
 - Os diagramas SVG são templates Angular, com nós e ligações vindos dos dados.
@@ -130,28 +133,29 @@ e manda um único e-mail para o Felipe pela Resend. Sem resposta automática ao 
 
 **Campos**
 
-| Campo | Regra | Obrigatório |
-| --- | --- | --- |
-| `name` | 2 a 80 caracteres | sim |
-| `email` | e-mail válido, até 254 caracteres | sim |
-| `company` | até 80 caracteres | não |
-| `message` | 10 a 2.000 caracteres | sim |
-| `website` | honeypot escondido; precisa chegar vazio | — |
-| `turnstileToken` | token do widget Turnstile | sim |
+| Campo            | Regra                                    | Obrigatório |
+| ---------------- | ---------------------------------------- | ----------- |
+| `name`           | 2 a 80 caracteres                        | sim         |
+| `email`          | e-mail válido, até 254 caracteres        | sim         |
+| `company`        | até 80 caracteres                        | não         |
+| `message`        | 10 a 2.000 caracteres                    | sim         |
+| `website`        | honeypot escondido; precisa chegar vazio | —           |
+| `turnstileToken` | token do widget Turnstile                | sim         |
 
 **Respostas**
 
-| Status | Quando | Corpo |
-| --- | --- | --- |
-| 202 | E-mail aceito pela Resend | `{ "ok": true }` |
-| 400 | Validação falhou | `{ "ok": false, "errors": { "email": "invalid" } }` |
-| 403 | Turnstile inválido | `{ "ok": false, "error": "captcha" }` |
-| 429 | Mais de 3 envios em 10 min pelo mesmo IP | `{ "ok": false, "error": "rate_limited" }` + `Retry-After` |
-| 502 | Resend recusou ou não respondeu | `{ "ok": false, "error": "send_failed" }` |
+| Status | Quando                                   | Corpo                                                      |
+| ------ | ---------------------------------------- | ---------------------------------------------------------- |
+| 202    | E-mail aceito pela Resend                | `{ "ok": true }`                                           |
+| 400    | Validação falhou                         | `{ "ok": false, "errors": { "email": "invalid" } }`        |
+| 403    | Turnstile inválido                       | `{ "ok": false, "error": "captcha" }`                      |
+| 429    | Mais de 3 envios em 10 min pelo mesmo IP | `{ "ok": false, "error": "rate_limited" }` + `Retry-After` |
+| 502    | Resend recusou ou não respondeu          | `{ "ok": false, "error": "send_failed" }`                  |
 
 Honeypot preenchido: responde 202 sem enviar nada.
 
 **Processamento, em ordem**
+
 1. Aceitar só `POST` com `Content-Type: application/json` e corpo de até 10 KB.
 2. Validar com `zod` (schema em `shared/contact.schema.ts`, usado também no front).
 3. Conferir o honeypot.
@@ -162,6 +166,7 @@ Honeypot preenchido: responde 202 sem enviar nada.
 7. Logar só o status e o id da Resend, nunca a mensagem nem o e-mail do visitante.
 
 **Estados no front**
+
 - Enviando: botão desabilitado, texto "Enviando…".
 - Sucesso: "Mensagem enviada. Respondo em até 2 dias úteis." Formulário limpo.
 - Erro de validação: mensagem sob cada campo, foco no primeiro campo com erro.
@@ -176,16 +181,16 @@ botão de envio no estilo do botão magnético (`.mag`). Ver `docs/DESIGN.md` §
 Registrar no Registro.br (`.com.br`) ou no Cloudflare Registrar (`.dev`) e deixar o DNS no Cloudflare.
 A Resend envia por `send.DOMINIO`, então os MX de envio e de recebimento não conflitam.
 
-| Nome | Tipo | Valor | Para quê |
-| --- | --- | --- | --- |
-| `@` | A | `76.76.21.21` | Vercel (proxy do Cloudflare desligado) |
-| `www` | CNAME | `cname.vercel-dns.com` | Vercel; redireciona para sem www |
-| `@` | MX | gerados pelo Email Routing | Receber e-mail no domínio |
-| `@` | TXT | `v=spf1 include:_spf.mx.cloudflare.net ~all` | SPF do encaminhamento |
-| `send` | MX | valor do painel da Resend | Bounces da Resend |
-| `send` | TXT | SPF do painel da Resend | SPF dos envios |
-| `resend._domainkey` | TXT | chave DKIM da Resend | DKIM |
-| `_dmarc` | TXT | `v=DMARC1; p=none; rua=mailto:felipe@DOMINIO` | DMARC em observação |
+| Nome                | Tipo  | Valor                                         | Para quê                               |
+| ------------------- | ----- | --------------------------------------------- | -------------------------------------- |
+| `@`                 | A     | `76.76.21.21`                                 | Vercel (proxy do Cloudflare desligado) |
+| `www`               | CNAME | `cname.vercel-dns.com`                        | Vercel; redireciona para sem www       |
+| `@`                 | MX    | gerados pelo Email Routing                    | Receber e-mail no domínio              |
+| `@`                 | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all`  | SPF do encaminhamento                  |
+| `send`              | MX    | valor do painel da Resend                     | Bounces da Resend                      |
+| `send`              | TXT   | SPF do painel da Resend                       | SPF dos envios                         |
+| `resend._domainkey` | TXT   | chave DKIM da Resend                          | DKIM                                   |
+| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@DOMINIO` | DMARC em observação                    |
 
 Os valores exatos da Vercel e da Resend aparecem nos painéis e mandam sobre esta tabela.
 Depois de 2 semanas sem falhas no DMARC, mudar para `p=quarantine`.
@@ -203,18 +208,18 @@ Depois de 2 semanas sem falhas no DMARC, mudar para `p=quarantine`.
 
 ## 9. Requisitos não funcionais
 
-| Área | Requisito | Como verificar |
-| --- | --- | --- |
-| Performance | LCP < 2,0 s, CLS < 0,05 em 4G simulado; JS inicial < 150 KB gzip | Lighthouse CI |
-| Performance | Fonte do título pré-carregada, `font-display: swap` | Lighthouse |
-| Performance | Canvas da aurora em baixa resolução (160×100) escalado por CSS; laço pausado fora da tela | DevTools Performance |
-| Acessibilidade | WCAG 2.1 AA nos dois temas, teclado, foco visível, `aria-label` nos diagramas | axe no CI + teste manual |
-| Acessibilidade | `prefers-reduced-motion` desliga todas as animações, inclusive SVG e canvas | Emulação no DevTools |
-| Responsivo | 360 px a 2560 px, sem rolagem horizontal | Playwright em 4 larguras |
-| Segurança | CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` no `vercel.json` | securityheaders.com nota A |
-| Segurança | Nenhum segredo no bundle | busca por `re_` e `TURNSTILE_SECRET` no `dist/` |
-| LGPD | Sem cookies; fontes locais; texto curto sob o formulário sobre uso dos dados | DevTools |
-| Custo | R$ 0/mês nos planos grátis | painéis de uso |
+| Área           | Requisito                                                                                     | Como verificar                                  |
+| -------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Performance    | LCP < 2,0 s, CLS < 0,05 em 4G simulado; JS inicial < 150 KB gzip                              | Lighthouse CI                                   |
+| Performance    | Fonte do título pré-carregada, `font-display: swap`                                           | Lighthouse                                      |
+| Performance    | Canvas da aurora em baixa resolução (160×100) escalado por CSS; laço pausado fora da tela     | DevTools Performance                            |
+| Acessibilidade | WCAG 2.1 AA nos dois temas, teclado, foco visível, `aria-label` nos diagramas                 | axe no CI + teste manual                        |
+| Acessibilidade | `prefers-reduced-motion` desliga todas as animações, inclusive SVG e canvas                   | Emulação no DevTools                            |
+| Responsivo     | 360 px a 2560 px, sem rolagem horizontal                                                      | Playwright em 4 larguras                        |
+| Segurança      | CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` no `vercel.json` | securityheaders.com nota A                      |
+| Segurança      | Nenhum segredo no bundle                                                                      | busca por `re_` e `TURNSTILE_SECRET` no `dist/` |
+| LGPD           | Sem cookies; fontes locais; texto curto sob o formulário sobre uso dos dados                  | DevTools                                        |
+| Custo          | R$ 0/mês nos planos grátis                                                                    | painéis de uso                                  |
 
 ## 10. CI/CD e variáveis
 
@@ -222,21 +227,21 @@ Vercel faz deploy do GitHub: preview por PR, produção no merge da `main`.
 GitHub Actions no PR: `npm ci` → lint + tipos → testes (componentes e `api/contact`) → build com prerender
 → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas, reduced motion) → Lighthouse CI e axe.
 
-| Ambiente | URL | Envio de e-mail |
-| --- | --- | --- |
-| Local | `localhost:4200` + `vercel dev` | Resend em modo de teste |
-| Preview | URL do PR | Desligado (202 sem enviar) |
-| Produção | domínio próprio | Ligado |
+| Ambiente | URL                             | Envio de e-mail            |
+| -------- | ------------------------------- | -------------------------- |
+| Local    | `localhost:4200` + `vercel dev` | Resend em modo de teste    |
+| Preview  | URL do PR                       | Desligado (202 sem enviar) |
+| Produção | domínio próprio                 | Ligado                     |
 
-| Variável | Onde | Segredo |
-| --- | --- | --- |
-| `RESEND_API_KEY` | Função | sim |
-| `CONTACT_TO` | Função | não |
-| `CONTACT_FROM` | Função: `Portfólio <contato@send.DOMINIO>` | não |
-| `TURNSTILE_SECRET_KEY` | Função | sim |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Função | o token, sim |
-| `EMAIL_ENABLED` | Função: `true` só em produção | não |
-| `NG_APP_TURNSTILE_SITE_KEY` | Build do Angular (pública) | não |
+| Variável                                              | Onde                                       | Segredo      |
+| ----------------------------------------------------- | ------------------------------------------ | ------------ |
+| `RESEND_API_KEY`                                      | Função                                     | sim          |
+| `CONTACT_TO`                                          | Função                                     | não          |
+| `CONTACT_FROM`                                        | Função: `Portfólio <contato@send.DOMINIO>` | não          |
+| `TURNSTILE_SECRET_KEY`                                | Função                                     | sim          |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Função                                     | o token, sim |
+| `EMAIL_ENABLED`                                       | Função: `true` só em produção              | não          |
+| `NG_APP_TURNSTILE_SITE_KEY`                           | Build do Angular (pública)                 | não          |
 
 ## 11. Fases
 

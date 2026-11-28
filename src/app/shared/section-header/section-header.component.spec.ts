@@ -37,7 +37,9 @@ describe('SectionHeader', () => {
     expect(el.querySelector('.eyebrow')?.textContent).toBe('Projetos');
     expect(el.querySelector('h2 > span')?.textContent).toBe('Trabalhos selecionados');
     expect(el.querySelector('h2 em')?.textContent).toBe('selecionados');
-    expect(el.querySelector(':scope > p')?.textContent).toBe('Três projetos, três formas de organizar um sistema.');
+    expect(el.querySelector(':scope > p')?.textContent).toBe(
+      'Três projetos, três formas de organizar um sistema.',
+    );
   });
 
   it('sem introdução, não há parágrafo', async () => {
@@ -47,7 +49,15 @@ describe('SectionHeader', () => {
 
   it('abaixo da dobra, o título sobe por trás da máscara (só pre, sem o fade .rv)', async () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 2000, bottom: 2100, left: 0, right: 100, width: 100, height: 100, x: 0, y: 2000, toJSON: () => ({}),
+      top: 2000,
+      bottom: 2100,
+      left: 0,
+      right: 100,
+      width: 100,
+      height: 100,
+      x: 0,
+      y: 2000,
+      toJSON: () => ({}),
     } as DOMRect);
     const el = header(await render(projects));
     expect([el.classList.contains('pre'), el.classList.contains('rv')]).toEqual([true, false]);

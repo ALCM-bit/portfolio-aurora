@@ -9,7 +9,15 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { aboutEyebrow, aboutStatement, clockCard, education, metrics, now, principles } from '../../content';
+import {
+  aboutEyebrow,
+  aboutStatement,
+  clockCard,
+  education,
+  metrics,
+  now,
+  principles,
+} from '../../content';
 import { litWords } from '../../core/motion-math';
 import { MotionService } from '../../core/motion.service';
 import { ScrollService } from '../../core/scroll.service';
@@ -28,7 +36,14 @@ import { splitStatement } from './statement';
  */
 @Component({
   selector: 'app-about',
-  imports: [Clock, CountUpDirective, LocalizePipe, RevealDirective, SpotlightDirective, SpyDirective],
+  imports: [
+    Clock,
+    CountUpDirective,
+    LocalizePipe,
+    RevealDirective,
+    SpotlightDirective,
+    SpyDirective,
+  ],
   templateUrl: './about.component.html',
   styleUrl: './about.component.css',
 })

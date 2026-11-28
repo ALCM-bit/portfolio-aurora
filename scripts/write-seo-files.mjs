@@ -11,11 +11,16 @@ const canonical = /<link\b[^>]*\brel="canonical"[^>]*>/.exec(html)?.[0];
 const home = canonical && /\bhref="([^"]+)"/.exec(canonical)?.[1];
 
 if (!home || !/^https?:\/\/[^/]+\/$/.test(home)) {
-  console.error(`write-seo-files: o index.html de ${root} não tem um <link rel="canonical"> com a raiz do site (veio ${home ?? 'nada'}).`);
+  console.error(
+    `write-seo-files: o index.html de ${root} não tem um <link rel="canonical"> com a raiz do site (veio ${home ?? 'nada'}).`,
+  );
   process.exit(1);
 }
 
-await writeFile(join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${home}sitemap.xml\n`);
+await writeFile(
+  join(root, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${home}sitemap.xml\n`,
+);
 await writeFile(
   join(root, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${home}</loc></url>\n</urlset>\n`,

@@ -45,7 +45,11 @@ describe('Hero', () => {
     expect(texts(h1, '.ln')).toEqual(['Felipe', 'Magalhães']);
     expect(h1.querySelector('.ln + .ln em')?.textContent).toBe('Magalhães');
     expect(texts(el, '.facts dt')).toEqual(['Agora', 'Pós', 'Foco']);
-    expect(texts(el, '.facts dd')).toEqual(['MXM Sistemas', 'Arquitetura de Software · FIAP', '.NET · DDD · AWS']);
+    expect(texts(el, '.facts dd')).toEqual([
+      'MXM Sistemas',
+      'Arquitetura de Software · FIAP',
+      '.NET · DDD · AWS',
+    ]);
   });
 
   it('a frase gira pelos quatro finais e repete o primeiro; o leitor de tela ouve a frase inteira', async () => {
@@ -61,15 +65,21 @@ describe('Hero', () => {
       'legados que voltam a andar',
       'APIs em C# e .NET',
     ]);
-    expect(el.querySelector('.pitch .sr')?.textContent).toBe('APIs em C# e .NET, microsserviços e domínios com DDD');
+    expect(el.querySelector('.pitch .sr')?.textContent).toBe(
+      'APIs em C# e .NET, microsserviços e domínios com DDD',
+    );
   });
 
   it('o selo giratório leva para #sobre; o nome acessível começa pelo texto do círculo (WCAG 2.5.3)', async () => {
     const el = await render();
     const badge = el.querySelector('a.badge')!;
     expect(badge.getAttribute('href')).toBe('#sobre');
-    expect(badge.querySelector('textPath')?.textContent).toBe('role a página · conheça o trabalho · ');
-    expect(badge.getAttribute('aria-label')).toBe('role a página · conheça o trabalho · ir para a seção Sobre');
+    expect(badge.querySelector('textPath')?.textContent).toBe(
+      'role a página · conheça o trabalho · ',
+    );
+    expect(badge.getAttribute('aria-label')).toBe(
+      'role a página · conheça o trabalho · ir para a seção Sobre',
+    );
   });
 
   it('sem availability no conteúdo, o selo some', async () => {
@@ -81,6 +91,8 @@ describe('Hero', () => {
 
   it('a aurora fica atrás do conteúdo, dentro do hero', async () => {
     const el = await render();
-    expect(el.querySelector('section.hero > app-aurora-canvas[aria-hidden="true"] + .grain')).not.toBeNull();
+    expect(
+      el.querySelector('section.hero > app-aurora-canvas[aria-hidden="true"] + .grain'),
+    ).not.toBeNull();
   });
 });

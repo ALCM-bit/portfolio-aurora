@@ -26,7 +26,12 @@ async function* htmlFiles(dir) {
 }
 
 /** Caminho em que a Vercel serve o arquivo: index.html → /, en/index.html → /en/. */
-const urlPath = (file) => '/' + relative(root, file).split(sep).join('/').replace(/(^|\/)index\.html$/, '$1');
+const urlPath = (file) =>
+  '/' +
+  relative(root, file)
+    .split(sep)
+    .join('/')
+    .replace(/(^|\/)index\.html$/, '$1');
 
 /** Fontes que valem para <script>: script-src-elem, senão script-src, senão default-src. */
 function scriptSources(csp) {
@@ -37,7 +42,12 @@ function scriptSources(csp) {
       .filter(([name]) => name)
       .map(([name, ...sources]) => [name.toLowerCase(), sources]),
   );
-  return directives.get('script-src-elem') ?? directives.get('script-src') ?? directives.get('default-src') ?? [];
+  return (
+    directives.get('script-src-elem') ??
+    directives.get('script-src') ??
+    directives.get('default-src') ??
+    []
+  );
 }
 
 const problems = [];
@@ -65,18 +75,23 @@ for await (const file of htmlFiles(root)) {
     inline++;
     const hash = sha256(code);
     used.add(hash);
-    if (!sources.includes(hash)) problems.push(`${name}: script inline sem hash no CSP; acrescente ao script-src: ${hash}`);
+    if (!sources.includes(hash))
+      problems.push(`${name}: script inline sem hash no CSP; acrescente ao script-src: ${hash}`);
   }
 
   const markup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
   for (const [tag] of markup.matchAll(/<[a-z][^>]*>/gi)) {
     const handler = /\s(on[a-z]{3,})\s*=/i.exec(tag)?.[1];
-    if (handler) problems.push(`${name}: atributo ${handler} inline, que o CSP bloqueia: ${tag.slice(0, 120)}`);
+    if (handler)
+      problems.push(
+        `${name}: atributo ${handler} inline, que o CSP bloqueia: ${tag.slice(0, 120)}`,
+      );
   }
 }
 
 for (const hash of allowed) {
-  if (!used.has(hash)) problems.push(`vercel.json: nenhum script inline tem este hash; retire do script-src: ${hash}`);
+  if (!used.has(hash))
+    problems.push(`vercel.json: nenhum script inline tem este hash; retire do script-src: ${hash}`);
 }
 
 if (pages === 0) {
@@ -88,4 +103,6 @@ if (problems.length) {
   for (const problem of problems) console.error(`  ${problem}`);
   process.exit(1);
 }
-console.log(`check-csp: ${inline} scripts inline em ${pages} página(s), todos liberados por hash no CSP do vercel.json`);
+console.log(
+  `check-csp: ${inline} scripts inline em ${pages} página(s), todos liberados por hash no CSP do vercel.json`,
+);

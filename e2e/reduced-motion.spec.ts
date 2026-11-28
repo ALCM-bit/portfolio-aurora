@@ -18,7 +18,8 @@ async function countFrames(page: Page): Promise<() => Promise<number>> {
       return original(callback);
     };
   });
-  return () => page.evaluate(() => (window as unknown as { rafCalls: { count: number } }).rafCalls.count);
+  return () =>
+    page.evaluate(() => (window as unknown as { rafCalls: { count: number } }).rafCalls.count);
 }
 
 /** Chamadas de requestAnimationFrame em 1 s de página parada. Um laço contínuo faz uma por quadro (~60). */
@@ -39,10 +40,16 @@ async function scrollThrough(page: Page): Promise<void> {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-const animations = (page: Page) => page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName ?? a.id));
-const hidden = (page: Page) => page.evaluate(() => [...document.querySelectorAll('.pre, .dim')].map((el) => el.className));
+const animations = (page: Page) =>
+  page.evaluate(() =>
+    document.getAnimations().map((a) => (a as CSSAnimation).animationName ?? a.id),
+  );
+const hidden = (page: Page) =>
+  page.evaluate(() => [...document.querySelectorAll('.pre, .dim')].map((el) => el.className));
 
-test('com reduced motion, nenhuma animação, nada escondido e nenhum laço de quadros', async ({ page }) => {
+test('com reduced motion, nenhuma animação, nada escondido e nenhum laço de quadros', async ({
+  page,
+}) => {
   const frames = await countFrames(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -55,10 +62,14 @@ test('com reduced motion, nenhuma animação, nada escondido e nenhum laço de q
   expect.soft(await animations(page), 'animações depois de rolar').toEqual([]);
   expect.soft(await hidden(page), '.pre/.dim depois de rolar').toEqual([]);
   // A hidratação e a rolagem podem pedir um quadro ou outro; um laço pediria ~60 por segundo.
-  expect.soft(await framesInOneSecond(page, frames), 'requestAnimationFrame em 1 s parado').toBeLessThan(5);
+  expect
+    .soft(await framesInOneSecond(page, frames), 'requestAnimationFrame em 1 s parado')
+    .toBeLessThan(5);
 });
 
-test('com movimento, o laço de quadros roda no topo (controle do teste acima)', async ({ page }) => {
+test('com movimento, o laço de quadros roda no topo (controle do teste acima)', async ({
+  page,
+}) => {
   const frames = await countFrames(page);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');

@@ -22,6 +22,7 @@ npm run serve:dist     # serve o build em http://localhost:4300 como a Vercel se
 ```
 
 O `npm run build` também gera o `robots.txt` e o `sitemap.xml` e reprova o build se:
+
 - um script inline não estiver liberado no CSP do `vercel.json` (o erro mostra o hash que falta);
 - aparecer algum segredo em `dist/`.
 
@@ -46,7 +47,7 @@ O e2e testa o build: depois de mudar o código, rode `npm run build` de novo.
 A verificação completa, na ordem usada para fechar a fase:
 
 ```bash
-npm test && npm run build && npm run typecheck:e2e && npm run e2e
+npm run lint && npm run format:check && npm test && npm run build && npm run typecheck:e2e && npm run e2e
 ```
 
 Duas ferramentas de revisão rodam à parte:
@@ -59,7 +60,17 @@ Duas ferramentas de revisão rodam à parte:
   `test-results/lighthouse/`, e falha se a mediana de desempenho, acessibilidade, boas práticas ou SEO ficar
   abaixo de 95. Rode `npm run build` antes.
 
-Ainda não há lint configurado; ele entra junto com o CI (SPEC §10).
+## Lint e formatação
+
+```bash
+npm run lint                                                 # ESLint (angular-eslint): src, e2e, scripts e configs
+npm run format                                               # Prettier reescreve os arquivos
+npm run format:check                                         # Prettier só confere (para o CI)
+```
+
+O Prettier não mexe em `reference/` (o protótipo). Nos templates, texto que precisa ficar colado nas tags
+(o `<text>` do SVG, por exemplo) leva `<!-- prettier-ignore -->`: quebrar a linha ali cria espaço no texto.
+O script inline de tema do `src/index.html` também leva, porque o CSP libera esse script pelo hash.
 
 ## Editar
 
@@ -85,6 +96,7 @@ O `vercel.json` já define a instalação (`npm ci`, que instala exatamente o lo
    - o marcador `https://DOMINIO`, só no build local.
 
    Defina `SITE_URL` apenas se o canonical tiver de ser outro, como o `www`.
+
 3. No painel da Vercel:
    - ligue o Web Analytics, que não usa cookies (`OPEN-QUESTIONS.md` #8);
    - desligue a Vercel Toolbar nos previews, porque o CSP a bloqueia (ADR 0005).
@@ -94,26 +106,26 @@ As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na f
 
 ## Estrutura
 
-| Pasta | O que tem |
-| --- | --- |
-| `src/app/content/` | Todo o texto do site, tipado |
-| `src/app/sections/` | Um componente por seção, na ordem da página |
-| `src/app/shared/` | Peças reusadas: canvas da aurora, diagramas, relógio |
-| `src/app/directives/` | Revelação, contagem, spotlight, magnético, scroll spy |
-| `src/app/core/` | Tema, reduced motion, o laço único de rolagem, SEO, endereço do site |
-| `src/styles/` | Tokens de cor, fontes e estilos globais |
-| `scripts/` | Checagens do build, servidor local, geração de imagens, Lighthouse |
-| `e2e/` | Testes Playwright e a ferramenta de paridade |
+| Pasta                 | O que tem                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| `src/app/content/`    | Todo o texto do site, tipado                                         |
+| `src/app/sections/`   | Um componente por seção, na ordem da página                          |
+| `src/app/shared/`     | Peças reusadas: canvas da aurora, diagramas, relógio                 |
+| `src/app/directives/` | Revelação, contagem, spotlight, magnético, scroll spy                |
+| `src/app/core/`       | Tema, reduced motion, o laço único de rolagem, SEO, endereço do site |
+| `src/styles/`         | Tokens de cor, fontes e estilos globais                              |
+| `scripts/`            | Checagens do build, servidor local, geração de imagens, Lighthouse   |
+| `e2e/`                | Testes Playwright e a ferramenta de paridade                         |
 
 ## Documentação
 
-| Arquivo | Para quê |
-| --- | --- |
-| `docs/SPEC.md` | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
-| `docs/DESIGN.md` | Cores dos dois temas, tipografia, seções e as 27 animações |
-| `docs/OPEN-QUESTIONS.md` | Decisões que dependem do Felipe |
-| `docs/adr/` | Decisões de arquitetura (0001 a 0005) |
-| `docs/verificacao-fase-1.2.md` | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2 |
-| `reference/aurora.html` | O protótipo aprovado; abra no navegador |
-| `CLAUDE.md` | Instruções para o Claude Code neste repositório |
-| `PROMPT-INICIAL.md`, `docs/content.seed.ts` | Material da passagem do design (histórico) |
+| Arquivo                                     | Para quê                                                                      |
+| ------------------------------------------- | ----------------------------------------------------------------------------- |
+| `docs/SPEC.md`                              | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
+| `docs/DESIGN.md`                            | Cores dos dois temas, tipografia, seções e as 27 animações                    |
+| `docs/OPEN-QUESTIONS.md`                    | Decisões que dependem do Felipe                                               |
+| `docs/adr/`                                 | Decisões de arquitetura (0001 a 0005)                                         |
+| `docs/verificacao-fase-1.2.md`              | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2        |
+| `reference/aurora.html`                     | O protótipo aprovado; abra no navegador                                       |
+| `CLAUDE.md`                                 | Instruções para o Claude Code neste repositório                               |
+| `PROMPT-INICIAL.md`, `docs/content.seed.ts` | Material da passagem do design (histórico)                                    |

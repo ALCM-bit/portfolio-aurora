@@ -13,7 +13,18 @@ import { ScrollProgress } from './shared/scroll-progress/scroll-progress.compone
 
 @Component({
   selector: 'app-root',
-  imports: [ScrollProgress, CursorRing, Nav, Hero, Bands, About, Experience, Projects, Stack, Contact],
+  imports: [
+    ScrollProgress,
+    CursorRing,
+    Nav,
+    Hero,
+    Bands,
+    About,
+    Experience,
+    Projects,
+    Stack,
+    Contact,
+  ],
   templateUrl: './app.component.html',
 })
 export class App {

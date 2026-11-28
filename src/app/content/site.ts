@@ -19,5 +19,7 @@ export const shareImage = {
   path: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: t('Felipe Magalhães, back-end e arquitetura de software, em letras grandes sobre a aurora púrpura e verde-mar do site.'),
+  alt: t(
+    'Felipe Magalhães, back-end e arquitetura de software, em letras grandes sobre a aurora púrpura e verde-mar do site.',
+  ),
 };

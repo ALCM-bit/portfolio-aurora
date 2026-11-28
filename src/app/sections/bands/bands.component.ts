@@ -13,7 +13,12 @@ import { bandSpeed } from '../../core/motion-math';
 import { MotionService } from '../../core/motion.service';
 import { ScrollService } from '../../core/scroll.service';
 
-type Track = { readonly el: HTMLElement; readonly dir: 1 | -1; x: number; unit: number };
+interface Track {
+  readonly el: HTMLElement;
+  readonly dir: 1 | -1;
+  x: number;
+  unit: number;
+}
 
 /**
  * Duas faixas de tecnologias entre o hero e a seção Sobre (DESIGN §4.3), decorativas.

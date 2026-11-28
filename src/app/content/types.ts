@@ -2,7 +2,10 @@
  * Tipos do conteúdo. Todo texto visível é LocalizedText desde a v1, para a rota /en da fase 2.
  * Na v1 só `pt` é preenchido; o pipe `localize` escolhe o idioma.
  */
-export type LocalizedText = { readonly pt: string; readonly en?: string };
+export interface LocalizedText {
+  readonly pt: string;
+  readonly en?: string;
+}
 
 /** Texto só em português (v1). */
 export const t = (pt: string): LocalizedText => ({ pt });
@@ -11,15 +14,15 @@ export const t = (pt: string): LocalizedText => ({ pt });
  * Trecho de um texto com ênfase: `emphasis` sai em Fraunces itálico na cor --accent,
  * `lineBreakBefore` quebra a linha antes do trecho.
  */
-export type RichSegment = {
+export interface RichSegment {
   readonly text: LocalizedText;
   readonly emphasis?: boolean;
   readonly lineBreakBefore?: boolean;
-};
+}
 
 /** Cabeçalho de seção: rótulo pequeno, título com ênfase e introdução opcional. */
-export type SectionHeading = {
+export interface SectionHeading {
   readonly eyebrow: LocalizedText;
   readonly title: readonly RichSegment[];
   readonly intro?: LocalizedText;
-};
+}

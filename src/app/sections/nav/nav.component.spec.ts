@@ -62,7 +62,9 @@ describe('Nav', () => {
   });
 
   it('o botão de tema chama toggle()', () => {
-    const toggle = vi.spyOn(TestBed.inject(ThemeService), 'toggle').mockImplementation(() => undefined);
+    const toggle = vi
+      .spyOn(TestBed.inject(ThemeService), 'toggle')
+      .mockImplementation(() => undefined);
     const button = root().querySelector<HTMLButtonElement>('nav button')!;
     expect(button.getAttribute('aria-label')).toBe('Alternar entre tema claro e escuro');
     button.click();

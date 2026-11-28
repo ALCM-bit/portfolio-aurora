@@ -10,7 +10,9 @@ const background = (page: Page) =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const themeColors = (page: Page) =>
   page.evaluate(() =>
-    [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute('content')),
+    [...document.querySelectorAll('meta[name="theme-color"]')].map((m) =>
+      m.getAttribute('content'),
+    ),
   );
 
 test('sem escolha salva, segue o tema escuro do sistema', async ({ page }) => {

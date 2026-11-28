@@ -59,9 +59,11 @@ describe('Contact', () => {
     return fixture;
   }
   const host = (f: ComponentFixture<Contact>): HTMLElement => f.nativeElement;
-  const button = (f: ComponentFixture<Contact>) => host(f).querySelector<HTMLButtonElement>('.c-row > button.mag')!;
+  const button = (f: ComponentFixture<Contact>) =>
+    host(f).querySelector<HTMLButtonElement>('.c-row > button.mag')!;
   const label = (f: ComponentFixture<Contact>) => markup(button(f).querySelector('span')!);
-  const status = (f: ComponentFixture<Contact>) => host(f).querySelector('.c-row > [aria-live="polite"]')?.textContent;
+  const status = (f: ComponentFixture<Contact>) =>
+    host(f).querySelector('.c-row > [aria-live="polite"]')?.textContent;
   async function click(f: ComponentFixture<Contact>) {
     button(f).click();
     await f.whenStable();
@@ -88,7 +90,13 @@ describe('Contact', () => {
       a.hasAttribute('download'),
     ]);
     expect(links).toEqual([
-      ['LinkedIn', 'https://www.linkedin.com/in/felipe-magalh%C3%A3es-2169441a5/', '_blank', 'noopener', false],
+      [
+        'LinkedIn',
+        'https://www.linkedin.com/in/felipe-magalh%C3%A3es-2169441a5/',
+        '_blank',
+        'noopener',
+        false,
+      ],
       ['GitHub', 'https://github.com/ALCM-bit', '_blank', 'noopener', false],
       ['Currículo (PDF)', '/cv-felipe-magalhaes.pdf', null, null, true],
     ]);
@@ -111,7 +119,9 @@ describe('Contact', () => {
 
   it('se o navegador recusa o clipboard, seleciona o e-mail e mostra "selecionado"', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    stubClipboard({ writeText: vi.fn().mockRejectedValue(new DOMException('negado', 'NotAllowedError')) });
+    stubClipboard({
+      writeText: vi.fn().mockRejectedValue(new DOMException('negado', 'NotAllowedError')),
+    });
     const f = await render();
     await click(f);
     expect(document.getSelection()?.toString()).toBe(EMAIL);
@@ -147,17 +157,22 @@ describe('Contact', () => {
     try {
       const f = await render();
       // Caixa padrão do stub: 100 × 100 em (0, 0); o ponteiro em (60, 70) está 10 px à direita e 20 px abaixo do centro.
-      button(f).dispatchEvent(new MouseEvent('pointermove', { clientX: 60, clientY: 70, bubbles: true }));
+      button(f).dispatchEvent(
+        new MouseEvent('pointermove', { clientX: 60, clientY: 70, bubbles: true }),
+      );
       expect(button(f).style.transform).toMatch(/^translate\(3\.2px,\s?6\.4px\)$/);
     } finally {
       rects.restore();
     }
   });
 
-  it('fecha com o nome em marca d\'água (decorativo) e o rodapé com o link para o topo', async () => {
+  it("fecha com o nome em marca d'água (decorativo) e o rodapé com o link para o topo", async () => {
     const f = await render();
     const wordmark = host(f).querySelector('.wordmark')!;
-    expect([wordmark.textContent, wordmark.getAttribute('aria-hidden')]).toEqual(['Felipe Magalhães', 'true']);
+    expect([wordmark.textContent, wordmark.getAttribute('aria-hidden')]).toEqual([
+      'Felipe Magalhães',
+      'true',
+    ]);
     const foot = host(f).querySelector('.foot')!;
     expect([...foot.children].map((el) => el.textContent)).toEqual([
       '© 2026 Felipe Augusto Lopes de Carvalho Magalhães',
@@ -167,12 +182,22 @@ describe('Contact', () => {
     expect(foot.querySelector('a')?.getAttribute('href')).toBe('#topo');
   });
 
-  it('abaixo da dobra, a linha de contato e a marca d\'água entram ao aparecer', async () => {
+  it("abaixo da dobra, a linha de contato e a marca d'água entram ao aparecer", async () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 2000, bottom: 2100, left: 0, right: 100, width: 100, height: 100, x: 0, y: 2000, toJSON: () => ({}),
+      top: 2000,
+      bottom: 2100,
+      left: 0,
+      right: 100,
+      width: 100,
+      height: 100,
+      x: 0,
+      y: 2000,
+      toJSON: () => ({}),
     } as DOMRect);
     const f = await render();
-    const looks = ['.c-row', '.wordmark'].map((selector) => host(f).querySelector(selector)!.classList);
+    const looks = ['.c-row', '.wordmark'].map(
+      (selector) => host(f).querySelector(selector)!.classList,
+    );
     expect(looks.map((classes) => [classes.contains('rv'), classes.contains('pre')])).toEqual([
       [true, true],
       [true, true],

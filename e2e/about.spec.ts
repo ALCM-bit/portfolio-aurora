@@ -3,10 +3,15 @@ import { test, expect } from './fixtures';
 /** Rola sem animação até o topo da frase ficar a `fraction` da altura da janela. */
 const placeStatement = (fraction: number) => {
   const el = document.querySelector('#sobre .say')!;
-  scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * fraction, behavior: 'instant' });
+  scrollTo({
+    top: el.getBoundingClientRect().top + scrollY - innerHeight * fraction,
+    behavior: 'instant',
+  });
 };
 
-test('as palavras do Sobre acendem com a rolagem e o relógio mostra a hora de São Paulo', async ({ page }) => {
+test('as palavras do Sobre acendem com a rolagem e o relógio mostra a hora de São Paulo', async ({
+  page,
+}) => {
   await page.clock.setFixedTime(new Date('2026-01-01T12:05:00Z'));
   await page.goto('/');
   const say = page.locator('#sobre .say');

@@ -11,17 +11,23 @@ async function stackHalfway(page: Page) {
 }
 const firstCard = (page: Page) => page.locator('.deck > .pj').first();
 const look = (page: Page) =>
-  firstCard(page).locator('.pj-in').evaluate((el) => {
-    const style = getComputedStyle(el);
-    return { transform: style.transform, filter: style.filter };
-  });
+  firstCard(page)
+    .locator('.pj-in')
+    .evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { transform: style.transform, filter: style.filter };
+    });
 
-test('em tela larga e alta, o cartão de trás encolhe e escurece; ao estreitar a janela, volta ao normal', async ({ page }) => {
+test('em tela larga e alta, o cartão de trás encolhe e escurece; ao estreitar a janela, volta ao normal', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   await expect(firstCard(page)).toHaveCSS('position', 'sticky');
   await stackHalfway(page);
-  await expect.poll(async () => (await look(page)).transform).toMatch(/^matrix\(0\.9[4-9]\d*, 0, 0, 0\.9[4-9]\d*, 0, 0\)$/);
+  await expect
+    .poll(async () => (await look(page)).transform)
+    .toMatch(/^matrix\(0\.9[4-9]\d*, 0, 0, 0\.9[4-9]\d*, 0, 0\)$/);
   expect((await look(page)).filter).toMatch(/^brightness\(0\.[5-9]\d*\)$/);
 
   await page.setViewportSize({ width: 800, height: 800 });
@@ -38,7 +44,9 @@ test('em tela baixa (menos de 740 px), os cartões não grudam nem encolhem', as
   expect(await look(page)).toEqual({ transform: 'none', filter: 'none' });
 });
 
-test('com reduced motion, o deck gruda mas não encolhe, e o traço que corre no caminho some', async ({ page }) => {
+test('com reduced motion, o deck gruda mas não encolhe, e o traço que corre no caminho some', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');

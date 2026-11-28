@@ -9,12 +9,23 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
 
   const nav = page.getByRole('navigation', { name: 'Seções' });
   await expect(nav).toBeVisible();
-  await expect(nav.getByRole('link')).toHaveText(['FM', 'Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato']);
+  await expect(nav.getByRole('link')).toHaveText([
+    'FM',
+    'Sobre',
+    'Experiência',
+    'Projetos',
+    'Stack',
+    'Contato',
+  ]);
 
   await expect(page.getByRole('heading', { level: 1, name: 'Felipe Magalhães' })).toBeVisible();
   await expect(page.locator('.hero .kicker')).toHaveText('Aberto a conversas · São Paulo');
   await expect(page.locator('.hero .rot-in span')).toHaveCount(5);
-  await expect(page.locator('.hero .facts dd')).toHaveText(['MXM Sistemas', 'Arquitetura de Software · FIAP', '.NET · DDD · AWS']);
+  await expect(page.locator('.hero .facts dd')).toHaveText([
+    'MXM Sistemas',
+    'Arquitetura de Software · FIAP',
+    '.NET · DDD · AWS',
+  ]);
   await expect(page.getByRole('link', { name: /ir para a seção Sobre$/ })).toBeVisible();
 
   const tracks = page.locator('.bands[aria-hidden="true"] .track');
@@ -36,14 +47,23 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   const xp = page.locator('#experiencia');
   await expect(xp.getByRole('heading', { level: 2, name: 'Onde eu trabalhei' })).toBeVisible();
   await expect(xp.locator('.co')).toHaveText(['MXM Sistemas', 'PGFN']);
-  await expect(xp.getByRole('button', { name: /MXM Sistemas/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(xp.getByRole('button', { name: /MXM Sistemas/ })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
   await expect(xp.getByText('Modernização de legado')).toBeVisible();
 
   const pj = page.locator('#projetos');
   await expect(pj.getByRole('heading', { level: 2, name: 'Trabalhos selecionados' })).toBeVisible();
   await expect(pj.locator('h3')).toHaveText(['ProcessaVideo', 'SlimeGoals', 'Controle de pedidos']);
   await expect(pj.locator('.pj')).toHaveClass([/purple/, /celadon/, /orchid/]);
-  expect(await pj.locator('.pj').evaluateAll((cards) => cards.map((card) => getComputedStyle(card).getPropertyValue('--i').trim()))).toEqual(['0', '1', '2']);
+  expect(
+    await pj
+      .locator('.pj')
+      .evaluateAll((cards) =>
+        cards.map((card) => getComputedStyle(card).getPropertyValue('--i').trim()),
+      ),
+  ).toEqual(['0', '1', '2']);
   await expect(pj.getByRole('img')).toHaveCount(3);
   await expect(pj.getByRole('img', { name: /^Caminho de um vídeo em sete etapas/ })).toBeVisible();
   await expect(pj.getByRole('img', { name: /^Arquitetura hexagonal/ })).toBeVisible();
@@ -52,16 +72,22 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(pj.locator('.pj-links a')).toHaveCount(6);
 
   const st = page.locator('#stack');
-  await expect(st.getByRole('heading', { level: 2, name: 'Ferramentas do dia a dia' })).toBeVisible();
+  await expect(
+    st.getByRole('heading', { level: 2, name: 'Ferramentas do dia a dia' }),
+  ).toBeVisible();
   await expect(st.locator('h3')).toHaveText(['Back-end', 'Arquitetura e nuvem', 'Front-end']);
   await expect(st.locator('.lvl li')).toHaveCount(14);
   await expect(st.locator('.lvl li').first()).toHaveText('C#experiente');
-  expect(await st.locator('.lvl li').evaluateAll((items) => items.map((li) => getComputedStyle(li, '::before').transform))).toEqual(
-    Array(14).fill('none'),
-  );
+  expect(
+    await st
+      .locator('.lvl li')
+      .evaluateAll((items) => items.map((li) => getComputedStyle(li, '::before').transform)),
+  ).toEqual(Array(14).fill('none'));
 
   const ct = page.locator('#contato');
-  await expect(ct.getByRole('heading', { level: 2 })).toHaveText('Vamos construir algo sólido?', { useInnerText: true });
+  await expect(ct.getByRole('heading', { level: 2 })).toHaveText('Vamos construir algo sólido?', {
+    useInnerText: true,
+  });
   await expect(ct.locator('button.mag')).toHaveText('copiar e-mail', { useInnerText: true });
   await expect(ct.locator('.mail')).toHaveText('falcm-bit@outlook.com');
   await expect(ct.locator('.c-links a')).toHaveText(['LinkedIn', 'GitHub', 'Currículo (PDF)']);

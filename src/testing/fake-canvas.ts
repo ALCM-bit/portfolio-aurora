@@ -39,7 +39,8 @@ class FakeContext {
   }
 
   fillRect(): void {
-    const fill = typeof this.fillStyle === 'string' ? this.fillStyle : this.fillStyle.stops.join('→');
+    const fill =
+      typeof this.fillStyle === 'string' ? this.fillStyle : this.fillStyle.stops.join('→');
     this.paints.push(`${this.globalCompositeOperation} ${fill}`);
   }
 }
@@ -69,7 +70,8 @@ export function installFakeCanvas(): FakeCanvas {
   return {
     frames,
     lastFrame: (canvas) => frames(canvas).at(-1) ?? [],
-    gradients: (canvas) => (contexts.get(canvas)?.gradients ?? []).map(({ x, y, r }) => ({ x, y, r })),
+    gradients: (canvas) =>
+      (contexts.get(canvas)?.gradients ?? []).map(({ x, y, r }) => ({ x, y, r })),
     contextRequests: () => getContext.mock.calls.length,
     restore: () => getContext.mockRestore(),
   };

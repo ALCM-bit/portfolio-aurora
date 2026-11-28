@@ -3,6 +3,7 @@
 **Status:** aceita · **Data:** 2026-11-26
 
 ## Contexto
+
 O canonical, o `og:url`, o `og:image`, a `url` do JSON-LD, o `robots.txt` e o `sitemap.xml` precisam do
 endereço absoluto do site. O domínio ainda não foi escolhido (`OPEN-QUESTIONS.md` #1), e `DOMINIO` nos
 docs é só um marcador: nenhum endereço pode ser inventado. A Vercel define `VERCEL_PROJECT_PRODUCTION_URL`
@@ -10,7 +11,9 @@ no build, inclusive nos previews: o domínio próprio mais curto do projeto ou, 
 `.vercel.app`, sem o `https://`.
 
 ## Decisão
+
 O prerender lê o endereço do ambiente do build, nesta ordem (`src/app/core/site-url.ts`):
+
 1. `SITE_URL`, um endereço http(s) completo, para quando o canonical tiver de ser outro (por exemplo, `www`);
 2. `VERCEL_PROJECT_PRODUCTION_URL`, com `https://` na frente;
 3. o marcador `https://DOMINIO` de `src/app/content/site.ts`, no build local.
@@ -21,6 +24,7 @@ nada disso vai para o bundle do navegador. Depois do `ng build`, `scripts/write-
 Valor sem `http(s)://` derruba o build.
 
 ## Consequências
+
 - Na Vercel, o build sai com o endereço de produção, também nos previews; a Vercel marca os previews com
   `noindex`, então o canonical apontando para produção é o comportamento certo.
 - Enquanto não houver domínio próprio, o canonical é o `.vercel.app`. Quando o domínio for configurado na
