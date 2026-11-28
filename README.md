@@ -81,6 +81,20 @@ consegue ler) bloqueia o commit e mantém os arquivos como estavam.
 
 Para pular o hook numa emergência: `git commit -n`. No CI, use `HUSKY=0`.
 
+## CI
+
+O GitHub Actions (`.github/workflows/ci.yml`) roda em cada PR e em cada push na `main`, com três jobs em
+paralelo:
+
+| Job                            | Comandos                                                        |
+| ------------------------------ | --------------------------------------------------------------- |
+| Lint, formatação e tipos       | `npm run lint`, `npm run format:check`, `npm run typecheck:e2e` |
+| Testes unitários               | `npm test`                                                      |
+| Build e e2e (Playwright + axe) | `npm run build`, `npm run e2e`                                  |
+
+Se o e2e falhar, os resultados do Playwright ficam como artefato `playwright-results` por 7 dias. O Lighthouse
+ainda roda só local (`npm run lighthouse`).
+
 ## Editar
 
 - **Textos:** ficam em `src/app/content/`. Cada texto visível é `{ pt, en? }`, já pronto para a versão em inglês

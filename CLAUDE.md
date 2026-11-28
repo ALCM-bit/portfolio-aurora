@@ -119,6 +119,9 @@ Verificação completa:
 O CI (SPEC §10) roda, nesta ordem: `npm ci` → lint + tipos → testes (componentes e `api/contact`) →
 build com prerender → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas,
 reduced motion) → Lighthouse CI (≥ 95 no celular nas quatro categorias) e axe.
+Está em `.github/workflows/ci.yml`: três jobs em paralelo (lint/formatação/tipos, unitários, build + e2e com axe),
+em cada PR e push na `main`. Falta o Lighthouse CI; os testes de `api/contact` entram com a fase 1.3.
+Actions fixadas pelo SHA do commit, com a versão em comentário.
 
 ## Como trabalhar
 
