@@ -7,7 +7,7 @@ import {
   type FakeIntersection,
 } from '../../../testing/fake-intersection-observer';
 import { installFakeRaf, type FakeRaf } from '../../../testing/fake-raf';
-import { Hero } from './hero.component';
+import { Hero, badgeTextLength } from './hero.component';
 
 describe('Hero', () => {
   let fake: FakeCanvas;
@@ -94,5 +94,20 @@ describe('Hero', () => {
     expect(
       el.querySelector('section.hero > app-aurora-canvas[aria-hidden="true"] + .grain'),
     ).not.toBeNull();
+  });
+});
+
+describe('badgeTextLength', () => {
+  const circle = 2 * Math.PI * 46;
+
+  it('deixa o espaço final como folga da emenda: 36 de 37 letras ocupam 36/37 do círculo', () => {
+    expect(badgeTextLength('role a página · conheça o trabalho · ')).toBeCloseTo(
+      (circle * 36) / 37,
+      1,
+    );
+  });
+
+  it('sem espaço final, o texto ocupa o círculo inteiro', () => {
+    expect(badgeTextLength('abc')).toBeCloseTo(circle, 1);
   });
 });

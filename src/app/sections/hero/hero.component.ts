@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { profile } from '../../content';
 import { SpyDirective } from '../../directives/spy.directive';
 import { AuroraCanvas } from '../../shared/aurora-canvas/aurora-canvas.component';
-import { LocalizePipe } from '../../shared/localize.pipe';
+import { LocalizePipe, localize } from '../../shared/localize.pipe';
 
 /** Abertura da página (DESIGN §4.2): aurora, selo, nome, frase que gira, fatos e selo giratório. */
 @Component({
@@ -19,6 +19,23 @@ export class Hero {
   protected readonly name = splitName(profile.name);
   /** Os quatro finais e o primeiro de novo, para o giro voltar ao começo sem salto. */
   protected readonly rotating = [...profile.pitchRotating, profile.pitchRotating[0]];
+  /** Comprimento do texto do selo no círculo (ver `badgeTextLength`). */
+  protected readonly badgeTextLength = badgeTextLength(localize(profile.scrollBadge.text));
+}
+
+/** Raio do caminho do selo: `<path id="bp">` em hero.component.html. */
+const BADGE_RADIUS = 46;
+
+/**
+ * `textLength` do texto do selo. Sem ele, as letras arredondadas para pixels inteiros (telas 1x)
+ * passam do fim do círculo e o `textPath` corta o fim do texto. O espaço final não é desenhado
+ * (o SVG apaga), mas conta aqui: assim a emenda entre o fim e o começo tem a mesma folga das outras.
+ */
+export function badgeTextLength(text: string): number {
+  const all = Array.from(text.normalize('NFC')).length;
+  const drawn = Array.from(text.trimEnd().normalize('NFC')).length;
+  const circle = 2 * Math.PI * BADGE_RADIUS;
+  return Math.round(((circle * drawn) / all) * 10) / 10;
 }
 
 function splitName(name: string): { first: string; rest: string } {

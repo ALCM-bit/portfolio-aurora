@@ -22,3 +22,20 @@ test('a aurora pinta o canvas e redesenha com a outra paleta ao trocar o tema', 
   await page.getByRole('button', { name: TOGGLE }).click();
   await expect.poll(() => corner(page)).not.toEqual(dark);
 });
+
+test('o selo desenha todas as letras no círculo, sem cortar o fim', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+
+  // O textPath não desenha as letras que passam do fim do caminho: elas ficam com extensão zero.
+  // A largura das letras varia com a tela (arredondamento por pixel), por isso não basta medir o texto.
+  const blank = await page
+    .locator('.hero .badge text')
+    .evaluate((text: SVGTextElement) =>
+      Array.from({ length: text.getNumberOfChars() }, (_, i) => i).filter(
+        (i) => text.getExtentOfChar(i).width === 0,
+      ),
+    );
+  expect(blank).toEqual([]);
+});
