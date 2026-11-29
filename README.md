@@ -121,9 +121,9 @@ O `vercel.json` já define a instalação (`npm ci`, que instala exatamente o lo
    Defina `SITE_URL` apenas se o canonical tiver de ser outro, como o `www`.
 
 3. No painel da Vercel:
-   - ligue o Web Analytics, que não usa cookies (`OPEN-QUESTIONS.md` #8);
+   - ligue o Web Analytics, que não usa cookies;
    - desligue a Vercel Toolbar nos previews, porque o CSP a bloqueia (ADR 0005).
-4. Configure o domínio quando ele estiver decidido (`OPEN-QUESTIONS.md` #1; DNS no Cloudflare, SPEC §7).
+4. Configure o domínio quando ele estiver decidido (DNS no Cloudflare, SPEC §7).
 
 As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na fase 1.3; a lista está no SPEC §10.
 
@@ -142,13 +142,11 @@ As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na f
 
 ## Documentação
 
-| Arquivo                                     | Para quê                                                                      |
-| ------------------------------------------- | ----------------------------------------------------------------------------- |
-| `docs/SPEC.md`                              | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
-| `docs/DESIGN.md`                            | Cores dos dois temas, tipografia, seções e as 27 animações                    |
-| `docs/OPEN-QUESTIONS.md`                    | Decisões que dependem do Felipe                                               |
-| `docs/adr/`                                 | Decisões de arquitetura (0001 a 0005)                                         |
-| `docs/verificacao-fase-1.2.md`              | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2        |
-| `reference/aurora.html`                     | O protótipo aprovado; abra no navegador                                       |
-| `CLAUDE.md`                                 | Instruções para o Claude Code neste repositório                               |
-| `PROMPT-INICIAL.md`, `docs/content.seed.ts` | Material da passagem do design (histórico)                                    |
+| Arquivo                        | Para quê                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| `docs/SPEC.md`                 | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
+| `docs/DESIGN.md`               | Cores dos dois temas, tipografia, seções e as 27 animações                    |
+| `docs/adr/`                    | Decisões de arquitetura (0001 a 0005)                                         |
+| `docs/verificacao-fase-1.2.md` | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2        |
+| `reference/aurora.html`        | O protótipo aprovado; abra no navegador                                       |
+| `CLAUDE.md`                    | Instruções para o Claude Code neste repositório                               |

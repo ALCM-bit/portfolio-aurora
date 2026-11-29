@@ -94,7 +94,7 @@ portfolio/
 │  │  │  ├─ count-up.directive.ts    # números contando do zero
 │  │  │  ├─ spotlight.directive.ts   # luz que segue o mouse nos cartões
 │  │  │  └─ magnetic.directive.ts    # botão magnético
-│  │  ├─ content/                    # vem de docs/content.seed.ts
+│  │  ├─ content/                    # todo o texto do site
 │  │  ├─ sections/
 │  │  │  ├─ nav/  hero/  bands/  about/  experience/  projects/  stack/  contact/
 │  │  ├─ shared/
@@ -122,7 +122,7 @@ Regras:
 
 ## 5. Modelo de conteúdo
 
-Todo o texto vem de `src/app/content/`, a partir de `docs/content.seed.ts`.
+Todo o texto vem de `src/app/content/`.
 Campos de texto usam `LocalizedText = { pt: string; en?: string }` desde já, para a fase 2.
 
 ## 6. Formulário de contato

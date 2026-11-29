@@ -5,7 +5,7 @@
 ## Contexto
 
 O canonical, o `og:url`, o `og:image`, a `url` do JSON-LD, o `robots.txt` e o `sitemap.xml` precisam do
-endereço absoluto do site. O domínio ainda não foi escolhido (`OPEN-QUESTIONS.md` #1), e `DOMINIO` nos
+endereço absoluto do site. O domínio ainda não foi escolhido, e `DOMINIO` nos
 docs é só um marcador: nenhum endereço pode ser inventado. A Vercel define `VERCEL_PROJECT_PRODUCTION_URL`
 no build, inclusive nos previews: o domínio próprio mais curto do projeto ou, sem domínio próprio, o
 `.vercel.app`, sem o `https://`.

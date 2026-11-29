@@ -22,19 +22,24 @@ A próxima fase de código é a 1.3, o formulário de contato, numa branch nova 
 
 1. `docs/SPEC.md` — escopo, arquitetura, formulário de contato, DNS, SEO, CI/CD e critérios de aceite (§12).
 2. `docs/DESIGN.md` — tokens de cor, tipografia, seções (§4, na ordem da página) e o catálogo de 27 animações (§5).
-3. `docs/content.seed.ts` — todo o texto do site, já tipado. Vira `src/app/content/`.
+3. `src/app/content/` — todo o texto do site, já tipado.
 4. `docs/adr/` — por que Angular com prerender, função serverless e Resend.
 5. `docs/OPEN-QUESTIONS.md` — decisões que só o Felipe pode tomar. Pergunte antes de inventar.
+
+O repositório é público. `docs/OPEN-QUESTIONS.md`, `docs/plans/` e `PROMPT-INICIAL.md` existem só nesta máquina
+(estão em `.git/info/exclude`): não os adicione ao git nem cite esses arquivos em código ou docs versionados.
 
 ## Fonte da verdade
 
 - **Visual e comportamento:** `reference/aurora.html`. Abra no navegador e compare lado a lado.
   Em caso de dúvida sobre cor, espaçamento ou animação, o HTML de referência manda (inclusive sobre o `DESIGN.md`).
-- **Texto:** `docs/content.seed.ts`, até ser migrado; depois, `src/app/content/`.
+- **Texto:** `src/app/content/`.
   Não invente números, datas, cargos, empresas nem tecnologias.
 - **Arquitetura e requisitos:** `docs/SPEC.md`.
-- **Única divergência intencional do protótipo:** a seção de contato ganha o formulário (SPEC §6, DESIGN §4.8),
-  e o tema salva a escolha em `localStorage` (DESIGN §6). O resto fica igual ao protótipo.
+- **Divergências intencionais do protótipo:** a seção de contato ganha o formulário (SPEC §6, DESIGN §4.8),
+  e o tema salva a escolha em `localStorage` (DESIGN §6). Correção de defeito do protótipo: o texto do selo
+  do hero passava do círculo e era cortado; agora tem `textLength` e `letter-spacing` de `.11em`.
+  O resto fica igual ao protótipo.
 
 ## Stack obrigatória
 
@@ -50,7 +55,7 @@ A próxima fase de código é a 1.3, o formulário de contato, numa branch nova 
 
 A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vários arquivos:
 
-- **Conteúdo:** `docs/content.seed.ts` é dividido em `src/app/content/` (profile, about, career, projects, stack).
+- **Conteúdo:** `src/app/content/` (profile, about, career, projects, stack).
   Todo texto visível é `LocalizedText = { pt; en? }` desde já, para a rota `/en` da fase 2. Componentes de seção
   só leem desses arquivos; não há texto solto nos templates.
 - **Serviços em `core/` expõem signals:** `ThemeService` (`'dark' | 'light' | null` = sistema),

@@ -97,7 +97,7 @@ O item da seção visível fica destacado (scroll spy).
 ### 4.2 Hero
 
 - Fundo: canvas "aurora" (§5) + textura de ruído SVG por cima, com máscara que some embaixo.
-- Selo "Aberto a conversas · São Paulo" com ponto pulsando (ver `OPEN-QUESTIONS.md`).
+- Selo "Aberto a conversas · São Paulo" com ponto pulsando.
 - Nome em duas linhas: "Felipe" em Funnel Display 800; "Magalhães" em Fraunces itálico, recuado à direita,
   com brilho em gradiente `--n1 → --n2` passando.
 - Rodapé do hero em 3 colunas: frase "Back-end e arquitetura de software. Construo [rotativo]",
