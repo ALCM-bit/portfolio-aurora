@@ -10,7 +10,7 @@ Para repetir: `npm test && npm run build && npm run typecheck:e2e && npm run e2e
 
 | Critério                                                                   | Situação                                                           | Evidência                                                                                   |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Domínio com HTTPS; `www` redireciona                                       | fase 1.1                                                           | depende do domínio (`OPEN-QUESTIONS.md` #1)                                                 |
+| Domínio com HTTPS; `www` redireciona                                       | fase 1.1                                                           | depende do domínio                                                                          |
 | HTML de `/` sem JavaScript mostra todas as seções                          | ok                                                                 | `e2e/no-js.spec.ts`                                                                         |
 | Paridade visual em 390/768/1280/1440 × dois temas                          | ok, três diferenças explicadas                                     | [Paridade](#paridade-com-o-protótipo)                                                       |
 | Tema: alterna, segue o sistema, guarda a escolha                           | ok                                                                 | `e2e/theme.spec.ts`                                                                         |
@@ -21,7 +21,7 @@ Para repetir: `npm test && npm run build && npm run typecheck:e2e && npm run e2e
 | Experiência, diagramas e botões só com teclado                             | ok                                                                 | `e2e/keyboard.spec.ts`, `e2e/experience.spec.ts`                                            |
 | E-mail do formulário, 429, honeypot, Turnstile, Email Routing, mail-tester | fase 1.3                                                           | —                                                                                           |
 | securityheaders.com nota A; nenhum cookie                                  | cabeçalhos e "nenhum cookie" ok aqui; a nota sai do site publicado | `vercel.json`, `e2e/vercel.spec.ts`                                                         |
-| O link do CV baixa o PDF                                                   | falta o PDF (`OPEN-QUESTIONS.md` #6)                               | `e2e/contact.spec.ts` pula o teste até o arquivo chegar                                     |
+| O link do CV baixa o PDF                                                   | falta o PDF                                                        | `e2e/contact.spec.ts` pula o teste até o arquivo chegar                                     |
 | README e ADRs                                                              | ok                                                                 | `README.md`, `docs/adr/0001` a `0005`                                                       |
 
 ## Testes
@@ -125,8 +125,8 @@ da página, fica igual ao protótipo.
 
 ## Pendências
 
-- PDF do CV em `public/cv-felipe-magalhaes.pdf` (`OPEN-QUESTIONS.md` #6). O link já existe.
-- Domínio (#1): HTTPS, redirecionamento do `www`, canonical definitivo, nota no securityheaders.com e preview real
+- PDF do CV em `public/cv-felipe-magalhaes.pdf`. O link já existe.
+- Domínio: HTTPS, redirecionamento do `www`, canonical definitivo, nota no securityheaders.com e preview real
   no LinkedIn e no WhatsApp.
 - Selo "Aberto a conversas" (#3): mantido; as alternativas de texto foram mostradas na entrega do hero.
 - Analytics (#8): ligar o Web Analytics no painel da Vercel.

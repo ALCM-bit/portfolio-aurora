@@ -2,7 +2,7 @@ import { t } from './types';
 
 /**
  * Endereço público do site (canonical, Open Graph, sitemap e JSON-LD).
- * Provisório até o domínio ser escolhido (docs/OPEN-QUESTIONS.md #1): não inventar um domínio.
+ * Provisório até o domínio ser escolhido: não inventar um domínio.
  */
 export const siteUrl = 'https://DOMINIO';
 

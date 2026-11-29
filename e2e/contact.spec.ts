@@ -43,10 +43,7 @@ for (const [when, block] of Object.entries(blocked)) {
 }
 
 test('o link do currículo baixa o PDF', async ({ page }) => {
-  test.skip(
-    !existsSync('public/cv-felipe-magalhaes.pdf'),
-    'O PDF ainda não está em public/ (docs/OPEN-QUESTIONS.md #6).',
-  );
+  test.skip(!existsSync('public/cv-felipe-magalhaes.pdf'), 'O PDF ainda não está em public/.');
   await page.goto('/');
   const [download] = await Promise.all([
     page.waitForEvent('download'),

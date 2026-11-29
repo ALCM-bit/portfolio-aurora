@@ -7,7 +7,7 @@ export const profile = {
   initials: 'FM',
   location: t('São Paulo'),
   timezone: 'America/Sao_Paulo',
-  /** Selo do hero; `null` tira o selo. Ver docs/OPEN-QUESTIONS.md #3: confirmar se fica. */
+  /** Selo do hero; `null` tira o selo. */
   availability: t('Aberto a conversas · São Paulo') as LocalizedText | null,
   headline: t('Back-end e arquitetura de software.'),
   /** Frase do hero: "Construo" + um destes finais, trocando em ciclo. */
@@ -32,7 +32,7 @@ export const profile = {
   },
   languages: t('Português nativo · Inglês B1'),
   links: {
-    /** Ver docs/OPEN-QUESTIONS.md: trocar pelo e-mail do domínio quando existir. */
+    /** Trocar pelo e-mail do domínio quando ele existir. */
     email: 'falcm-bit@outlook.com',
     linkedin: 'https://www.linkedin.com/in/felipe-magalh%C3%A3es-2169441a5/',
     github: 'https://github.com/ALCM-bit',
