@@ -13,10 +13,9 @@ A tarefa é transformar esse protótipo em um projeto Angular publicado na Verce
 A fase 1.2 (o site, sem o formulário) está na `main` desde 2026-11-26; a verificação está em
 `docs/verificacao-fase-1.2.md`. O repositório está no GitHub desde 2026-11-28
 (`origin` = `git@github.com:ALCM-bit/portfolio-aurora.git`) e o CI roda em cada push na `main` e em cada PR.
-O que falta da 1.2 depende do Felipe: PDF do CV, domínio, selo do hero e analytics (`OPEN-QUESTIONS.md` #6,
-#1, #3 e #8). Sem o PDF, o link do currículo fica quebrado no site publicado. O resto da fase 1.1 (domínio,
-DNS, contas, importar o repositório na Vercel) é trabalho de infraestrutura feito pelo Felipe fora do código.
-A próxima fase de código é a 1.3, o formulário de contato, numa branch nova a partir da `main`.
+O site está no ar em `https://felipemagalhaes.dev` desde 2026-11-28, com o CV em PDF e o Vercel Web Analytics
+ligados desde 2026-11-29; a fase 1.2 está fechada. Lighthouse no celular, no site publicado: 98 · 96 · 100 · 100.
+A fase em andamento é a 1.3, o formulário de contato.
 
 ## Leia antes de começar
 
@@ -94,8 +93,8 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
 - Nenhum segredo no bundle do Angular. Chaves só em variáveis de ambiente da Vercel.
   Verificação: procurar `re_` e `TURNSTILE_SECRET` dentro de `dist/`.
 - Nada de rolagem horizontal entre 360 px e 2560 px.
-- `DOMINIO` nos docs é um placeholder até `OPEN-QUESTIONS.md` #1 ser respondida; não invente um domínio.
-  O e-mail público continua `falcm-bit@outlook.com` até a #2.
+- O domínio é `felipemagalhaes.dev` (sem `www`; o `www` redireciona). `https://DOMINIO` em `src/app/content/site.ts`
+  é só o marcador do build local (ADR 0004). O e-mail público continua `falcm-bit@outlook.com` até a #2.
 
 ## Comandos
 
@@ -125,8 +124,8 @@ Verificação completa:
 O CI (SPEC §10) roda, nesta ordem: `npm ci` → lint + tipos → testes (componentes e `api/contact`) →
 build com prerender → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas,
 reduced motion) → Lighthouse CI (≥ 95 no celular nas quatro categorias) e axe.
-Está em `.github/workflows/ci.yml`: três jobs em paralelo (lint/formatação/tipos, unitários, build + e2e com axe),
-em cada PR e push na `main`. Falta o Lighthouse CI; os testes de `api/contact` entram com a fase 1.3.
+Está em `.github/workflows/ci.yml`: quatro jobs em paralelo (lint/formatação/tipos, unitários, build + e2e com axe,
+build + Lighthouse), em cada PR e push na `main`. Os testes de `api/contact` entram com a fase 1.3.
 Actions fixadas pelo SHA do commit, com a versão em comentário.
 
 ## Como trabalhar

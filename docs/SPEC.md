@@ -53,7 +53,7 @@ Visitante ──GET /──────────▶ CDN da Vercel ── HTML
                                   ├─▶ Cloudflare Turnstile (valida captcha)
                                   ├─▶ Upstash Redis (3 envios / 10 min por IP)
                                   └─▶ Resend ──▶ Outlook do Felipe
-Visitante ──e-mail direto──▶ Cloudflare Email Routing (felipe@DOMINIO) ──▶ Outlook
+Visitante ──e-mail direto──▶ Cloudflare Email Routing (felipe@felipemagalhaes.dev) ──▶ Outlook
 GitHub (push na main) ──deploy──▶ Vercel
 ```
 
@@ -178,19 +178,19 @@ botão de envio no estilo do botão magnético (`.mag`). Ver `docs/DESIGN.md` §
 
 ## 7. Domínio, DNS e e-mail
 
-Registrar no Registro.br (`.com.br`) ou no Cloudflare Registrar (`.dev`) e deixar o DNS no Cloudflare.
-A Resend envia por `send.DOMINIO`, então os MX de envio e de recebimento não conflitam.
+Domínio `felipemagalhaes.dev`, registrado no Cloudflare Registrar, com o DNS no Cloudflare.
+A Resend envia por `send.felipemagalhaes.dev`, então os MX de envio e de recebimento não conflitam.
 
-| Nome                | Tipo  | Valor                                         | Para quê                               |
-| ------------------- | ----- | --------------------------------------------- | -------------------------------------- |
-| `@`                 | A     | `76.76.21.21`                                 | Vercel (proxy do Cloudflare desligado) |
-| `www`               | CNAME | `cname.vercel-dns.com`                        | Vercel; redireciona para sem www       |
-| `@`                 | MX    | gerados pelo Email Routing                    | Receber e-mail no domínio              |
-| `@`                 | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all`  | SPF do encaminhamento                  |
-| `send`              | MX    | valor do painel da Resend                     | Bounces da Resend                      |
-| `send`              | TXT   | SPF do painel da Resend                       | SPF dos envios                         |
-| `resend._domainkey` | TXT   | chave DKIM da Resend                          | DKIM                                   |
-| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@DOMINIO` | DMARC em observação                    |
+| Nome                | Tipo  | Valor                                                     | Para quê                               |
+| ------------------- | ----- | --------------------------------------------------------- | -------------------------------------- |
+| `@`                 | A     | `76.76.21.21`                                             | Vercel (proxy do Cloudflare desligado) |
+| `www`               | CNAME | `cname.vercel-dns.com`                                    | Vercel; redireciona para sem www       |
+| `@`                 | MX    | gerados pelo Email Routing                                | Receber e-mail no domínio              |
+| `@`                 | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all`              | SPF do encaminhamento                  |
+| `send`              | MX    | valor do painel da Resend                                 | Bounces da Resend                      |
+| `send`              | TXT   | SPF do painel da Resend                                   | SPF dos envios                         |
+| `resend._domainkey` | TXT   | chave DKIM da Resend                                      | DKIM                                   |
+| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@felipemagalhaes.dev` | DMARC em observação                    |
 
 Os valores exatos da Vercel e da Resend aparecem nos painéis e mandam sobre esta tabela.
 Depois de 2 semanas sem falhas no DMARC, mudar para `p=quarantine`.
@@ -233,15 +233,15 @@ GitHub Actions no PR: `npm ci` → lint + tipos → testes (componentes e `api/c
 | Preview  | URL do PR                       | Desligado (202 sem enviar) |
 | Produção | domínio próprio                 | Ligado                     |
 
-| Variável                                              | Onde                                       | Segredo      |
-| ----------------------------------------------------- | ------------------------------------------ | ------------ |
-| `RESEND_API_KEY`                                      | Função                                     | sim          |
-| `CONTACT_TO`                                          | Função                                     | não          |
-| `CONTACT_FROM`                                        | Função: `Portfólio <contato@send.DOMINIO>` | não          |
-| `TURNSTILE_SECRET_KEY`                                | Função                                     | sim          |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Função                                     | o token, sim |
-| `EMAIL_ENABLED`                                       | Função: `true` só em produção              | não          |
-| `NG_APP_TURNSTILE_SITE_KEY`                           | Build do Angular (pública)                 | não          |
+| Variável                                              | Onde                                                   | Segredo      |
+| ----------------------------------------------------- | ------------------------------------------------------ | ------------ |
+| `RESEND_API_KEY`                                      | Função                                                 | sim          |
+| `CONTACT_TO`                                          | Função                                                 | não          |
+| `CONTACT_FROM`                                        | Função: `Portfólio <contato@send.felipemagalhaes.dev>` | não          |
+| `TURNSTILE_SECRET_KEY`                                | Função                                                 | sim          |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Função                                                 | o token, sim |
+| `EMAIL_ENABLED`                                       | Função: `true` só em produção                          | não          |
+| `NG_APP_TURNSTILE_SITE_KEY`                           | Build do Angular (pública)                             | não          |
 
 ## 11. Fases
 
@@ -265,7 +265,7 @@ O site pode ir ao ar no fim da 1.2, com o e-mail e o botão de copiar no lugar d
 - [ ] Mensagem válida chega ao Outlook em menos de 1 minuto, fora do spam; "Responder" vai ao visitante.
 - [ ] 4º envio em 10 minutos pelo mesmo IP recebe 429.
 - [ ] Honeypot preenchido ou Turnstile inválido não geram e-mail.
-- [ ] E-mail para `felipe@DOMINIO` chega ao Outlook.
+- [ ] E-mail para `felipe@felipemagalhaes.dev` chega ao Outlook.
 - [ ] mail-tester.com ≥ 9/10 com SPF, DKIM e DMARC válidos.
 - [ ] securityheaders.com nota A; nenhum cookie gravado.
 - [ ] O link do CV baixa o PDF atualizado.
