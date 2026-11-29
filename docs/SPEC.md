@@ -181,16 +181,17 @@ botão de envio no estilo do botão magnético (`.mag`). Ver `docs/DESIGN.md` §
 Domínio `felipemagalhaes.dev`, registrado no Cloudflare Registrar, com o DNS no Cloudflare.
 A Resend envia por `send.felipemagalhaes.dev`, então os MX de envio e de recebimento não conflitam.
 
-| Nome                | Tipo  | Valor                                                     | Para quê                               |
-| ------------------- | ----- | --------------------------------------------------------- | -------------------------------------- |
-| `@`                 | A     | `76.76.21.21`                                             | Vercel (proxy do Cloudflare desligado) |
-| `www`               | CNAME | `cname.vercel-dns.com`                                    | Vercel; redireciona para sem www       |
-| `@`                 | MX    | gerados pelo Email Routing                                | Receber e-mail no domínio              |
-| `@`                 | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all`              | SPF do encaminhamento                  |
-| `send`              | MX    | valor do painel da Resend                                 | Bounces da Resend                      |
-| `send`              | TXT   | SPF do painel da Resend                                   | SPF dos envios                         |
-| `resend._domainkey` | TXT   | chave DKIM da Resend                                      | DKIM                                   |
-| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@felipemagalhaes.dev` | DMARC em observação                    |
+| Nome                | Tipo  | Valor                                                        | Para quê                               | Quando   |
+| ------------------- | ----- | ------------------------------------------------------------ | -------------------------------------- | -------- |
+| `@`                 | A     | `216.198.79.1` e `64.29.17.1` (do painel da Vercel)          | Vercel (proxy do Cloudflare desligado) | no ar    |
+| `www`               | CNAME | `<id>.vercel-dns-017.com` (do painel da Vercel)              | Vercel; redireciona para sem www (308) | no ar    |
+| `@`                 | TXT   | `v=spf1 -all`                                                | O domínio ainda não envia nem recebe   | no ar    |
+| `@`                 | MX    | gerados pelo Email Routing                                   | Receber e-mail no domínio              | fase 1.3 |
+| `@`                 | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all` (troca o acima) | SPF do encaminhamento                  | fase 1.3 |
+| `send`              | MX    | valor do painel da Resend                                    | Bounces da Resend                      | fase 1.3 |
+| `send`              | TXT   | SPF do painel da Resend                                      | SPF dos envios                         | fase 1.3 |
+| `resend._domainkey` | TXT   | chave DKIM da Resend                                         | DKIM                                   | fase 1.3 |
+| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@felipemagalhaes.dev`    | DMARC em observação                    | fase 1.3 |
 
 Os valores exatos da Vercel e da Resend aparecem nos painéis e mandam sobre esta tabela.
 Depois de 2 semanas sem falhas no DMARC, mudar para `p=quarantine`.
