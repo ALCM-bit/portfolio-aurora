@@ -109,7 +109,7 @@ ainda roda só local (`npm run lighthouse`).
 
 O `vercel.json` já define a instalação (`npm ci`, que instala exatamente o lockfile e falha se ele divergir do
 `package.json`), o comando de build, a pasta publicada e os cabeçalhos de segurança. O `engines` do
-`package.json` fixa o Node 24. Quando o repositório existir no GitHub (fase 1.1):
+`package.json` fixa o Node 24. O repositório já está no GitHub; para publicar (fase 1.1):
 
 1. Importe o repositório na Vercel (plano Hobby). Cada PR ganha um preview, que a Vercel marca com `noindex`.
    O merge na `main` publica em produção.

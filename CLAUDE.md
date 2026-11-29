@@ -11,11 +11,12 @@ A tarefa é transformar esse protótipo em um projeto Angular publicado na Verce
 ## Estado atual
 
 A fase 1.2 (o site, sem o formulário) está na `main` desde 2026-11-26; a verificação está em
-`docs/verificacao-fase-1.2.md`. O git é só local: não há remoto até o Felipe criar o repositório.
-O que falta da 1.2 depende dele: PDF do CV, domínio, selo do hero e analytics (`OPEN-QUESTIONS.md` #6, #1,
-#3 e #8). Sem o PDF, o link do currículo fica quebrado no site publicado. A fase 1.1 (domínio, DNS, contas,
-repositório) é trabalho de infraestrutura feito pelo Felipe fora do código. A próxima fase de código é a 1.3,
-o formulário de contato, numa branch nova a partir da `main`.
+`docs/verificacao-fase-1.2.md`. O repositório está no GitHub desde 2026-11-28
+(`origin` = `git@github.com:ALCM-bit/portfolio-aurora.git`) e o CI roda em cada push na `main` e em cada PR.
+O que falta da 1.2 depende do Felipe: PDF do CV, domínio, selo do hero e analytics (`OPEN-QUESTIONS.md` #6,
+#1, #3 e #8). Sem o PDF, o link do currículo fica quebrado no site publicado. O resto da fase 1.1 (domínio,
+DNS, contas, importar o repositório na Vercel) é trabalho de infraestrutura feito pelo Felipe fora do código.
+A próxima fase de código é a 1.3, o formulário de contato, numa branch nova a partir da `main`.
 
 ## Leia antes de começar
 
