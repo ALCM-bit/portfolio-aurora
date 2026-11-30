@@ -8,8 +8,8 @@ O formulário precisa entregar mensagens ao Outlook do autor sem cair no spam.
 
 ## Decisão
 
-Resend, enviando de `contato@send.DOMINIO` com SPF, DKIM e DMARC no domínio; `replyTo` = e-mail do visitante.
-O e-mail de entrada (`felipe@DOMINIO`) é encaminhado pelo Cloudflare Email Routing.
+Resend, enviando de `contato@send.felipemagalhaes.dev` com SPF, DKIM e DMARC no domínio; `replyTo` = e-mail do visitante.
+O e-mail de entrada (`felipe@felipemagalhaes.dev`) é encaminhado pelo Cloudflare Email Routing.
 
 ## Consequências
 

@@ -91,9 +91,10 @@ paralelo:
 | Lint, formatação e tipos       | `npm run lint`, `npm run format:check`, `npm run typecheck:e2e` |
 | Testes unitários               | `npm test`                                                      |
 | Build e e2e (Playwright + axe) | `npm run build`, `npm run e2e`                                  |
+| Lighthouse no celular          | `npm run build`, `npm run lighthouse`                           |
 
-Se o e2e falhar, os resultados do Playwright ficam como artefato `playwright-results` por 7 dias. O Lighthouse
-ainda roda só local (`npm run lighthouse`).
+Se o e2e falhar, os resultados do Playwright ficam como artefato `playwright-results` por 7 dias. Os relatórios
+do Lighthouse ficam sempre como artefato `lighthouse-reports`, também por 7 dias.
 
 ## Editar
 
@@ -118,12 +119,14 @@ O `vercel.json` já define a instalação (`npm ci`, que instala exatamente o lo
    - o domínio de produção do projeto na Vercel;
    - o marcador `https://DOMINIO`, só no build local.
 
+   Em produção, o domínio é `felipemagalhaes.dev`.
+
    Defina `SITE_URL` apenas se o canonical tiver de ser outro, como o `www`.
 
 3. No painel da Vercel:
    - ligue o Web Analytics, que não usa cookies;
    - desligue a Vercel Toolbar nos previews, porque o CSP a bloqueia (ADR 0005).
-4. Configure o domínio quando ele estiver decidido (DNS no Cloudflare, SPEC §7).
+4. Configure o domínio no projeto da Vercel, com o DNS no Cloudflare (SPEC §7).
 
 As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na fase 1.3; a lista está no SPEC §10.
 
