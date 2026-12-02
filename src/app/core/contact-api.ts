@@ -1,3 +1,4 @@
+import { InjectionToken } from '@angular/core';
 import type {
   ContactField,
   ContactFieldError,
@@ -59,3 +60,9 @@ function formErrors(raw: unknown): Partial<Record<ContactField, ContactFieldErro
   }
   return Object.keys(errors).length ? errors : undefined;
 }
+
+/** O envio que o formulário usa; os testes trocam por um falso. */
+export const CONTACT_SEND = new InjectionToken<(body: ContactBody) => Promise<SendResult>>(
+  'CONTACT_SEND',
+  { providedIn: 'root', factory: () => (body: ContactBody) => sendContact(body) },
+);

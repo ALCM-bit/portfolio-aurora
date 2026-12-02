@@ -60,10 +60,10 @@ describe('Contact', () => {
   }
   const host = (f: ComponentFixture<Contact>): HTMLElement => f.nativeElement;
   const button = (f: ComponentFixture<Contact>) =>
-    host(f).querySelector<HTMLButtonElement>('.c-row > button.mag')!;
-  const label = (f: ComponentFixture<Contact>) => markup(button(f).querySelector('span')!);
+    host(f).querySelector<HTMLButtonElement>('.side button.copy')!;
+  const label = (f: ComponentFixture<Contact>) => button(f).textContent?.trim();
   const status = (f: ComponentFixture<Contact>) =>
-    host(f).querySelector('.c-row > [aria-live="polite"]')?.textContent;
+    host(f).querySelector('.side [aria-live="polite"]')?.textContent;
   async function click(f: ComponentFixture<Contact>) {
     button(f).click();
     await f.whenStable();
@@ -81,7 +81,8 @@ describe('Contact', () => {
 
   it('mostra o e-mail e os links: LinkedIn e GitHub abrem em outra aba, o currículo é download', async () => {
     const f = await render();
-    expect(host(f).querySelector('.c-links > .mail')?.textContent).toBe(EMAIL);
+    expect(host(f).querySelector('.side .mail')?.textContent).toBe(EMAIL);
+    expect(host(f).querySelector('.side > .or')?.textContent).toBe('Ou direto');
     const links = [...host(f).querySelectorAll<HTMLAnchorElement>('.c-links > a')].map((a) => [
       a.textContent,
       a.getAttribute('href'),
@@ -107,14 +108,14 @@ describe('Contact', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     stubClipboard({ writeText });
     const f = await render();
-    expect([label(f), status(f)]).toEqual(['copiar<br>e-mail', '']);
+    expect([label(f), status(f)]).toEqual(['copiar', '']);
     await click(f);
     expect(writeText).toHaveBeenCalledExactlyOnceWith(EMAIL);
     expect([label(f), status(f)]).toEqual(['copiado!', 'copiado!']);
     await wait(f, 1799);
     expect(label(f)).toBe('copiado!');
     await wait(f, 1);
-    expect([label(f), status(f)]).toEqual(['copiar<br>e-mail', '']);
+    expect([label(f), status(f)]).toEqual(['copiar', '']);
   });
 
   it('se o navegador recusa o clipboard, seleciona o e-mail e mostra "selecionado"', async () => {
@@ -127,7 +128,7 @@ describe('Contact', () => {
     expect(document.getSelection()?.toString()).toBe(EMAIL);
     expect([label(f), status(f)]).toEqual(['selecionado', 'selecionado']);
     await wait(f, 1800);
-    expect([label(f), status(f)]).toEqual(['copiar<br>e-mail', '']);
+    expect([label(f), status(f)]).toEqual(['copiar', '']);
   });
 
   it('sem a API de clipboard (página em http), também seleciona o e-mail', async () => {
@@ -148,19 +149,33 @@ describe('Contact', () => {
     await wait(f, 1000);
     expect(label(f)).toBe('copiado!');
     await wait(f, 800);
-    expect(label(f)).toBe('copiar<br>e-mail');
+    expect(label(f)).toBe('copiar');
   });
 
-  it('o botão de copiar segue o ponteiro (magnético)', async () => {
+  it('a pílula de copiar mostra "copiar" e tem o nome acessível "copiar e-mail"', async () => {
+    const f = await render();
+    expect(label(f)).toBe('copiar');
+    expect(button(f).getAttribute('aria-label')).toBe('copiar e-mail');
+    expect(button(f).type).toBe('button');
+  });
+
+  it('o formulário fica antes da coluna "Ou direto"', async () => {
+    const grid = host(await render()).querySelector('.c-grid')!;
+    expect(grid.children[0]!.tagName).toBe('APP-CONTACT-FORM');
+    expect(grid.children[1]!.classList.contains('side')).toBe(true);
+  });
+
+  it('o botão de enviar segue o ponteiro (magnético)', async () => {
     media = installFakeMatchMedia({ [FINE_POINTER_QUERY]: true });
     const rects = stubRects();
     try {
       const f = await render();
+      const send = host(f).querySelector<HTMLButtonElement>('button[type="submit"]')!;
       // Caixa padrão do stub: 100 × 100 em (0, 0); o ponteiro em (60, 70) está 10 px à direita e 20 px abaixo do centro.
-      button(f).dispatchEvent(
+      send.dispatchEvent(
         new MouseEvent('pointermove', { clientX: 60, clientY: 70, bubbles: true }),
       );
-      expect(button(f).style.transform).toMatch(/^translate\(3\.2px,\s?6\.4px\)$/);
+      expect(send.style.transform).toMatch(/^translate\(3\.2px,\s?6\.4px\)$/);
     } finally {
       rects.restore();
     }
@@ -195,7 +210,7 @@ describe('Contact', () => {
       toJSON: () => ({}),
     } as DOMRect);
     const f = await render();
-    const looks = ['.c-row', '.wordmark'].map(
+    const looks = ['.c-grid', '.wordmark'].map(
       (selector) => host(f).querySelector(selector)!.classList,
     );
     expect(looks.map((classes) => [classes.contains('rv'), classes.contains('pre')])).toEqual([
@@ -227,7 +242,7 @@ describe('Contact', () => {
       TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
       const f = await render();
       expect(markup(host(f).querySelector('h2')!)).toBe('Vamos construir<br>algo <em>sólido?</em>');
-      expect([label(f), status(f)]).toEqual(['copiar<br>e-mail', '']);
+      expect([label(f), status(f)]).toEqual(['copiar', '']);
       expect(host(f).querySelector('.mail')?.textContent).toBe(EMAIL);
       expect(host(f).querySelectorAll('.c-links > a')).toHaveLength(3);
       expect(host(f).querySelector('.foot')?.children).toHaveLength(3);

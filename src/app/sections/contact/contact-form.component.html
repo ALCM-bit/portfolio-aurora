@@ -1,0 +1,108 @@
+<form class="card" [formRoot]="f" (focusin)="startTurnstile()">
+  <div class="row2">
+    @let nameError = errorText('name');
+    <div class="f" [class.err]="nameError">
+      <label for="cf-name">{{ text.fields.name | localize }}</label>
+      <input
+        id="cf-name"
+        type="text"
+        [formField]="f.name"
+        autocomplete="name"
+        [attr.aria-invalid]="nameError ? 'true' : null"
+        [attr.aria-describedby]="nameError ? 'cf-name-error' : null"
+      />
+      @if (nameError) {
+        <span class="msg" id="cf-name-error">{{ nameError | localize }}</span>
+      }
+    </div>
+
+    @let emailError = errorText('email');
+    <div class="f" [class.err]="emailError">
+      <label for="cf-email">{{ text.fields.email | localize }}</label>
+      <input
+        id="cf-email"
+        type="email"
+        [formField]="f.email"
+        autocomplete="email"
+        [attr.aria-invalid]="emailError ? 'true' : null"
+        [attr.aria-describedby]="emailError ? 'cf-email-error' : null"
+      />
+      @if (emailError) {
+        <span class="msg" id="cf-email-error">{{ emailError | localize }}</span>
+      }
+    </div>
+  </div>
+
+  @let companyError = errorText('company');
+  <div class="f" [class.err]="companyError">
+    <label for="cf-company"
+      >{{ text.fields.company | localize }} <small>{{ text.optional | localize }}</small></label
+    >
+    <input
+      id="cf-company"
+      type="text"
+      [formField]="f.company"
+      autocomplete="organization"
+      [attr.aria-invalid]="companyError ? 'true' : null"
+      [attr.aria-describedby]="companyError ? 'cf-company-error' : null"
+    />
+    @if (companyError) {
+      <span class="msg" id="cf-company-error">{{ companyError | localize }}</span>
+    }
+  </div>
+
+  @let messageError = errorText('message');
+  <div class="f" [class.err]="messageError">
+    <label for="cf-message">{{ text.fields.message | localize }}</label>
+    <textarea
+      id="cf-message"
+      rows="5"
+      [formField]="f.message"
+      autocomplete="off"
+      [attr.aria-invalid]="messageError ? 'true' : null"
+      [attr.aria-describedby]="
+        messageError ? 'cf-message-error cf-message-count' : 'cf-message-count'
+      "
+    ></textarea>
+    <div class="under">
+      @if (messageError) {
+        <span class="msg" id="cf-message-error">{{ messageError | localize }}</span>
+      }
+      <span class="count" id="cf-message-count"
+        >{{ messageLength() }} / {{ limits.message.max }}</span
+      >
+    </div>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for="cf-website">{{ text.honeypot | localize }}</label>
+    <input id="cf-website" #honeypot name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="widget" #widget></div>
+
+  <div class="sendrow">
+    <p class="privacy">{{ text.privacy | localize }}</p>
+    <button class="mag" type="submit" appMagnetic [disabled]="!ready() || f().submitting()">
+      <span>
+        @if (f().submitting()) {
+          <ng-container>{{ text.sending | localize }}</ng-container>
+        } @else {
+          @for (line of submitLines; track $index) {
+            @if (!$first) {
+              <br />
+            }
+            <ng-container>{{ line }}</ng-container>
+          }
+        }
+      </span>
+    </button>
+  </div>
+
+  @let result = outcomeText();
+  <p class="outcome" [class.ok]="outcome() === 'success'" aria-live="polite">
+    @if (result) {
+      <ng-container>{{ result | localize }}</ng-container>
+    }
+  </p>
+</form>

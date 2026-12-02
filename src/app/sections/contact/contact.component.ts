@@ -1,33 +1,31 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { contact, profile } from '../../content';
-import { MagneticDirective } from '../../directives/magnetic.directive';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { SpyDirective } from '../../directives/spy.directive';
-import { LocalizePipe, localize } from '../../shared/localize.pipe';
+import { LocalizePipe } from '../../shared/localize.pipe';
+import { ContactForm } from './contact-form.component';
 
 /** Por quanto tempo o botão mostra "copiado!" ou "selecionado" antes de voltar a "copiar e-mail". */
 export const COPY_FEEDBACK_MS = 1800;
 
-/** Estado do botão de copiar; cada um é uma chave de `contact.copyButton`. */
-type CopyState = keyof typeof contact.copyButton;
+/** Estado do botão de copiar: `idle` ou uma das chaves de resultado de `contact.copyButton`. */
+type CopyState = 'idle' | 'done' | 'fallback';
 
 /**
- * Contato (DESIGN §4.8, fase 1.2: sem o formulário): título, botão magnético que copia o e-mail,
- * links, currículo, marca d'água e rodapé. Sem clipboard (http ou permissão negada), o botão
+ * Contato (DESIGN §4.8): título, formulário (fase 1.3) e, ao lado, o e-mail com a pílula de copiar,
+ * os links, o currículo, a marca d'água e o rodapé. Sem clipboard (http ou permissão negada), a pílula
  * seleciona o e-mail para o visitante copiar com o teclado.
  */
 @Component({
   selector: 'app-contact',
-  imports: [LocalizePipe, MagneticDirective, RevealDirective, SpyDirective],
+  imports: [ContactForm, LocalizePipe, RevealDirective, SpyDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
 })
 export class Contact {
   protected readonly contact = contact;
   protected readonly profile = profile;
-  /** "copiar e-mail" em duas linhas, quebrando nos espaços, como o <br> do protótipo. */
-  protected readonly idleLines = localize(contact.copyButton.idle).split(' ');
   protected readonly state = signal<CopyState>('idle');
 
   private readonly mail = viewChild.required<ElementRef<HTMLElement>>('mail');
