@@ -3,7 +3,8 @@ import { expect, test } from './fixtures';
 
 /**
  * Teclado (SPEC §12: experiência, diagramas e botões operáveis só com teclado; foco visível).
- * O foco é um contorno de 2 px na cor --accent2 do tema (CLAUDE.md).
+ * O foco é um contorno de 2 px na cor --accent2 do tema (CLAUDE.md); nos campos do formulário,
+ * como no modelo aprovado da fase 1.3, é a borda em --accent2 (mais um anel suave).
  */
 
 const TOGGLE = 'Alternar entre tema claro e escuro';
@@ -34,6 +35,10 @@ function tabStops(page: Page): Locator[] {
     page.locator('#experiencia').getByRole('button', { name: /MXM Sistemas/ }),
     page.locator('#experiencia').getByRole('button', { name: /PGFN/ }),
     ...[0, 1, 2, 3, 4, 5].map((i) => projectLinks.nth(i)),
+    ...['Nome', 'E-mail', 'Empresa (opcional)', 'Mensagem'].map((name) =>
+      contact.getByRole('textbox', { name, exact: true }),
+    ),
+    contact.getByRole('button', { name: 'Enviar mensagem' }),
     contact.getByRole('button', { name: 'copiar e-mail' }),
     contact.getByRole('link', { name: 'LinkedIn' }),
     contact.getByRole('link', { name: 'GitHub' }),
@@ -61,6 +66,10 @@ for (const scheme of ['dark', 'light'] as const) {
     for (const [i, stop] of tabStops(page).entries()) {
       await page.keyboard.press('Tab');
       await expect(stop, `parada ${i + 1}`).toBeFocused();
+      if (await stop.evaluate((el) => el.matches('input, textarea'))) {
+        await expect(stop, `borda do campo ${i + 1}`).toHaveCSS('border-top-color', color);
+        continue;
+      }
       await expect(stop, `contorno da parada ${i + 1}`).toHaveCSS('outline-style', 'solid');
       await expect(stop, `contorno da parada ${i + 1}`).toHaveCSS('outline-width', '2px');
       await expect(stop, `contorno da parada ${i + 1}`).toHaveCSS('outline-color', color);

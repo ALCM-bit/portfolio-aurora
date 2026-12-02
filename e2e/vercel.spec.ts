@@ -143,7 +143,7 @@ test('a página não grava cookie ao carregar, trocar o tema ou rolar até o fim
   await page.goto('/');
   await page.getByRole('button', { name: TOGGLE }).click();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect(page.locator('#contato h2')).toBeInViewport();
+  await expect(page.locator('#contato .foot')).toBeInViewport();
   expect(await context.cookies()).toEqual([]);
   expect(await page.evaluate(() => document.cookie)).toBe('');
 });

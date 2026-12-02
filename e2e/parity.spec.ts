@@ -38,7 +38,9 @@ const ALL_SECTIONS: Record<string, string> = {
   experiencia: '#experiencia',
   projetos: '#projetos',
   stack: '#stack',
-  contato: '#contato',
+  // O formulário (fase 1.3) diverge do protótipo de propósito: compara o título e o rodapé do Contato.
+  'contato-titulo': '#contato h2',
+  'contato-rodape': '#contato .foot',
 };
 const wanted = process.env['PARITY_SECTIONS']?.split(',');
 const SECTIONS = Object.fromEntries(

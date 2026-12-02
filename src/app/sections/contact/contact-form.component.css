@@ -62,15 +62,16 @@
   min-height: 150px;
   resize: vertical;
 }
+.f.err input,
+.f.err textarea {
+  border-color: var(--accent);
+}
+/* Depois do erro: o campo com foco mostra o foco, mesmo com erro. */
 .f input:focus,
 .f textarea:focus {
   outline: none;
   border-color: var(--accent2);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent2) 25%, transparent);
-}
-.f.err input,
-.f.err textarea {
-  border-color: var(--accent);
 }
 .f .msg {
   font-size: 0.8125rem;
