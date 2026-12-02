@@ -14,7 +14,7 @@
     "serve:dist": "node scripts/serve-dist.mjs",
     "test:watch": "ng test",
     "test:api": "vitest run -c vitest.api.config.ts",
-    "typecheck:api": "tsc -p tsconfig.api.json",
+    "typecheck:api": "tsc -p tsconfig.api.json && node scripts/check-vercel-types.mjs",
     "e2e": "playwright test --project=e2e",
     "parity": "playwright test --project=parity",
     "typecheck:e2e": "tsc -p e2e/tsconfig.json",

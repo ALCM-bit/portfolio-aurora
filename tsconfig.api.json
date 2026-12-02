@@ -1,4 +1,4 @@
-/* Tipos da função em api/ e do schema em shared/ (a Vercel compila a função sem checar tipos). */
+/* Tipos da função em api/ e do schema em shared/. A Vercel usa este arquivo pelo api/tsconfig.json. */
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {

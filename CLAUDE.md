@@ -110,7 +110,7 @@ Mais detalhes no `README.md`.
 - `npm run serve:dist` — serve o build na porta 4300 como a Vercel: cabeçalhos do `vercel.json` e compressão
 - `npm test` — unitários (Vitest); só alguns arquivos: `npm test -- --include 'src/app/sections/hero/*.spec.ts'`
 - `npm run test:api` — função `api/contact` e schema (Vitest no Node, `vitest.api.config.ts`)
-- `npm run typecheck:api` — tipos de `api/` e `shared/`
+- `npm run typecheck:api` — tipos de `api/` e `shared/`, e de novo com o tsconfig que a Vercel acha (`api/tsconfig.json`)
 - `npm run e2e` — Playwright contra o build (rode `npm run build` antes); um arquivo:
   `npx playwright test --project=e2e e2e/keyboard.spec.ts`; um teste: acrescente `-g 'trecho do nome'`
 - `npm run typecheck:e2e` — tipos dos testes e2e e dos scripts
