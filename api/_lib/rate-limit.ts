@@ -73,7 +73,10 @@ export function createLimiter(
   };
 }
 
-/** Backend real: Upstash Redis com timeout em cada chamada. */
+/**
+ * Backend real: Upstash Redis com timeout em cada chamada e sem novas tentativas, para a requisição
+ * inteira (4 chamadas externas de até 5 s) caber no maxDuration do vercel.json.
+ */
 export function upstashBackend(cfg: {
   url: string;
   token: string;
@@ -83,6 +86,7 @@ export function upstashBackend(cfg: {
     url: cfg.url,
     token: cfg.token,
     signal: () => AbortSignal.timeout(TIMEOUT_MS),
+    retry: false,
   });
   const ratelimit = new Ratelimit({
     redis,

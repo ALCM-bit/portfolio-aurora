@@ -3,6 +3,9 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist/portfolio/browser",
+  "functions": {
+    "api/contact.ts": { "maxDuration": 25 }
+  },
   "headers": [
     {
       "source": "/(.*)",
