@@ -146,22 +146,26 @@ describe('ContactForm', () => {
     });
   });
 
-  it('enquanto envia, o botão fica desabilitado com "Enviando…" e um segundo envio não sai', async () => {
+  it('enquanto envia, o botão fica aria-disabled com "Enviando…" (o foco fica nele) e um segundo envio não sai', async () => {
     const response = deferred<SendResult>();
     send.mockReturnValue(response.promise);
     const f = await render();
     await fill(f);
     await submit(f);
-    expect(submitButton(f).disabled).toBe(true);
+    expect(submitButton(f).getAttribute('aria-disabled')).toBe('true');
+    expect(submitButton(f).disabled).toBe(false);
     expect(submitButton(f).textContent).toContain('Enviando…');
     host(f)
       .querySelector('form')!
       .dispatchEvent(new Event('submit', { cancelable: true }));
     await settle(f);
     expect(send).toHaveBeenCalledTimes(1);
+    submitButton(f).click();
+    await settle(f);
+    expect(send).toHaveBeenCalledTimes(1);
     response.resolve({ kind: 'sent' });
     await settle(f);
-    expect(submitButton(f).disabled).toBe(false);
+    expect(submitButton(f).hasAttribute('aria-disabled')).toBe(false);
   });
 
   it('sucesso: anuncia, limpa os campos sem mostrar erro', async () => {

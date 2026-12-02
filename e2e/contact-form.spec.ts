@@ -139,7 +139,7 @@ test('clique duplo rápido manda uma requisição só', async ({ page }) => {
   await page.goto('/');
   await fill(page);
   await submit(page).dblclick();
-  await expect(submit(page)).toBeDisabled();
+  await expect(submit(page)).toHaveAttribute('aria-disabled', 'true');
   await expect(submit(page)).toHaveText('Enviando…');
   await expect(outcome(page)).toHaveText(SUCCESS);
   expect(received()).toHaveLength(1);
@@ -217,3 +217,26 @@ for (const scheme of ['dark', 'light'] as const) {
     );
   });
 }
+
+test('a região de aviso já está na árvore de acessibilidade antes do resultado', async ({
+  page,
+}) => {
+  await page.goto('/');
+  // Uma região aria-live que entra na árvore já com o texto muitas vezes não é anunciada.
+  expect(await outcome(page).evaluate((el) => getComputedStyle(el).display)).not.toBe('none');
+  const cdp = await page.context().newCDPSession(page);
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+  expect(nodes.some((node) => node.properties?.some((p) => p.name === 'live'))).toBe(true);
+});
+
+test('enviando pelo teclado, o foco fica no botão do começo ao fim', async ({ page }) => {
+  await stubContactApi(page, 202, { ok: true }, 600);
+  await page.goto('/');
+  await fill(page);
+  await submit(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(submit(page)).toHaveText('Enviando…');
+  await expect(submit(page)).toBeFocused();
+  await expect(outcome(page)).toHaveText(SUCCESS);
+  await expect(submit(page)).toBeFocused();
+});

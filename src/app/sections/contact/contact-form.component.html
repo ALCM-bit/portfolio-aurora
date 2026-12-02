@@ -82,8 +82,24 @@
   <div class="widget" #widget></div>
 
   <div class="sendrow">
-    <p class="privacy">{{ text.privacy | localize }}</p>
-    <button class="mag" type="submit" appMagnetic [disabled]="!ready() || f().submitting()">
+    <div class="note">
+      <p class="privacy">{{ text.privacy | localize }}</p>
+      <!-- Sempre na árvore de acessibilidade: uma região aria-live que entra já com o texto pode não ser anunciada. -->
+      @let result = outcomeText();
+      <p class="outcome" [class.ok]="outcome() === 'success'" aria-live="polite">
+        @if (result) {
+          <ng-container>{{ result | localize }}</ng-container>
+        }
+      </p>
+    </div>
+    <!-- Durante o envio, aria-disabled (não disabled): o foco fica no botão; o submit() barra o segundo envio. -->
+    <button
+      class="mag"
+      type="submit"
+      appMagnetic
+      [disabled]="!ready()"
+      [attr.aria-disabled]="f().submitting() ? 'true' : null"
+    >
       <span>
         @if (f().submitting()) {
           <ng-container>{{ text.sending | localize }}</ng-container>
@@ -98,11 +114,4 @@
       </span>
     </button>
   </div>
-
-  @let result = outcomeText();
-  <p class="outcome" [class.ok]="outcome() === 'success'" aria-live="polite">
-    @if (result) {
-      <ng-container>{{ result | localize }}</ng-container>
-    }
-  </p>
 </form>
