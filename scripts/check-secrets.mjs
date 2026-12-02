@@ -1,6 +1,7 @@
 // Procura segredos no dist/ depois do build (CLAUDE.md: nenhum segredo no bundle do Angular).
 // Reprova o formato de chave da Resend e os nomes das variáveis secretas da função (SPEC §10),
-// que não têm motivo para chegar ao código do navegador. Mostra o arquivo e a regra, nunca o valor.
+// que não têm motivo para chegar ao código do navegador. Quando essas variáveis existem no ambiente do
+// build (na Vercel, existem), procura também o valor delas. Mostra o arquivo e a regra, nunca o valor.
 // Uso: node scripts/check-secrets.mjs   (DIST=dist por padrão)
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
@@ -14,6 +15,14 @@ const rules = [
   { name: 'RESEND_API_KEY', pattern: /RESEND_API_KEY/ },
   { name: 'UPSTASH_REDIS_REST_TOKEN', pattern: /UPSTASH_REDIS_REST_TOKEN/ },
 ];
+
+/** Variáveis secretas da função (SPEC §10) cujo valor nunca pode aparecer no dist/. */
+const SECRET_ENV = ['RESEND_API_KEY', 'TURNSTILE_SECRET_KEY', 'UPSTASH_REDIS_REST_TOKEN'];
+/** Valores curtos dariam falso positivo; nenhuma chave real é tão curta. */
+const MIN_SECRET_LENGTH = 8;
+const values = SECRET_ENV.map((name) => ({ name, value: process.env[name]?.trim() ?? '' })).filter(
+  ({ value }) => value.length >= MIN_SECRET_LENGTH,
+);
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -32,6 +41,9 @@ for await (const file of walk(root)) {
   const text = bytes.toString('utf8');
   for (const rule of rules) {
     if (rule.pattern.test(text)) findings.push(`${relative(root, file)}: ${rule.name}`);
+  }
+  for (const { name, value } of values) {
+    if (text.includes(value)) findings.push(`${relative(root, file)}: valor de ${name}`);
   }
 }
 

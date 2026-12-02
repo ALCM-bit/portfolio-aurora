@@ -7,7 +7,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && node scripts/write-seo-files.mjs && node scripts/check-csp.mjs && node scripts/check-secrets.mjs",
+    "build": "node scripts/ng-build.mjs && node scripts/write-seo-files.mjs && node scripts/check-csp.mjs && node scripts/check-secrets.mjs",
     "images": "node scripts/generate-images.mts",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",

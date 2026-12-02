@@ -67,6 +67,28 @@ test.describe('check-secrets', () => {
     }
   });
 
+  test('reprova o valor de uma variável secreta presente no ambiente, sem mostrar o valor', () => {
+    const secrets = {
+      RESEND_API_KEY: 'valor-falso-da-resend-123',
+      TURNSTILE_SECRET_KEY: 'valor-falso-do-turnstile-456',
+      UPSTASH_REDIS_REST_TOKEN: 'valor-falso-do-upstash-789',
+    };
+    for (const [name, value] of Object.entries(secrets)) {
+      const dist = files(`valor-${name}`, { 'browser/main-Y2.js': `const t="${value}";` });
+      const result = run('check-secrets.mjs', { DIST: dist, [name]: value });
+      expect(result.status, name).toBe(1);
+      expect(result.output, name).toContain(join('browser', 'main-Y2.js'));
+      expect(result.output, name).toContain(name);
+      expect(result.output, name).not.toContain(value);
+    }
+  });
+
+  test('valor curto (menos de 8 caracteres) não é procurado', () => {
+    const dist = files('curto', { 'main.js': 'const a="abc1234";' });
+    const result = run('check-secrets.mjs', { DIST: dist, RESEND_API_KEY: 'abc1234' });
+    expect(result.status, result.output).toBe(0);
+  });
+
   test('aceita os "re_" que o próprio Angular tem no meio de nomes', () => {
     const dist = files('dist', {
       'main.js':
