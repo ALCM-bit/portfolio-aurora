@@ -3,8 +3,8 @@
 Site de uma página: Angular com prerender (HTML estático, sem servidor Node), publicado na Vercel.
 O visual segue o protótipo aprovado em `reference/aurora.html`.
 
-**Situação:** fase 1.2 (o site) pronta e verificada em `docs/verificacao-fase-1.2.md`. Nesta fase, o contato
-tem o e-mail e o botão de copiar; o formulário é a fase 1.3.
+**Situação:** fase 1.2 (o site) no ar e verificada em `docs/verificacao-fase-1.2.md`. A fase 1.3 acrescenta o
+formulário de contato: a função `api/contact.ts` (Vercel Function) e o formulário na seção Contato.
 
 ## Requisitos
 
@@ -19,12 +19,18 @@ npm ci
 npm start              # desenvolvimento em http://localhost:4200
 npm run build          # build com prerender em dist/portfolio/browser
 npm run serve:dist     # serve o build em http://localhost:4300 como a Vercel serviria
+npx vercel dev         # página e função api/contact juntas (precisa de `npx vercel link` uma vez)
 ```
+
+O `npm run build` passa a chave pública do Turnstile para o bundle (`scripts/ng-build.mjs`): vem de
+`NG_APP_TURNSTILE_SITE_KEY` e, sem ela, usa a chave de teste do Cloudflare, que sempre passa. Na produção da
+Vercel, a falta da variável reprova o build.
 
 O `npm run build` também gera o `robots.txt` e o `sitemap.xml` e reprova o build se:
 
 - um script inline não estiver liberado no CSP do `vercel.json` (o erro mostra o hash que falta);
-- aparecer algum segredo em `dist/`.
+- aparecer algum segredo em `dist/`: o formato de chave da Resend, o nome das variáveis secretas ou o valor
+  delas, quando estão no ambiente do build.
 
 O `serve:dist` aplica os cabeçalhos do `vercel.json` (inclusive o CSP), comprime como a Vercel e responde o
 script do Web Analytics com um arquivo vazio. Ele só atende esta máquina (127.0.0.1), não a rede local.
@@ -35,6 +41,8 @@ No `npm start`, esses cabeçalhos não valem.
 ```bash
 npm test                                                     # unitários (Vitest)
 npm test -- --include 'src/app/sections/hero/*.spec.ts'      # só alguns arquivos
+npm run test:api                                             # função api/contact e schema (Vitest no Node)
+npm run typecheck:api                                        # tipos da função e do schema
 npm run build && npm run e2e                                 # e2e (Playwright) contra o build
 npx playwright test --project=e2e e2e/keyboard.spec.ts       # um arquivo e2e
 npx playwright test --project=e2e -g 'tema'                  # e2e pelo nome do teste
@@ -47,8 +55,12 @@ O e2e testa o build: depois de mudar o código, rode `npm run build` de novo.
 A verificação completa, na ordem usada para fechar a fase:
 
 ```bash
-npm run lint && npm run format:check && npm test && npm run build && npm run typecheck:e2e && npm run e2e
+npm run lint && npm run format:check && npm test && npm run test:api && npm run typecheck:api && \
+  npm run build && npm run typecheck:e2e && npm run e2e
 ```
+
+Nos e2e, o Turnstile e a função `api/contact` são simulados (`e2e/turnstile-stub.ts`): nenhum teste vai ao
+Cloudflare nem manda e-mail.
 
 Duas ferramentas de revisão rodam à parte:
 
@@ -83,15 +95,15 @@ Para pular o hook numa emergência: `git commit -n`. No CI, use `HUSKY=0`.
 
 ## CI
 
-O GitHub Actions (`.github/workflows/ci.yml`) roda em cada PR e em cada push na `main`, com três jobs em
+O GitHub Actions (`.github/workflows/ci.yml`) roda em cada PR e em cada push na `main`, com quatro jobs em
 paralelo:
 
-| Job                            | Comandos                                                        |
-| ------------------------------ | --------------------------------------------------------------- |
-| Lint, formatação e tipos       | `npm run lint`, `npm run format:check`, `npm run typecheck:e2e` |
-| Testes unitários               | `npm test`                                                      |
-| Build e e2e (Playwright + axe) | `npm run build`, `npm run e2e`                                  |
-| Lighthouse no celular          | `npm run build`, `npm run lighthouse`                           |
+| Job                            | Comandos                                                                                 |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Lint, formatação e tipos       | `npm run lint`, `npm run format:check`, `npm run typecheck:e2e`, `npm run typecheck:api` |
+| Testes unitários               | `npm test`, `npm run test:api`                                                           |
+| Build e e2e (Playwright + axe) | `npm run build`, `npm run e2e`                                                           |
+| Lighthouse no celular          | `npm run build`, `npm run lighthouse`                                                    |
 
 Se o e2e falhar, os resultados do Playwright ficam como artefato `playwright-results` por 7 dias. Os relatórios
 do Lighthouse ficam sempre como artefato `lighthouse-reports`, também por 7 dias.
@@ -128,7 +140,23 @@ O `vercel.json` já define a instalação (`npm ci`, que instala exatamente o lo
    - desligue a Vercel Toolbar nos previews, porque o CSP a bloqueia (ADR 0005).
 4. Configure o domínio no projeto da Vercel, com o DNS no Cloudflare (SPEC §7).
 
-As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na fase 1.3; a lista está no SPEC §10.
+### Formulário de contato (fase 1.3)
+
+A função `api/contact.ts` lê as variáveis abaixo (SPEC §10). Marque as secretas como **Sensitive** na Vercel.
+
+| Variável                                              | Produção                                       | Preview                               |
+| ----------------------------------------------------- | ---------------------------------------------- | ------------------------------------- |
+| `NG_APP_TURNSTILE_SITE_KEY`                           | chave de site real (pública, vai no bundle)    | `1x00000000000000000000AA`            |
+| `TURNSTILE_SECRET_KEY`                                | chave secreta real                             | `1x0000000000000000000000000000000AA` |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | banco do Upstash                               | o mesmo banco                         |
+| `RESEND_API_KEY`                                      | chave só de envio, restrita ao domínio         | não definir                           |
+| `CONTACT_FROM`                                        | `Portfólio <contato@send.felipemagalhaes.dev>` | não definir                           |
+| `CONTACT_TO`                                          | a caixa que recebe as mensagens                | não definir                           |
+| `EMAIL_ENABLED`                                       | `true`                                         | não definir (202 sem enviar)          |
+
+As chaves do Upstash levam o ambiente no prefixo (`contact:production:…`, `contact:preview:…`), então
+produção e preview não dividem o limite. Para rodar local com `npx vercel dev`, ponha as mesmas variáveis do
+preview em `.env.local` (fora do git).
 
 ## Estrutura
 
@@ -141,6 +169,8 @@ As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na f
 | `src/app/core/`       | Tema, reduced motion, o laço único de rolagem, SEO, endereço do site |
 | `src/styles/`         | Tokens de cor, fontes e estilos globais                              |
 | `scripts/`            | Checagens do build, servidor local, geração de imagens, Lighthouse   |
+| `api/`                | A função `api/contact` (Vercel Function); a lógica em `api/_lib/`    |
+| `shared/`             | O schema `zod/mini` do contato, usado pelo front e pela função       |
 | `e2e/`                | Testes Playwright e a ferramenta de paridade                         |
 
 ## Documentação
@@ -149,7 +179,7 @@ As variáveis do formulário de contato (Resend, Turnstile, Upstash) entram na f
 | ------------------------------ | ----------------------------------------------------------------------------- |
 | `docs/SPEC.md`                 | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
 | `docs/DESIGN.md`               | Cores dos dois temas, tipografia, seções e as 27 animações                    |
-| `docs/adr/`                    | Decisões de arquitetura (0001 a 0005)                                         |
+| `docs/adr/`                    | Decisões de arquitetura (0001 a 0006)                                         |
 | `docs/verificacao-fase-1.2.md` | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2        |
 | `reference/aurora.html`        | O protótipo aprovado; abra no navegador                                       |
 | `CLAUDE.md`                    | Instruções para o Claude Code neste repositório                               |

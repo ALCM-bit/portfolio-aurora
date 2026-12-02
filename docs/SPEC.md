@@ -186,14 +186,17 @@ A Resend envia por `send.felipemagalhaes.dev`, então os MX de envio e de recebi
 | `@`                 | A     | `216.198.79.1` e `64.29.17.1` (do painel da Vercel)          | Vercel (proxy do Cloudflare desligado) | no ar    |
 | `www`               | CNAME | `<id>.vercel-dns-017.com` (do painel da Vercel)              | Vercel; redireciona para sem www (308) | no ar    |
 | `@`                 | TXT   | `v=spf1 -all`                                                | O domínio ainda não envia nem recebe   | no ar    |
+| `_dmarc`            | TXT   | `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;`            | Ninguém envia em nome do domínio       | no ar    |
 | `@`                 | MX    | gerados pelo Email Routing                                   | Receber e-mail no domínio              | fase 1.3 |
 | `@`                 | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all` (troca o acima) | SPF do encaminhamento                  | fase 1.3 |
 | `send`              | MX    | valor do painel da Resend                                    | Bounces da Resend                      | fase 1.3 |
 | `send`              | TXT   | SPF do painel da Resend                                      | SPF dos envios                         | fase 1.3 |
 | `resend._domainkey` | TXT   | chave DKIM da Resend                                         | DKIM                                   | fase 1.3 |
-| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@felipemagalhaes.dev`    | DMARC em observação                    | fase 1.3 |
+| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@felipemagalhaes.dev`    | DMARC em observação (troca o acima)    | fase 1.3 |
 
 Os valores exatos da Vercel e da Resend aparecem nos painéis e mandam sobre esta tabela.
+O DMARC no ar tem alinhamento estrito (`adkim=s; aspf=s`): antes do primeiro envio pela Resend, confira se o
+domínio do `From` bate exatamente com o da assinatura DKIM ou do SPF, ou troque pelo DMARC em observação.
 Depois de 2 semanas sem falhas no DMARC, mudar para `p=quarantine`.
 
 ## 8. SEO e compartilhamento
@@ -228,11 +231,11 @@ Vercel faz deploy do GitHub: preview por PR, produção no merge da `main`.
 GitHub Actions no PR: `npm ci` → lint + tipos → testes (componentes e `api/contact`) → build com prerender
 → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas, reduced motion) → Lighthouse CI e axe.
 
-| Ambiente | URL                             | Envio de e-mail            |
-| -------- | ------------------------------- | -------------------------- |
-| Local    | `localhost:4200` + `vercel dev` | Resend em modo de teste    |
-| Preview  | URL do PR                       | Desligado (202 sem enviar) |
-| Produção | domínio próprio                 | Ligado                     |
+| Ambiente | URL                           | Envio de e-mail            |
+| -------- | ----------------------------- | -------------------------- |
+| Local    | `vercel dev`, chaves de teste | Desligado (202 sem enviar) |
+| Preview  | URL do PR                     | Desligado (202 sem enviar) |
+| Produção | domínio próprio               | Ligado                     |
 
 | Variável                                              | Onde                                                   | Segredo      |
 | ----------------------------------------------------- | ------------------------------------------------------ | ------------ |

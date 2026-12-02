@@ -15,7 +15,8 @@ A fase 1.2 (o site, sem o formulário) está na `main` desde 2026-11-26; a verif
 (`origin` = `git@github.com:ALCM-bit/portfolio-aurora.git`) e o CI roda em cada push na `main` e em cada PR.
 O site está no ar em `https://felipemagalhaes.dev` desde 2026-11-28, com o CV em PDF e o Vercel Web Analytics
 ligados desde 2026-11-29; a fase 1.2 está fechada. Lighthouse no celular, no site publicado: 98 · 96 · 100 · 100.
-A fase em andamento é a 1.3, o formulário de contato.
+A fase em andamento é a 1.3, o formulário de contato: o código (função, schema, formulário e testes) está na
+branch `feat/fase-1.3-contato`; faltam as contas (Resend, Turnstile, Upstash), as variáveis na Vercel e o teste real.
 
 ## Leia antes de começar
 
@@ -70,8 +71,10 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
 - **Diagramas** (pipeline, órbita, módulos) são templates SVG Angular gerados a partir dos dados, com
   `role="img"` e `aria-label`.
 - **Deck de projetos:** `position: sticky` e efeito de empilhar só com largura ≥ 901 px **e** altura ≥ 740 px.
-- **Contato (fase 1.3):** `shared/contact.schema.ts` é o schema `zod` único, importado pelo front e por
-  `api/contact.ts`. A ordem do processamento, os status HTTP (202/400/403/429/502) e os textos de cada estado
+- **Contato (fase 1.3):** `shared/contact.schema.ts` é o schema único, em `zod/mini` (o zod completo
+  passava o JS inicial de 150 KB gzip; ADR 0006), importado pelo front (Signal Forms) e por `api/contact.ts`.
+  A lógica da função fica em `api/_lib/handler.ts` (`createContactHandler`, testável com dependências falsas);
+  `api/contact.ts` só liga os serviços reais. Os máximos contam `string.length`, como o `maxlength`. A ordem do processamento, os status HTTP (202/400/403/429/502) e os textos de cada estado
   do front estão em SPEC §6. Honeypot preenchido responde 202 sem enviar. Logar só status e id da Resend.
 - **Ambientes:** `EMAIL_ENABLED=true` só em produção; preview responde 202 sem enviar. A única variável
   pública no build do Angular é `NG_APP_TURNSTILE_SITE_KEY`; todas as outras (SPEC §10) ficam na função.
@@ -101,10 +104,13 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
 Mais detalhes no `README.md`.
 
 - `npm start` — desenvolvimento em `localhost:4200`, sem os cabeçalhos do `vercel.json`
-- `npm run build` — prerender em `dist/portfolio/browser`, mais `robots.txt`, `sitemap.xml` e as checagens
+- `npm run build` — prerender em `dist/portfolio/browser` (por `scripts/ng-build.mjs`, que injeta
+  `NG_APP_TURNSTILE_SITE_KEY` ou a chave de teste), mais `robots.txt`, `sitemap.xml` e as checagens
   de CSP e de segredos. Um `ng build` sozinho apaga o `robots.txt` e o `sitemap.xml`.
 - `npm run serve:dist` — serve o build na porta 4300 como a Vercel: cabeçalhos do `vercel.json` e compressão
 - `npm test` — unitários (Vitest); só alguns arquivos: `npm test -- --include 'src/app/sections/hero/*.spec.ts'`
+- `npm run test:api` — função `api/contact` e schema (Vitest no Node, `vitest.api.config.ts`)
+- `npm run typecheck:api` — tipos de `api/` e `shared/`
 - `npm run e2e` — Playwright contra o build (rode `npm run build` antes); um arquivo:
   `npx playwright test --project=e2e e2e/keyboard.spec.ts`; um teste: acrescente `-g 'trecho do nome'`
 - `npm run typecheck:e2e` — tipos dos testes e2e e dos scripts
@@ -119,13 +125,15 @@ Mais detalhes no `README.md`.
 - `npx vercel dev` — roda a página e a função `api/contact` juntas (fase 1.3)
 
 Verificação completa:
-`npm run lint && npm run format:check && npm test && npm run build && npm run typecheck:e2e && npm run e2e`.
+`npm run lint && npm run format:check && npm test && npm run test:api && npm run typecheck:api && npm run build && npm run typecheck:e2e && npm run e2e`.
+Nos e2e, o Turnstile é simulado em toda página (fixture automática) e a função com `stubContactApi`
+(`e2e/turnstile-stub.ts`).
 
 O CI (SPEC §10) roda, nesta ordem: `npm ci` → lint + tipos → testes (componentes e `api/contact`) →
 build com prerender → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas,
 reduced motion) → Lighthouse CI (≥ 95 no celular nas quatro categorias) e axe.
-Está em `.github/workflows/ci.yml`: quatro jobs em paralelo (lint/formatação/tipos, unitários, build + e2e com axe,
-build + Lighthouse), em cada PR e push na `main`. Os testes de `api/contact` entram com a fase 1.3.
+Está em `.github/workflows/ci.yml`: quatro jobs em paralelo (lint/formatação/tipos, unitários com `test:api`,
+build + e2e com axe, build + Lighthouse), em cada PR e push na `main`.
 Actions fixadas pelo SHA do commit, com a versão em comentário.
 
 ## Como trabalhar
@@ -134,4 +142,4 @@ Actions fixadas pelo SHA do commit, com a versão em comentário.
   estar aceita. Na 1.2, o contato fica só com e-mail e botão de copiar, como no protótipo.
 - Implemente as seções na ordem do `DESIGN.md` §4, uma por vez.
 - Ao terminar cada seção, compare com `reference/aurora.html` nas larguras 390, 768, 1280 e 1440 px, nos dois temas.
-- Registre decisões novas de arquitetura como ADR em `docs/adr/` (próximo número: 0006).
+- Registre decisões novas de arquitetura como ADR em `docs/adr/` (próximo número: 0007).
