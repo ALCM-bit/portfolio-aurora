@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { test, expect } from './fixtures';
 
-const EMAIL = 'falcm-bit@outlook.com';
+const EMAIL = 'contato@felipemagalhaes.dev';
 const copyButton = '#contato .side button.copy';
 const status = '#contato .side [aria-live="polite"]';
 

@@ -97,7 +97,8 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
   Verificação: procurar `re_` e `TURNSTILE_SECRET` dentro de `dist/`.
 - Nada de rolagem horizontal entre 360 px e 2560 px.
 - O domínio é `felipemagalhaes.dev` (sem `www`; o `www` redireciona). `https://DOMINIO` em `src/app/content/site.ts`
-  é só o marcador do build local (ADR 0004). O e-mail público continua `falcm-bit@outlook.com` até a #2.
+  é só o marcador do build local (ADR 0004). O e-mail público é `contato@felipemagalhaes.dev`
+  (Cloudflare Email Routing para o Outlook pessoal, desde 2026-12-03).
 
 ## Comandos
 

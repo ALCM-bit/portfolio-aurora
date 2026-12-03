@@ -10,7 +10,7 @@ import { installFakeMatchMedia, type FakeMedia } from '../../../testing/fake-med
 import { stubRects } from '../../../testing/fake-rect';
 import { Contact } from './contact.component';
 
-const EMAIL = 'falcm-bit@outlook.com';
+const EMAIL = 'contato@felipemagalhaes.dev';
 
 /** Texto do elemento com as tags, sem atributos nem comentários: "a<br>b <em>c</em>". */
 function markup(el: Element): string {
