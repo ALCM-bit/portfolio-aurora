@@ -1,7 +1,10 @@
-/* A Vercel compila a função com o tsconfig mais próximo dela: este, com as mesmas opções do typecheck:api. */
+/* A Vercel compila a função com o tsconfig mais próximo dela: este, com as mesmas opções do typecheck:api.
+   O `module` precisa estar aqui: sem ele, o @vercel/node põe `strict: false` por cima do herdado. */
 {
   "extends": "../tsconfig.api.json",
   "compilerOptions": {
-    "noEmit": false
+    "noEmit": false,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext"
   }
 }

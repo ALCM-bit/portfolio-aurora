@@ -9,6 +9,15 @@ import ts from 'typescript';
 const entry = resolve('api/contact.ts');
 const configPath = ts.findConfigFile(dirname(entry), ts.sys.fileExists);
 const { config } = ts.readConfigFile(configPath, ts.sys.readFile);
+// O @vercel/node (fixConfig) mexe no JSON cru, antes de resolver o `extends`: sem `module` no próprio
+// arquivo, ele põe NodeNext e `strict: false`, que vence o `strict: true` herdado.
+config.compilerOptions ??= {};
+config.compilerOptions.esModuleInterop ??= true;
+if (config.compilerOptions.module === undefined) {
+  config.compilerOptions.module = 'NodeNext';
+  config.compilerOptions.moduleResolution = 'NodeNext';
+  config.compilerOptions.strict = false;
+}
 const parsed = ts.parseJsonConfigFileContent(config, ts.sys, dirname(configPath));
 const program = ts.createProgram([entry], { ...parsed.options, noEmit: true });
 const diagnostics = ts.getPreEmitDiagnostics(program);
