@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { contact } from '../src/app/content';
 import { stubContactApi, stubTurnstile } from './turnstile-stub';
 
 /**
@@ -239,4 +240,46 @@ test('enviando pelo teclado, o foco fica no botão do começo ao fim', async ({ 
   await expect(submit(page)).toBeFocused();
   await expect(outcome(page)).toHaveText(SUCCESS);
   await expect(submit(page)).toBeFocused();
+});
+
+test.describe('em inglês (/en)', () => {
+  const text = contact.form;
+  const FILLED_EN = {
+    [text.fields.name.en]: 'Ana Souza',
+    [text.fields.email.en]: 'ana@example.com',
+    [`${text.fields.company.en} ${text.optional.en}`]: 'Acme',
+    [text.fields.message.en]: 'Hello, Felipe! I saw your portfolio and would like to talk.',
+  };
+
+  test('rótulos, botão e erro de campo em inglês', async ({ page }) => {
+    await page.goto('/en');
+    for (const name of Object.keys(FILLED_EN)) await expect(field(page, name)).toBeVisible();
+    await expect(submit(page)).toHaveAccessibleName(text.submit.en);
+    await field(page, text.fields.email.en).fill('a@b');
+    await submit(page).click();
+    await expect(form(page).locator('#cf-email-error')).toHaveText(text.errors.email.invalid.en);
+    await expect(form(page).locator('#cf-name-error')).toHaveText(text.errors.name.required.en);
+  });
+
+  test('envio feliz mostra o sucesso em inglês', async ({ page }) => {
+    await stubContactApi(page, 202);
+    await page.goto('/en');
+    for (const [name, value] of Object.entries(FILLED_EN)) await field(page, name).fill(value);
+    await submit(page).click();
+    await expect(outcome(page)).toHaveText(text.success.en);
+  });
+
+  test.describe(() => {
+    test.use({ consoleAllow: [API_STATUS] });
+    test('429 mostra o aviso em inglês e mantém o texto', async ({ page }) => {
+      await stubContactApi(page, 429, { ok: false, error: 'rate_limited' });
+      await page.goto('/en');
+      for (const [name, value] of Object.entries(FILLED_EN)) await field(page, name).fill(value);
+      await submit(page).click();
+      await expect(outcome(page)).toHaveText(text.rateLimited.en);
+      await expect(field(page, text.fields.message.en)).toHaveValue(
+        FILLED_EN[text.fields.message.en],
+      );
+    });
+  });
 });

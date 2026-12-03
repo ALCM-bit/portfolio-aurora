@@ -27,10 +27,15 @@ async function revealAll(page: Page): Promise<void> {
   );
 }
 
-for (const scheme of ['dark', 'light'] as const) {
-  test(`o axe não acha violação de WCAG 2.1 AA (${scheme})`, async ({ page }) => {
+for (const [path, scheme] of [
+  ['/', 'dark'],
+  ['/', 'light'],
+  ['/en', 'dark'],
+  ['/en', 'light'],
+] as const) {
+  test(`o axe não acha violação de WCAG 2.1 AA em ${path} (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
-    await page.goto('/');
+    await page.goto(path);
     await revealAll(page);
 
     const { violations } = await new AxeBuilder({ page })
