@@ -15,7 +15,8 @@ export const SITE_URL = new InjectionToken<string>('SITE_URL', {
 });
 
 /**
- * Metadados no <head>: título, descrição, canonical, Open Graph, Twitter Card e JSON-LD Person (SPEC §8).
+ * Metadados da página: `<html lang>` e, no <head>, título, descrição, canonical, Open Graph, Twitter Card
+ * e JSON-LD Person (SPEC §8).
  * Roda só no prerender (app.config.server.ts): o navegador recebe as tags prontas no HTML e não mexe nelas.
  */
 @Injectable({ providedIn: 'root' })
@@ -33,6 +34,7 @@ export class SeoService {
     const description = localize(seo.description, this.lang);
     const imageAlt = localize(shareImage.alt, this.lang);
 
+    this.doc.documentElement.setAttribute('lang', this.lang === 'en' ? 'en' : 'pt-BR');
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.link('canonical', page);

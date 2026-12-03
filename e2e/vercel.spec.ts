@@ -51,7 +51,7 @@ base(
 );
 
 base('a página e os arquivos saem com os cabeçalhos de segurança', async ({ request }) => {
-  for (const path of ['/', '/robots.txt', '/og-image.png']) {
+  for (const path of ['/', '/en', '/robots.txt', '/og-image.png']) {
     const headers = (await request.get(path)).headers();
     expect(headers['strict-transport-security'], path).toBe('max-age=63072000; includeSubDomains');
     expect(headers['x-content-type-options'], path).toBe('nosniff');

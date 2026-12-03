@@ -4,7 +4,11 @@ import { LANG } from './lang';
 import { SITE_URL, SeoService } from './seo.service';
 
 describe('SeoService', () => {
+  const initialLang = document.documentElement.getAttribute('lang');
+
   afterEach(() => {
+    if (initialLang === null) document.documentElement.removeAttribute('lang');
+    else document.documentElement.setAttribute('lang', initialLang);
     document.head
       .querySelectorAll(
         'meta[name], meta[property], link[rel="canonical"], script[type="application/ld+json"]',
@@ -109,6 +113,17 @@ describe('SeoService', () => {
     apply();
     expect(jsonLd().knowsAbout).toContain('Microservices');
     expect(jsonLd().knowsAbout).not.toContain('Microsserviços');
+  });
+
+  it('o <html lang> segue o idioma da página: pt-BR em /, en em /en', () => {
+    document.documentElement.setAttribute('lang', 'xx');
+    apply();
+    expect(document.documentElement.getAttribute('lang')).toBe('pt-BR');
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    apply();
+    expect(document.documentElement.getAttribute('lang')).toBe('en');
   });
 
   it('o JSON-LD escapa "<", para nenhum valor fechar o <script> no HTML do prerender', () => {
