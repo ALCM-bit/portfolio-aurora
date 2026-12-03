@@ -57,7 +57,7 @@ describe('Nav', () => {
       ['/#projetos', 'Projetos', ''],
       ['/#stack', 'Stack', 'h'],
       ['/#contato', 'Contato', 'cta'],
-      ['/en', 'EN', 'tg lang'],
+      ['/en', 'EN', 'lang'],
     ]);
     // o nome acessível contém o texto visível (WCAG 2.5.3): quem navega por voz diz "FM"
     expect(link('topo').getAttribute('aria-label')).toBe('FM, Início');
@@ -70,6 +70,15 @@ describe('Nav', () => {
     expect(a.getAttribute('lang')).toBe('en');
     expect(a.getAttribute('aria-label')).toBe('EN, View in English');
     expect(a.nextElementSibling?.tagName).toBe('BUTTON');
+  });
+
+  it('uma divisória decorativa separa a navegação do idioma e do tema; o globo é decorativo', () => {
+    const a = root().querySelector<HTMLAnchorElement>('nav a.lang')!;
+    const sep = a.previousElementSibling!;
+    expect(sep.classList.contains('sep')).toBe(true);
+    expect(sep.getAttribute('aria-hidden')).toBe('true');
+    expect(sep.previousElementSibling?.classList.contains('cta')).toBe(true);
+    expect(a.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('o botão de tema chama toggle()', () => {
