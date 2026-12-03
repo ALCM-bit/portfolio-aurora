@@ -3,8 +3,9 @@
 Site de uma página: Angular com prerender (HTML estático, sem servidor Node), publicado na Vercel.
 O visual segue o protótipo aprovado em `reference/aurora.html`.
 
-**Situação:** fase 1.2 (o site) e fase 1.3 (o formulário de contato: a função `api/contact.ts` e o formulário na
-seção Contato) no ar, verificadas em `docs/verificacao-fase-1.2.md` e `docs/verificacao-fase-1.3.md`.
+**Situação:** fase 1.2 (o site), fase 1.3 (o formulário de contato: a função `api/contact.ts` e o formulário na
+seção Contato) e a versão em inglês em `/en` (fase 2) no ar, verificadas em `docs/verificacao-fase-1.2.md`,
+`docs/verificacao-fase-1.3.md` e `docs/verificacao-fase-2-en.md`.
 
 ## Requisitos
 
@@ -115,8 +116,8 @@ do Lighthouse ficam sempre como artefato `lighthouse-reports`, também por 7 dia
 
 ## Editar
 
-- **Textos:** ficam em `src/app/content/`. Cada texto visível é `{ pt, en? }`, já pronto para a versão em inglês
-  da fase 2. Os componentes não têm texto solto.
+- **Textos:** ficam em `src/app/content/`. Cada texto visível é `{ pt, en }`: `/` lê o `pt` e `/en` lê o `en`.
+  Os componentes não têm texto solto.
 - **Imagens geradas:** o `og-image.png`, os favicons e o `apple-touch-icon.png` saem de `npm run images`.
   Rode de novo se o nome ou as cores mudarem.
 - **Script inline:** ao mudar o script de tema em `src/index.html`, o hash dele no CSP do `vercel.json` muda
@@ -180,11 +181,13 @@ preview em `.env.local` (fora do git).
 
 ## Documentação
 
-| Arquivo                        | Para quê                                                                      |
-| ------------------------------ | ----------------------------------------------------------------------------- |
-| `docs/SPEC.md`                 | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
-| `docs/DESIGN.md`               | Cores dos dois temas, tipografia, seções e as 27 animações                    |
-| `docs/adr/`                    | Decisões de arquitetura (0001 a 0006)                                         |
-| `docs/verificacao-fase-1.2.md` | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2        |
-| `reference/aurora.html`        | O protótipo aprovado; abra no navegador                                       |
-| `CLAUDE.md`                    | Instruções para o Claude Code neste repositório                               |
+| Arquivo                         | Para quê                                                                      |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| `docs/SPEC.md`                  | Escopo, arquitetura, formulário, DNS, SEO, CI/CD, fases e critérios de aceite |
+| `docs/DESIGN.md`                | Cores dos dois temas, tipografia, seções e as 27 animações                    |
+| `docs/adr/`                     | Decisões de arquitetura (0001 a 0007)                                         |
+| `docs/verificacao-fase-1.2.md`  | Critérios de aceite, Lighthouse, acessibilidade e paridade da fase 1.2        |
+| `docs/verificacao-fase-1.3.md`  | Critérios de aceite e testes em produção do formulário de contato (fase 1.3)  |
+| `docs/verificacao-fase-2-en.md` | Critérios de aceite e Lighthouse da versão em inglês (`/en`)                  |
+| `reference/aurora.html`         | O protótipo aprovado; abra no navegador                                       |
+| `CLAUDE.md`                     | Instruções para o Claude Code neste repositório                               |

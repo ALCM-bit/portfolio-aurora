@@ -36,11 +36,15 @@ e um formulário de contato que envia e-mail pela Resend. O design é o tema **A
 | Analytics sem cookies                               | sim |        |
 | Link para baixar o CV em PDF                        | sim |        |
 | Versão em inglês (`/en`)                            | sim |        |
-| Página de detalhe por projeto (`/projetos/:slug`)   |     | fase 2 |
 | Blog ou notas técnicas                              |     | fase 3 |
 | API em .NET hospedada fora da Vercel                |     | fase 3 |
 
 Fora do escopo: CMS, login, painel administrativo e banco de dados. O conteúdo vive em arquivos TypeScript versionados.
+
+Também fora, por decisão de 2026-12-03: página de detalhe por projeto (`/projetos/:slug`). O card do deck já mostra
+contexto, requisitos, solução, diagrama da arquitetura e os links do repositório e do vídeo; uma página a mais repetiria
+o card e pediria texto novo nos dois idiomas. O aprofundamento fica no README de cada repositório. Volta à mesa se
+aparecer um projeto sem repositório público ou uma história que não caiba no card.
 
 **Diferença em relação ao protótipo:** o Aurora mostra o e-mail com um botão "copiar". No site real,
 a seção de contato ganha também o formulário (seção 6). O botão de copiar continua.
@@ -261,7 +265,7 @@ GitHub Actions no PR: `npm ci` → lint + tipos → testes (componentes e `api/c
 1. **1.1 Fundação** — domínio e DNS no Cloudflare, repositório, contas grátis. Portão: HTTPS no domínio.
 2. **1.2 Site** — Angular + SSG, todas as seções e animações do Aurora, SEO, analytics, CV. Portão: Lighthouse ≥ 95 e paridade visual com `reference/aurora.html`.
 3. **1.3 Contato** — função + zod, Resend + DKIM, Turnstile, limite por IP, Email Routing. Portão: todos os critérios de aceite.
-4. **2 Inglês** — `/en` prerenderizada junto com `/`, com `hreflang`, sitemap e imagem de compartilhamento por idioma (ADR 0007). Portão: os critérios de aceite do `/en`.
+4. **2 Inglês** — `/en` prerenderizada junto com `/`, com `hreflang`, sitemap e imagem de compartilhamento por idioma (ADR 0007). Portão: os critérios de aceite do `/en`. Concluída em 2026-12-03.
 
 O site pode ir ao ar no fim da 1.2, com o e-mail e o botão de copiar no lugar do formulário.
 
