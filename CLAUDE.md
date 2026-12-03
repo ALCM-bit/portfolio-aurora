@@ -18,9 +18,9 @@ ligados desde 2026-11-29; a fase 1.2 está fechada. Lighthouse no celular, no si
 A fase 1.3 (o formulário de contato) está no ar desde 2026-12-03 (PR #4) e fechada; a verificação está em
 `docs/verificacao-fase-1.3.md` (Lighthouse 98 · 96 · 100 · 100, securityheaders A+, mail-tester 10/10).
 Resend, Turnstile e Upstash configurados, com as variáveis na Vercel (SPEC §10).
-A fase 2, parte 1, a versão em inglês em `/en`, está no ar desde 2026-12-03 (PR #6, ADR 0007); a verificação está em
+A fase 2, a versão em inglês em `/en`, está no ar desde 2026-12-03 (PR #6, ADR 0007) e fechada; a verificação está em
 `docs/verificacao-fase-2-en.md` (Lighthouse `/` 98 · 96 · 100 · 100, `/en` 97 · 96 · 100 · 100).
-Falta da fase 2 a página de detalhe por projeto (`/projetos/:slug`), que depende de conteúdo do Felipe.
+A página de detalhe por projeto saiu do escopo (SPEC §2). Próximo, quando houver: fase 3 (blog, API em .NET).
 
 ## Leia antes de começar
 

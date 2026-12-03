@@ -116,8 +116,8 @@ do Lighthouse ficam sempre como artefato `lighthouse-reports`, também por 7 dia
 
 ## Editar
 
-- **Textos:** ficam em `src/app/content/`. Cada texto visível é `{ pt, en? }`, já pronto para a versão em inglês
-  da fase 2. Os componentes não têm texto solto.
+- **Textos:** ficam em `src/app/content/`. Cada texto visível é `{ pt, en }`: `/` lê o `pt` e `/en` lê o `en`.
+  Os componentes não têm texto solto.
 - **Imagens geradas:** o `og-image.png`, os favicons e o `apple-touch-icon.png` saem de `npm run images`.
   Rode de novo se o nome ou as cores mudarem.
 - **Script inline:** ao mudar o script de tema em `src/index.html`, o hash dele no CSP do `vercel.json` muda
