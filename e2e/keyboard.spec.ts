@@ -30,6 +30,7 @@ function tabStops(page: Page): Locator[] {
     ...['Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato'].map((name) =>
       nav.getByRole('link', { name, exact: true }),
     ),
+    nav.getByRole('link', { name: 'EN, View in English' }),
     nav.getByRole('button', { name: TOGGLE }),
     page.getByRole('link', { name: /ir para a seção Sobre$/ }),
     page.locator('#experiencia').getByRole('button', { name: /MXM Sistemas/ }),

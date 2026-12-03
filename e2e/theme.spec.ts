@@ -84,3 +84,16 @@ test('com localStorage bloqueado, o botão alterna sem erro', async ({ page }) =
   await page.getByRole('button', { name: TOGGLE }).click();
   expect(await background(page)).toBe(LIGHT_BG);
 });
+
+test('o tema claro escolhido em / continua em /en, e de volta', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await page.getByRole('button', { name: TOGGLE }).click();
+  expect(await background(page)).toBe(LIGHT_BG);
+  await page.getByRole('link', { name: 'EN, View in English' }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  expect(await background(page)).toBe(LIGHT_BG);
+  await page.getByRole('link', { name: 'PT, Ver em português' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  expect(await background(page)).toBe(LIGHT_BG);
+});

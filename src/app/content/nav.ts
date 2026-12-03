@@ -24,9 +24,12 @@ export const navLabels = {
   landmark: t('Seções', 'Sections'),
   home: t('Início', 'Home'),
   themeToggle: t('Alternar entre tema claro e escuro', 'Switch between light and dark theme'),
-  /** Link para a outra versão da página. O rótulo sai no idioma de destino (`toEn.en` em `/`, `toPt.pt` em `/en`). */
+  /**
+   * Link para a outra versão da página. O texto e o rótulo saem no idioma de destino (`toEn.label.en` em `/`,
+   * `toPt.label.pt` em `/en`). O nome acessível começa pelo código visível ("EN, View in English"; WCAG 2.5.3).
+   */
   language: {
-    toEn: t('Ver em inglês', 'View in English'),
-    toPt: t('Ver em português', 'View in Portuguese'),
+    toEn: { code: 'EN', label: t('Ver em inglês', 'View in English') },
+    toPt: { code: 'PT', label: t('Ver em português', 'View in Portuguese') },
   },
 };

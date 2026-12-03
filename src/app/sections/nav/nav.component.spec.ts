@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { LANG } from '../../core/lang';
 import { ThemeService } from '../../core/theme.service';
 import { SpyDirective } from '../../directives/spy.directive';
 import { Nav } from './nav.component';
@@ -56,9 +57,19 @@ describe('Nav', () => {
       ['/#projetos', 'Projetos', ''],
       ['/#stack', 'Stack', 'h'],
       ['/#contato', 'Contato', 'cta'],
+      ['/en', 'EN', 'tg lang'],
     ]);
     // o nome acessível contém o texto visível (WCAG 2.5.3): quem navega por voz diz "FM"
     expect(link('topo').getAttribute('aria-label')).toBe('FM, Início');
+  });
+
+  it('em / o link de idioma leva a /en, no idioma de destino e antes do botão de tema', () => {
+    const a = root().querySelector<HTMLAnchorElement>('nav a.lang')!;
+    expect(a.getAttribute('href')).toBe('/en');
+    expect(a.getAttribute('hreflang')).toBe('en');
+    expect(a.getAttribute('lang')).toBe('en');
+    expect(a.getAttribute('aria-label')).toBe('EN, View in English');
+    expect(a.nextElementSibling?.tagName).toBe('BUTTON');
   });
 
   it('o botão de tema chama toggle()', () => {
@@ -84,5 +95,24 @@ describe('Nav', () => {
     await enter('projetos');
     await enter('hero');
     expect(root().querySelectorAll('nav a.on').length).toBe(0);
+  });
+});
+
+describe('Nav em inglês', () => {
+  it('o link de idioma leva a / em português', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    const io = installFakeIntersectionObserver();
+    const fixture = TestBed.createComponent(Page);
+    await fixture.whenStable();
+    const a = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>(
+      'nav a.lang',
+    )!;
+    expect(a.getAttribute('href')).toBe('/');
+    expect(a.getAttribute('hreflang')).toBe('pt-BR');
+    expect(a.getAttribute('lang')).toBe('pt-BR');
+    expect(a.getAttribute('aria-label')).toBe('PT, Ver em português');
+    expect(a.textContent?.trim()).toBe('PT');
+    TestBed.resetTestingModule();
+    io.restore();
   });
 });

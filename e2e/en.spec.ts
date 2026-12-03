@@ -49,6 +49,7 @@ async function expectEnglish(page: Page): Promise<void> {
     'Projects',
     'Stack',
     'Contact',
+    'PT',
   ]);
   await expect(nav.getByRole('button', { name: navLabels.themeToggle.en })).toBeVisible();
 
@@ -110,7 +111,7 @@ test('/ continua em português', async ({ page }) => {
   await expect(page).toHaveTitle(seo.title.pt);
   await expect(
     page.getByRole('navigation', { name: navLabels.landmark.pt }).getByRole('link'),
-  ).toHaveText(['FM', 'Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato']);
+  ).toHaveText(['FM', 'Sobre', 'Experiência', 'Projetos', 'Stack', 'Contato', 'EN']);
 });
 
 base('/en/ responde 308 para /en, e / não redireciona', async ({ request }) => {
