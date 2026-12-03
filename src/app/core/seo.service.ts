@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, InjectionToken, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { LANG, type Lang } from './lang';
+import { LANG, pagePath, type Lang } from './lang';
 import { jobs, profile, seo, shareImage, siteUrl, stack } from '../content';
 import { localize } from '../shared/localize.pipe';
 
@@ -13,6 +13,8 @@ export const SITE_URL = new InjectionToken<string>('SITE_URL', {
   providedIn: 'root',
   factory: () => siteUrl,
 });
+
+const LOCALE: Record<Lang, string> = { pt: 'pt_BR', en: 'en_US' };
 
 /**
  * Metadados da página: `<html lang>` e, no <head>, título, descrição, canonical, Open Graph, Twitter Card
@@ -28,8 +30,9 @@ export class SeoService {
   private readonly lang = inject(LANG);
 
   apply(): void {
-    const page = `${this.origin}/`;
-    const image = `${this.origin}${shareImage.path}`;
+    const page = this.url(this.lang);
+    const image = `${this.origin}${localize(shareImage.path, this.lang)}`;
+    const other: Lang = this.lang === 'en' ? 'pt' : 'en';
     const title = localize(seo.title, this.lang);
     const description = localize(seo.description, this.lang);
     const imageAlt = localize(shareImage.alt, this.lang);
@@ -38,10 +41,15 @@ export class SeoService {
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.link('canonical', page);
+    // pt-BR e en apontam cada um para a sua página; x-default, para a raiz (português).
+    this.link('alternate', this.url('pt'), 'pt-BR');
+    this.link('alternate', this.url('en'), 'en');
+    this.link('alternate', this.url('pt'), 'x-default');
 
     const openGraph: Record<string, string> = {
       type: 'website',
-      locale: 'pt_BR',
+      locale: LOCALE[this.lang],
+      'locale:alternate': LOCALE[other],
       site_name: profile.name,
       url: page,
       title,
@@ -68,11 +76,19 @@ export class SeoService {
     this.jsonLd(person(page, this.lang));
   }
 
-  private link(rel: string, href: string): void {
-    let link = this.doc.head.querySelector(`link[rel="${rel}"]`);
+  /** Endereço público da página de um idioma: `${origem}/` ou `${origem}/en` (sem barra no fim). */
+  private url(lang: Lang): string {
+    const path = pagePath(lang);
+    return path === '/' ? `${this.origin}/` : `${this.origin}${path}`;
+  }
+
+  private link(rel: string, href: string, hreflang?: string): void {
+    const selector = `link[rel="${rel}"]${hreflang ? `[hreflang="${hreflang}"]` : ''}`;
+    let link = this.doc.head.querySelector(selector);
     if (!link) {
       link = this.doc.createElement('link');
       link.setAttribute('rel', rel);
+      if (hreflang) link.setAttribute('hreflang', hreflang);
       this.doc.head.appendChild(link);
     }
     link.setAttribute('href', href);

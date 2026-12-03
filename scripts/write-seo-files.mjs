@@ -21,8 +21,20 @@ await writeFile(
   join(root, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${home}sitemap.xml\n`,
 );
+// Cada página lista as duas versões e o x-default (a raiz), como as tags hreflang do <head>.
+const pages = [home, `${home}en`];
+const alternates = [
+  ['pt-BR', home],
+  ['en', `${home}en`],
+  ['x-default', home],
+]
+  .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
+  .join('\n');
+const urls = pages
+  .map((loc) => `  <url>\n    <loc>${loc}</loc>\n${alternates}\n  </url>`)
+  .join('\n');
 await writeFile(
   join(root, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${home}</loc></url>\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
 );
 console.log(`write-seo-files: robots.txt e sitemap.xml com ${home}`);

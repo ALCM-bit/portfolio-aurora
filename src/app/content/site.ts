@@ -20,7 +20,7 @@ export const seo = {
 
 /** Imagem dos links compartilhados (Open Graph e Twitter Card), gerada por scripts/generate-images.mts. */
 export const shareImage = {
-  path: '/og-image.png',
+  path: t('/og-image.png', '/og-image-en.png'),
   width: 1200,
   height: 630,
   alt: t(

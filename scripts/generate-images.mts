@@ -1,6 +1,7 @@
 /**
  * Gera as imagens de public/ a partir do conteúdo, das cores e das fontes do próprio site (SPEC §8):
- * - og-image.png (1200×630): o nome como no hero, sobre a aurora do tema escuro;
+ * - og-image.png e og-image-en.png (1200×630): o nome como no hero, sobre a aurora do tema escuro,
+ *   com a frase de baixo em português e em inglês;
  * - favicon.svg: o selo "FM" do menu, com as letras da Funnel Display convertidas em curvas
  *   (um SVG usado como ícone não carrega fontes);
  * - favicon.ico (32×32) e apple-touch-icon.png (180×180), desenhados a partir do mesmo selo.
@@ -146,9 +147,9 @@ async function fontsReady(page: Page): Promise<void> {
  * Sem o grão do hero: o ruído quase não aparece na miniatura e triplicava o PNG (o WhatsApp
  * deixa de mostrar a imagem acima de uns 300 KB).
  */
-function ogHtml(site: Site, styles: string, badge: string): string {
+function ogHtml(site: Site, styles: string, badge: string, lang: 'pt' | 'en'): string {
   const [first, ...rest] = site.profile.name.split(' ');
-  return `<!doctype html><html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><style>${styles}
+  return `<!doctype html><html lang="${lang === 'en' ? 'en' : 'pt-BR'}" data-theme="dark"><head><meta charset="utf-8"><style>${styles}
 html,body{margin:0}
 body{width:1200px;height:630px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
 .og{position:relative;width:1200px;height:630px;isolation:isolate}
@@ -164,7 +165,7 @@ em{display:inline-block;padding:.14em .08em .28em 0;margin:-.14em 0 -.28em;font-
 </style></head><body><div class="og">
 <canvas width="${site.AURORA_WIDTH}" height="${site.AURORA_HEIGHT}"></canvas>
 <h1><span>${escapeHtml(first)}</span><span><em>${escapeHtml(rest.join(' '))}</em></span></h1>
-<div class="foot"><p>${escapeHtml(site.profile.headline.pt)}</p>${badge}</div>
+<div class="foot"><p>${escapeHtml(site.profile.headline[lang])}</p>${badge}</div>
 </div></body></html>`;
 }
 
@@ -200,20 +201,24 @@ async function main(): Promise<void> {
       viewport: { width: 1200, height: 630 },
       deviceScaleFactor: 1,
     });
-    await page.setContent(ogHtml(site, styles, favicon));
-    await page.addScriptTag({ content: code });
-    await page.evaluate((t) => {
-      const { drawAurora, AURORA_PALETTE, newAuroraPointer } = (window as unknown as { site: Site })
-        .site;
-      drawAurora(
-        document.querySelector('canvas')!.getContext('2d')!,
-        t,
-        AURORA_PALETTE.dark,
-        newAuroraPointer(),
-      );
-    }, OG_AURORA_T);
-    await fontsReady(page);
-    await page.screenshot({ path: publicFile('og-image.png') });
+    // Um cartão por idioma: o nome é o mesmo; a frase de baixo vem do `headline` de cada idioma.
+    for (const lang of ['pt', 'en'] as const) {
+      await page.setContent(ogHtml(site, styles, favicon, lang));
+      await page.addScriptTag({ content: code });
+      await page.evaluate((t) => {
+        const { drawAurora, AURORA_PALETTE, newAuroraPointer } = (
+          window as unknown as { site: Site }
+        ).site;
+        drawAurora(
+          document.querySelector('canvas')!.getContext('2d')!,
+          t,
+          AURORA_PALETTE.dark,
+          newAuroraPointer(),
+        );
+      }, OG_AURORA_T);
+      await fontsReady(page);
+      await page.screenshot({ path: publicFile(site.shareImage.path[lang].slice(1)) });
+    }
 
     const icon = async (svg: string, size: number, transparent: boolean): Promise<Buffer> => {
       await page.setViewportSize({ width: size, height: size });
@@ -236,7 +241,9 @@ async function main(): Promise<void> {
   } finally {
     await browser.close();
   }
-  console.log('public/: og-image.png, favicon.svg, favicon.ico, apple-touch-icon.png');
+  console.log(
+    'public/: og-image.png, og-image-en.png, favicon.svg, favicon.ico, apple-touch-icon.png',
+  );
 }
 
 await main();

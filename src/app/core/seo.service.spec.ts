@@ -11,7 +11,7 @@ describe('SeoService', () => {
     else document.documentElement.setAttribute('lang', initialLang);
     document.head
       .querySelectorAll(
-        'meta[name], meta[property], link[rel="canonical"], script[type="application/ld+json"]',
+        'meta[name], meta[property], link[rel="canonical"], link[rel="alternate"], script[type="application/ld+json"]',
       )
       .forEach((el) => el.remove());
     TestBed.resetTestingModule();
@@ -59,6 +59,7 @@ describe('SeoService', () => {
     expect(metas('property', 'og:')).toEqual({
       'og:type': 'website',
       'og:locale': 'pt_BR',
+      'og:locale:alternate': 'en_US',
       'og:site_name': 'Felipe Magalhães',
       'og:url': 'https://site.test/',
       'og:title': seo.title.pt,
@@ -106,6 +107,36 @@ describe('SeoService', () => {
         'JavaScript',
       ],
     });
+  });
+
+  it('os três hreflang apontam para as duas páginas e o x-default para a raiz', () => {
+    apply('https://site.test');
+    const alternates = [...head().querySelectorAll('link[rel="alternate"]')].map((l) => [
+      l.getAttribute('hreflang'),
+      l.getAttribute('href'),
+    ]);
+    expect(alternates).toEqual([
+      ['pt-BR', 'https://site.test/'],
+      ['en', 'https://site.test/en'],
+      ['x-default', 'https://site.test/'],
+    ]);
+  });
+
+  it('em /en, canonical, og:url, locale, imagem, textos e JSON-LD saem em inglês', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    apply('https://site.test');
+    expect(canonical()).toBe('https://site.test/en');
+    expect(document.title).toBe(seo.title.en);
+    expect(content('meta[name="description"]')).toBe(seo.description.en);
+    expect(content('meta[property="og:url"]')).toBe('https://site.test/en');
+    expect(content('meta[property="og:locale"]')).toBe('en_US');
+    expect(content('meta[property="og:locale:alternate"]')).toBe('pt_BR');
+    expect(content('meta[property="og:image"]')).toBe('https://site.test/og-image-en.png');
+    expect(content('meta[name="twitter:image"]')).toBe('https://site.test/og-image-en.png');
+    expect(content('meta[property="og:image:alt"]')).toBe(shareImage.alt.en);
+    expect(jsonLd().url).toBe('https://site.test/en');
+    expect(jsonLd().jobTitle).toBe('Junior Full Stack Developer');
+    expect(head().querySelectorAll('link[rel="alternate"]')).toHaveLength(3);
   });
 
   it('em /en, o knowsAbout do JSON-LD sai em inglês', () => {
