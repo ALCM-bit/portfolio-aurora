@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { LANG } from '../../core/lang';
+import { LANG, sectionHref } from '../../core/lang';
 import { profile } from '../../content';
 import { SpyDirective } from '../../directives/spy.directive';
 import { AuroraCanvas } from '../../shared/aurora-canvas/aurora-canvas.component';
@@ -21,9 +21,18 @@ export class Hero {
   /** Os quatro finais e o primeiro de novo, para o giro voltar ao começo sem salto. */
   protected readonly rotating = [...profile.pitchRotating, profile.pitchRotating[0]];
   /** Comprimento do texto do selo no círculo (ver `badgeTextLength`). */
-  protected readonly badgeTextLength = badgeTextLength(
-    localize(profile.scrollBadge.text, inject(LANG)),
-  );
+  protected readonly badgeTextLength: number;
+  /** `/#sobre` ou `/en#sobre`: o `<base href="/">` faria um `#sobre` solto sair de `/en`. */
+  protected readonly toAbout: string;
+  /** Referência do `textPath` ao caminho do selo, pela mesma razão. */
+  protected readonly badgePath: string;
+
+  constructor() {
+    const lang = inject(LANG);
+    this.badgeTextLength = badgeTextLength(localize(profile.scrollBadge.text, lang));
+    this.toAbout = sectionHref(lang, 'sobre');
+    this.badgePath = sectionHref(lang, 'bp');
+  }
 }
 
 /** Raio do caminho do selo: `<path id="bp">` em hero.component.html. */

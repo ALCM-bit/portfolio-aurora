@@ -1,13 +1,16 @@
 <nav class="nav" [attr.aria-label]="labels.landmark | localize">
-  <a class="logo" href="#topo" [attr.aria-label]="initials + ', ' + (labels.home | localize)">{{
-    initials
-  }}</a>
+  <a
+    class="logo"
+    [href]="href('topo')"
+    [attr.aria-label]="initials + ', ' + (labels.home | localize)"
+    >{{ initials }}</a
+  >
   @for (item of items; track item.id) {
     @if (item.cta) {
-      <a class="cta" [href]="'#' + item.id">{{ item.label | localize }}</a>
+      <a class="cta" [href]="href(item.id)">{{ item.label | localize }}</a>
     } @else {
       <a
-        [href]="'#' + item.id"
+        [href]="href(item.id)"
         [class.h]="item.hideOnMobile"
         [class.on]="spy.active() === item.id"
         >{{ item.label | localize }}</a

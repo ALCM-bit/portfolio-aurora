@@ -135,3 +135,64 @@ test.describe('sem JavaScript', () => {
     expect(await portugueseLeftovers(page)).toEqual([]);
   });
 });
+
+test.describe('links internos ficam na página do idioma', () => {
+  const PAGES = [
+    { path: '/', lang: 'pt' },
+    { path: '/en', lang: 'en' },
+  ] as const;
+
+  /** Clica no link e confere: mesma página (sem recarregar), fragmento certo e seção na tela. */
+  async function clicaEConfere(
+    page: Page,
+    link: ReturnType<Page['locator']>,
+    path: string,
+    id: string,
+  ) {
+    await page.evaluate(() => ((window as unknown as { marca: number }).marca = 1));
+    await link.click();
+    await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`);
+    expect(new URL(page.url()).pathname).toBe(path);
+    expect(await page.evaluate(() => (window as unknown as { marca?: number }).marca)).toBe(1);
+    await expect
+      .poll(() =>
+        page.evaluate((target) => {
+          const rect = document.getElementById(target)!.getBoundingClientRect();
+          return rect.top < window.innerHeight && rect.bottom > 0;
+        }, id),
+      )
+      .toBe(true);
+  }
+
+  for (const { path, lang } of PAGES) {
+    test(`${path}: menu, logo, selo e voltar ao topo`, async ({ page }) => {
+      await page.goto(path);
+      const nav = page.getByRole('navigation', { name: navLabels.landmark[lang] });
+      const items = nav.locator('a[href*="#"]');
+      const hrefs = await items.evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href')),
+      );
+      const base = path === '/' ? '/' : path;
+      expect(hrefs).toEqual(
+        ['topo', 'sobre', 'experiencia', 'projetos', 'stack', 'contato'].map(
+          (id) => `${base}#${id}`,
+        ),
+      );
+      for (const id of ['sobre', 'experiencia', 'projetos', 'stack', 'contato']) {
+        // o item "hideOnMobile" pode estar escondido em tela estreita; o viewport padrão é largo
+        await clicaEConfere(page, nav.locator(`a[href$="#${id}"]`), path, id);
+      }
+      await clicaEConfere(page, page.locator('.foot a[href$="#topo"]'), path, 'topo');
+      await clicaEConfere(page, nav.locator('a.logo'), path, 'topo');
+      await clicaEConfere(page, page.locator('a.badge'), path, 'sobre');
+    });
+
+    test(`${path}: o texto do selo no círculo é desenhado`, async ({ page }) => {
+      await page.goto(path);
+      const length = await page
+        .locator('a.badge textPath')
+        .evaluate((el) => (el as unknown as SVGTextContentElement).getComputedTextLength());
+      expect(length).toBeGreaterThan(0);
+    });
+  }
+});

@@ -35,7 +35,7 @@ describe('Nav', () => {
   });
 
   const root = () => fixture.nativeElement as HTMLElement;
-  const link = (id: string) => root().querySelector(`nav a[href="#${id}"]`)!;
+  const link = (id: string) => root().querySelector(`nav a[href="/#${id}"]`)!;
   const enter = async (id: string) => {
     io.enter(root().querySelector(`#${id}`)!);
     await fixture.whenStable();
@@ -50,12 +50,12 @@ describe('Nav', () => {
       a.className,
     ]);
     expect(links).toEqual([
-      ['#topo', 'FM', 'logo'],
-      ['#sobre', 'Sobre', 'h'],
-      ['#experiencia', 'Experiência', 'h'],
-      ['#projetos', 'Projetos', ''],
-      ['#stack', 'Stack', 'h'],
-      ['#contato', 'Contato', 'cta'],
+      ['/#topo', 'FM', 'logo'],
+      ['/#sobre', 'Sobre', 'h'],
+      ['/#experiencia', 'Experiência', 'h'],
+      ['/#projetos', 'Projetos', ''],
+      ['/#stack', 'Stack', 'h'],
+      ['/#contato', 'Contato', 'cta'],
     ]);
     // o nome acessível contém o texto visível (WCAG 2.5.3): quem navega por voz diz "FM"
     expect(link('topo').getAttribute('aria-label')).toBe('FM, Início');

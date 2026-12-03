@@ -15,6 +15,15 @@ export function pagePath(lang: Lang): string {
 }
 
 /**
+ * Link para uma seção da própria página: `/#sobre` em português, `/en#sobre` em inglês.
+ * Com `<base href="/">`, um `#sobre` solto levaria de `/en` para `/`; o caminho completo
+ * mantém a navegação no mesmo documento (sem recarregar).
+ */
+export function sectionHref(lang: Lang, id: string): string {
+  return `${lang === 'en' ? '/en' : '/'}#${id}`;
+}
+
+/**
  * Idioma da página, lido do caminho da URL. O `PlatformLocation` existe no prerender e no
  * navegador, então os dois chegam ao mesmo valor sem o Router.
  */

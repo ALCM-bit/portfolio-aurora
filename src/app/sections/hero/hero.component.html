@@ -39,7 +39,7 @@
       </dl>
       <a
         class="badge"
-        href="#sobre"
+        [href]="toAbout"
         [attr.aria-label]="
           (profile.scrollBadge.text | localize) + (profile.scrollBadge.label | localize)
         "
@@ -48,7 +48,7 @@
           <defs><path id="bp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
           <text>
             <!-- prettier-ignore -->
-            <textPath href="#bp" [attr.textLength]="badgeTextLength" lengthAdjust="spacing">{{ profile.scrollBadge.text | localize }}</textPath>
+            <textPath [attr.href]="badgePath" [attr.textLength]="badgeTextLength" lengthAdjust="spacing">{{ profile.scrollBadge.text | localize }}</textPath>
           </text>
         </svg>
         <b aria-hidden="true">↓</b>

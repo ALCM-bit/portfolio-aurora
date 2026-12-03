@@ -73,7 +73,7 @@ describe('Hero', () => {
   it('o selo giratório leva para #sobre; o nome acessível começa pelo texto do círculo (WCAG 2.5.3)', async () => {
     const el = await render();
     const badge = el.querySelector('a.badge')!;
-    expect(badge.getAttribute('href')).toBe('#sobre');
+    expect(badge.getAttribute('href')).toBe('/#sobre');
     expect(badge.querySelector('textPath')?.textContent).toBe(
       'role a página · conheça o trabalho · ',
     );
