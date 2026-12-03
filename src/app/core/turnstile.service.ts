@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { injectIsBrowser } from './browser';
+import { LANG } from './lang';
 import { TURNSTILE_SITE_KEY } from './turnstile-site-key';
 
 export const TURNSTILE_SCRIPT =
@@ -28,6 +29,7 @@ interface Waiter {
 export class TurnstileService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = injectIsBrowser();
+  private readonly lang = inject(LANG);
   private attached = false;
   private unavailable = false;
   private widgetId?: string;
@@ -88,6 +90,7 @@ export class TurnstileService {
     this.widgetId = api.render(container, {
       sitekey: TURNSTILE_SITE_KEY,
       appearance: 'interaction-only',
+      language: this.lang === 'en' ? 'en' : 'pt-br',
       'refresh-expired': 'auto',
       callback: (token: string) => {
         this.current = token;

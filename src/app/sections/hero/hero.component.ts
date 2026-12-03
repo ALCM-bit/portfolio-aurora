@@ -24,14 +24,11 @@ export class Hero {
   protected readonly badgeTextLength: number;
   /** `/#sobre` ou `/en#sobre`: o `<base href="/">` faria um `#sobre` solto sair de `/en`. */
   protected readonly toAbout: string;
-  /** Referência do `textPath` ao caminho do selo, pela mesma razão. */
-  protected readonly badgePath: string;
 
   constructor() {
     const lang = inject(LANG);
     this.badgeTextLength = badgeTextLength(localize(profile.scrollBadge.text, lang));
     this.toAbout = sectionHref(lang, 'sobre');
-    this.badgePath = sectionHref(lang, 'bp');
   }
 }
 

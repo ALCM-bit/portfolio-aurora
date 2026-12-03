@@ -84,6 +84,7 @@ portfolio/
 ├─ src/
 │  ├─ app/
 │  │  ├─ core/
+│  │  │  ├─ lang.ts                  # token LANG, pagePath e sectionHref (/ e /en)
 │  │  │  ├─ seo.service.ts
 │  │  │  ├─ theme.service.ts         # signal com 'dark' | 'light' | null (sistema)
 │  │  │  ├─ contact.service.ts
@@ -260,6 +261,7 @@ GitHub Actions no PR: `npm ci` → lint + tipos → testes (componentes e `api/c
 1. **1.1 Fundação** — domínio e DNS no Cloudflare, repositório, contas grátis. Portão: HTTPS no domínio.
 2. **1.2 Site** — Angular + SSG, todas as seções e animações do Aurora, SEO, analytics, CV. Portão: Lighthouse ≥ 95 e paridade visual com `reference/aurora.html`.
 3. **1.3 Contato** — função + zod, Resend + DKIM, Turnstile, limite por IP, Email Routing. Portão: todos os critérios de aceite.
+4. **2 Inglês** — `/en` prerenderizada junto com `/`, com `hreflang`, sitemap e imagem de compartilhamento por idioma (ADR 0007). Portão: os critérios de aceite do `/en`.
 
 O site pode ir ao ar no fim da 1.2, com o e-mail e o botão de copiar no lugar do formulário.
 
@@ -272,6 +274,10 @@ O site pode ir ao ar no fim da 1.2, com o e-mail e o botão de copiar no lugar d
 - [ ] Todas as animações do catálogo (`docs/DESIGN.md` §5) funcionam e somem com `prefers-reduced-motion`.
 - [ ] Preview no LinkedIn e WhatsApp com título, descrição e `og-image`.
 - [ ] Lighthouse no celular ≥ 95 nas quatro categorias.
+- [ ] O HTML de `/en`, com JavaScript desligado, mostra todas as seções em inglês.
+- [ ] `/en/` responde 308 para `/en`.
+- [ ] Cada página tem `canonical` e `hreflang` (`pt-BR`, `en`, `x-default`) do seu idioma.
+- [ ] Lighthouse no celular ≥ 95 nas quatro categorias também em `/en`.
 - [ ] Nenhuma rolagem horizontal em 360, 768, 1280 e 1920 px.
 - [ ] Experiência, diagramas e botões operáveis só com teclado.
 - [ ] Mensagem válida chega ao Outlook em menos de 1 minuto, fora do spam; "Responder" vai ao visitante.

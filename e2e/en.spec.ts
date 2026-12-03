@@ -188,12 +188,17 @@ test.describe('links internos ficam na página do idioma', () => {
       await clicaEConfere(page, page.locator('a.badge'), path, 'sobre');
     });
 
-    test(`${path}: o texto do selo no círculo é desenhado`, async ({ page }) => {
-      await page.goto(path);
-      const length = await page
-        .locator('a.badge textPath')
-        .evaluate((el) => (el as unknown as SVGTextContentElement).getComputedTextLength());
-      expect(length).toBeGreaterThan(0);
-    });
+    for (const query of ['', path === '/' ? '?fbclid=x' : '?utm_source=x']) {
+      test(`${path}${query}: o texto do selo acompanha o círculo`, async ({ page }) => {
+        await page.goto(path + query);
+        // Com o textPath quebrado, o texto vira uma linha reta cortada (cerca de 281 x 11).
+        const box = await page.locator('a.badge text').evaluate((el) => {
+          const { width, height } = (el as unknown as SVGGraphicsElement).getBBox();
+          return { width, height };
+        });
+        expect(box.height).toBeGreaterThan(80);
+        expect(Math.abs(box.width - box.height)).toBeLessThan(30);
+      });
+    }
   }
 });

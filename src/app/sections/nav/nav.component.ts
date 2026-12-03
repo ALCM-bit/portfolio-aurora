@@ -5,7 +5,7 @@ import { ScrollSpyService } from '../../core/scroll-spy.service';
 import { ThemeService } from '../../core/theme.service';
 import { LocalizePipe } from '../../shared/localize.pipe';
 
-/** Menu em pílula fixa no topo (DESIGN §4.1): logo, seções, contato idioma e botão de tema. */
+/** Menu em pílula fixa no topo (DESIGN §4.1): logo, seções, contato, idioma e botão de tema. */
 @Component({
   selector: 'app-nav',
   imports: [LocalizePipe],

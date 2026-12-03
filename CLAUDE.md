@@ -64,8 +64,10 @@ A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vári
   só leem desses arquivos; não há texto solto nos templates.
 - **Idioma:** `/` é `pt` e `/en` é `en`, duas páginas prerenderizadas de um build só (ADR 0007).
   `core/lang.ts` tem o token `LANG` (lido do caminho da URL pelo `PlatformLocation`, igual no prerender e no
-  navegador), `pagePath` (`'/'` ou `'/en'`) e `sectionHref(lang, id)`. Link para uma âncora da própria página
+  navegador), `pagePath` (`'/'` ou `'/en'`) e `sectionHref(lang, id)`. Link `<a>` para uma âncora da própria página
   usa `sectionHref`: com `<base href="/">`, um `#sobre` solto levaria sempre à página em português.
+  Referência SVG (`<textPath href="#bp">`) fica como fragmento puro: é sempre local, e com caminho completo
+  quebra quando a URL tem query string.
   O Router existe só em `app.config.server.ts` (rotas sem componente, para o prerender achar `en`); o
   navegador não carrega o Router e trocar de idioma é um link comum, nunca navegação SPA. URL sem barra no fim.
 - **Serviços em `core/` expõem signals:** `ThemeService` (`'dark' | 'light' | null` = sistema),

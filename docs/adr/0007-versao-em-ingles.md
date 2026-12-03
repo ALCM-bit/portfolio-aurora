@@ -31,7 +31,7 @@ conteúdo sem JavaScript, para buscadores e pré-visualizações de link.
 
 - **i18n do Angular (`$localize` e XLIFF, um build por idioma):** é o caminho oficial, mas exige extrair e
   manter arquivos XLIFF, marcar cada texto com `i18n` ou `$localize` (o conteúdo já está tipado em
-  `LocalizedText`) e gera dois bundles e dois deploys por idioma. O ganho (bundle só com um idioma) vale
+  `LocalizedText`) e gera um build com uma pasta de saída por idioma (cada uma com o seu bundle). O ganho (bundle só com um idioma) vale
   pouco para duas páginas de texto curto.
 - **Idioma num signal, com troca sem recarregar:** exigiria o Router (ou estado global) no navegador, um
   prerender que não distingue o idioma na URL (ruim para SEO e `hreflang`) e troca de `lang`, título e metadados
@@ -39,10 +39,14 @@ conteúdo sem JavaScript, para buscadores e pré-visualizações de link.
 
 ## Consequências
 
-- Os dois idiomas vão no bundle do navegador: cerca de 2,4 KB gzip a mais; o JS inicial continua abaixo de
-  150 KB (103 KB).
-- Como a página usa `<base href="/">`, um `#sobre` solto levaria ao `/` em português. Todo link para
-  âncora da própria página usa `sectionHref(lang, id)`, que mantém a página do idioma.
+- Os dois idiomas vão no bundle do navegador: cerca de 2,6 KB gzip a mais; o JS inicial continua abaixo de
+  150 KB. Medido com `ng build` ("Initial total", transferência estimada em gzip): 104,60 KB nesta
+  branch contra 102,04 KB na `main`.
+- Como a página usa `<base href="/">`, um `#sobre` solto levaria ao `/` em português. Todo link `<a>` para
+  âncora da própria página usa `sectionHref(lang, id)`, que mantém a página do idioma. Referências SVG
+  (`<textPath href="#bp">`) ficam como fragmento puro: são sempre locais ao documento, e com caminho
+  completo (`/en#bp`) o navegador as trata como externas quando a URL tem query string (`?utm_source=...`),
+  e o texto do selo do hero some.
 - Uma terceira página (ou um idioma novo) exige rota no servidor, `hreflang` e entrada no sitemap, além do
   texto em todo o conteúdo e da imagem de compartilhamento.
 - O CV em PDF existe só em português; em `/en` o rótulo avisa ("Résumé (PDF, in Portuguese)") até haver um
