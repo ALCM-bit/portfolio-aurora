@@ -7,8 +7,9 @@ export interface LocalizedText {
   readonly en?: string;
 }
 
-/** Texto só em português (v1). */
-export const t = (pt: string): LocalizedText => ({ pt });
+/** Texto em português e, quando houver, em inglês (o `en` vira obrigatório na Task 2). */
+export const t = (pt: string, en?: string): LocalizedText =>
+  en === undefined ? { pt } : { pt, en };
 
 /**
  * Trecho de um texto com ênfase: `emphasis` sai em Fraunces itálico na cor --accent,

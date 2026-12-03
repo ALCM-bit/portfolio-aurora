@@ -25,6 +25,7 @@ import {
 import { contact } from '../../content';
 import type { LocalizedText } from '../../content/types';
 import { CONTACT_SEND } from '../../core/contact-api';
+import { LANG } from '../../core/lang';
 import { TurnstileService } from '../../core/turnstile.service';
 import { MagneticDirective } from '../../directives/magnetic.directive';
 import { LocalizePipe, localize } from '../../shared/localize.pipe';
@@ -52,7 +53,7 @@ export class ContactForm {
   protected readonly text = contact.form;
   protected readonly limits = CONTACT_LIMITS;
   /** "Enviar mensagem" em duas linhas, como o "copiar e-mail" do protótipo. */
-  protected readonly submitLines = localize(contact.form.submit).split(' ');
+  protected readonly submitLines = localize(contact.form.submit, inject(LANG)).split(' ');
 
   private readonly send = inject(CONTACT_SEND);
   private readonly turnstile = inject(TurnstileService);

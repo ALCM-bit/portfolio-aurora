@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, InjectionToken, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { LANG, type Lang } from './lang';
 import { jobs, profile, seo, shareImage, siteUrl, stack } from '../content';
 import { localize } from '../shared/localize.pipe';
 
@@ -23,13 +24,14 @@ export class SeoService {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly origin = inject(SITE_URL);
+  private readonly lang = inject(LANG);
 
   apply(): void {
     const page = `${this.origin}/`;
     const image = `${this.origin}${shareImage.path}`;
-    const title = localize(seo.title);
-    const description = localize(seo.description);
-    const imageAlt = localize(shareImage.alt);
+    const title = localize(seo.title, this.lang);
+    const description = localize(seo.description, this.lang);
+    const imageAlt = localize(shareImage.alt, this.lang);
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
@@ -61,7 +63,7 @@ export class SeoService {
     for (const [key, content] of Object.entries(twitter))
       this.meta.updateTag({ name: `twitter:${key}`, content });
 
-    this.jsonLd(person(page));
+    this.jsonLd(person(page, this.lang));
   }
 
   private link(rel: string, href: string): void {
@@ -87,7 +89,7 @@ export class SeoService {
 }
 
 /** Person do schema.org com o cargo e a empresa do emprego atual (o que não tem data de fim). */
-function person(page: string): object {
+function person(page: string, lang: Lang): object {
   const current = jobs.find((job) => job.to === null);
   return {
     '@context': 'https://schema.org',
@@ -95,7 +97,7 @@ function person(page: string): object {
     name: profile.name,
     url: page,
     ...(current && {
-      jobTitle: localize(current.role),
+      jobTitle: localize(current.role, lang),
       worksFor: { '@type': 'Organization', name: current.company },
     }),
     email: profile.links.email,
