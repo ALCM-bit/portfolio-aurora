@@ -36,6 +36,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck:e2e
+      - run: npm run typecheck:api
 
   unit:
     name: Testes unitários
@@ -50,6 +51,8 @@ jobs:
           node-version-file: package.json
       - run: npm ci
       - run: npm test
+      # Função api/contact e schema compartilhado (Vitest no Node, fora do Angular).
+      - run: npm run test:api
 
   e2e:
     name: Build e e2e (Playwright + axe)

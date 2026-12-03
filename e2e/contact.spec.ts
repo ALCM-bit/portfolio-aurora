@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs';
 import { test, expect } from './fixtures';
 
-const EMAIL = 'falcm-bit@outlook.com';
-const copyButton = '#contato .c-row > button.mag';
-const status = '#contato .c-row > [aria-live="polite"]';
+const EMAIL = 'contato@felipemagalhaes.dev';
+const copyButton = '#contato .side button.copy';
+const status = '#contato .side [aria-live="polite"]';
 
 test('o botão copia o e-mail, mostra "copiado!" e volta a "copiar e-mail" depois de 1,8 s', async ({
   page,
@@ -12,12 +12,12 @@ test('o botão copia o e-mail, mostra "copiado!" e volta a "copiar e-mail" depoi
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   const button = page.locator(copyButton);
-  await expect(button).toHaveText('copiar e-mail', { useInnerText: true });
+  await expect(button).toHaveText('copiar');
   await button.click();
   await expect(button).toHaveText('copiado!');
   await expect(page.locator(status)).toHaveText('copiado!');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(EMAIL);
-  await expect(button).toHaveText('copiar e-mail', { useInnerText: true, timeout: 4000 });
+  await expect(button).toHaveText('copiar', { timeout: 4000 });
   await expect(page.locator(status)).toHaveText('');
 });
 
@@ -58,12 +58,12 @@ test("abaixo da dobra, a linha de contato e a marca d'água começam transparent
   await page.goto('/');
   const opacity = (selector: string) =>
     page.locator(selector).evaluate((el) => getComputedStyle(el).opacity);
-  expect([await opacity('#contato .c-row'), await opacity('#contato .wordmark')]).toEqual([
+  expect([await opacity('#contato .c-grid'), await opacity('#contato .wordmark')]).toEqual([
     '0',
     '0',
   ]);
   await page.locator('#contato .foot').scrollIntoViewIfNeeded();
-  await expect.poll(() => opacity('#contato .c-row')).toBe('1');
+  await expect.poll(() => opacity('#contato .c-grid')).toBe('1');
   await expect.poll(() => opacity('#contato .wordmark')).toBe('0.5');
 });
 
@@ -78,9 +78,11 @@ test('as setas dos links são decorativas: o leitor de tela ouve só o texto do 
   expect(links.filter((name) => /[↗↓]/.test(String(name)))).toEqual([]);
 });
 
-test('no celular o botão de copiar continua com 156 px, como no protótipo', async ({ page }) => {
+test('o botão redondo de enviar tem 124 px, como o .mag de celular do protótipo', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const box = await page.locator(copyButton).boundingBox();
-  expect([box?.width, box?.height]).toEqual([156, 156]);
+  const box = await page.locator('#contato button[type="submit"]').boundingBox();
+  expect([box?.width, box?.height]).toEqual([124, 124]);
 });

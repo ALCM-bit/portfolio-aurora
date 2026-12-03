@@ -2,3 +2,6 @@
 reference/
 
 package-lock.json
+
+# Rascunhos locais das ferramentas do agente (fora do git).
+.superpowers/

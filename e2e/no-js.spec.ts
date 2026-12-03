@@ -88,8 +88,14 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
   await expect(ct.getByRole('heading', { level: 2 })).toHaveText('Vamos construir algo sólido?', {
     useInnerText: true,
   });
-  await expect(ct.locator('button.mag')).toHaveText('copiar e-mail', { useInnerText: true });
-  await expect(ct.locator('.mail')).toHaveText('falcm-bit@outlook.com');
+  // O formulário inteiro está no HTML, mas o botão de enviar só habilita com JavaScript (nada vai na URL).
+  for (const label of ['Nome', 'E-mail', 'Empresa (opcional)', 'Mensagem']) {
+    await expect(ct.getByRole('textbox', { name: label, exact: true })).toBeVisible();
+  }
+  await expect(ct.locator('button[type="submit"]')).toBeDisabled();
+  await expect(ct.locator('form')).not.toHaveAttribute('action');
+  await expect(ct.locator('.side button.copy')).toHaveText('copiar');
+  await expect(ct.locator('.mail')).toHaveText('contato@felipemagalhaes.dev');
   await expect(ct.locator('.c-links a')).toHaveText(['LinkedIn', 'GitHub', 'Currículo (PDF)']);
   await expect(ct.locator('.foot > *')).toHaveText([
     '© 2026 Felipe Augusto Lopes de Carvalho Magalhães',

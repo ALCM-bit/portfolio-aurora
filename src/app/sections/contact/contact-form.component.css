@@ -1,0 +1,164 @@
+/* Formulário num cartão (modelo aprovado da fase 1.3, DESIGN §4.8). Cores só por tokens. */
+:host {
+  display: block;
+  min-width: 0;
+}
+.card {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  background: color-mix(in srgb, var(--s1) 72%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  backdrop-filter: blur(10px);
+}
+/* Nome e E-mail lado a lado a partir de 561 px; cada campo alinha ao topo, para um erro não empurrar o vizinho. */
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 560px) {
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}
+.f {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+.f label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.f label small {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+  font-size: 0.6875rem;
+}
+.f input,
+.f textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.f textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+.f.err input,
+.f.err textarea {
+  border-color: var(--accent);
+}
+/* Depois do erro: o campo com foco mostra o foco, mesmo com erro. */
+.f input:focus,
+.f textarea:focus {
+  outline: none;
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent2) 25%, transparent);
+}
+.f .msg {
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+.under {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--mute);
+}
+/* Honeypot: fora da tela, não display:none (alguns robôs ignoram campos escondidos assim). */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.widget:empty {
+  display: none;
+}
+.sendrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.note {
+  flex: 1 1 220px;
+  max-width: 40ch;
+  display: grid;
+  gap: 8px;
+}
+.privacy {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink2);
+}
+.mag {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: none;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.5s var(--ease);
+}
+.mag:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--purple);
+  color: #fff;
+}
+.mag:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 6px;
+}
+.mag:disabled,
+.mag[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.6;
+}
+.outcome {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+.outcome.ok {
+  color: var(--ink);
+}

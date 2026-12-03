@@ -53,7 +53,7 @@ Visitante ──GET /──────────▶ CDN da Vercel ── HTML
                                   ├─▶ Cloudflare Turnstile (valida captcha)
                                   ├─▶ Upstash Redis (3 envios / 10 min por IP)
                                   └─▶ Resend ──▶ Outlook do Felipe
-Visitante ──e-mail direto──▶ Cloudflare Email Routing (felipe@felipemagalhaes.dev) ──▶ Outlook
+Visitante ──e-mail direto──▶ Cloudflare Email Routing (contato@felipemagalhaes.dev) ──▶ Outlook
 GitHub (push na main) ──deploy──▶ Vercel
 ```
 
@@ -180,21 +180,25 @@ botão de envio no estilo do botão magnético (`.mag`). Ver `docs/DESIGN.md` §
 
 Domínio `felipemagalhaes.dev`, registrado no Cloudflare Registrar, com o DNS no Cloudflare.
 A Resend envia por `send.felipemagalhaes.dev`, então os MX de envio e de recebimento não conflitam.
+Estado conferido em 2026-12-03:
 
-| Nome                | Tipo  | Valor                                                        | Para quê                               | Quando   |
-| ------------------- | ----- | ------------------------------------------------------------ | -------------------------------------- | -------- |
-| `@`                 | A     | `216.198.79.1` e `64.29.17.1` (do painel da Vercel)          | Vercel (proxy do Cloudflare desligado) | no ar    |
-| `www`               | CNAME | `<id>.vercel-dns-017.com` (do painel da Vercel)              | Vercel; redireciona para sem www (308) | no ar    |
-| `@`                 | TXT   | `v=spf1 -all`                                                | O domínio ainda não envia nem recebe   | no ar    |
-| `@`                 | MX    | gerados pelo Email Routing                                   | Receber e-mail no domínio              | fase 1.3 |
-| `@`                 | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all` (troca o acima) | SPF do encaminhamento                  | fase 1.3 |
-| `send`              | MX    | valor do painel da Resend                                    | Bounces da Resend                      | fase 1.3 |
-| `send`              | TXT   | SPF do painel da Resend                                      | SPF dos envios                         | fase 1.3 |
-| `resend._domainkey` | TXT   | chave DKIM da Resend                                         | DKIM                                   | fase 1.3 |
-| `_dmarc`            | TXT   | `v=DMARC1; p=none; rua=mailto:felipe@felipemagalhaes.dev`    | DMARC em observação                    | fase 1.3 |
+| Nome                     | Tipo  | Valor                                              | Para quê                                       |
+| ------------------------ | ----- | -------------------------------------------------- | ---------------------------------------------- |
+| `@`                      | A     | `216.198.79.65` e `64.29.17.65` (painel da Vercel) | Vercel (proxy do Cloudflare desligado)         |
+| `www`                    | CNAME | `<id>.vercel-dns-017.com` (painel da Vercel)       | Vercel; redireciona para sem www (308)         |
+| `@`                      | MX    | `route1`, `route2` e `route3.mx.cloudflare.net`    | Email Routing: `contato@` chega ao Outlook     |
+| `@`                      | TXT   | `v=spf1 include:_spf.mx.cloudflare.net ~all`       | SPF do encaminhamento                          |
+| `cf2024-1._domainkey`    | TXT   | chave DKIM do Cloudflare                           | DKIM do encaminhamento                         |
+| `send.send`              | CNAME | `send.forge.rmta.net` (painel da Resend)           | Retorno (bounces) e SPF dos envios da Resend   |
+| `resend._domainkey.send` | TXT   | chave DKIM da Resend                               | DKIM dos envios (`d=send.felipemagalhaes.dev`) |
+| `_dmarc`                 | TXT   | `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;`  | Rejeita e-mail que finge vir do domínio        |
 
 Os valores exatos da Vercel e da Resend aparecem nos painéis e mandam sobre esta tabela.
-Depois de 2 semanas sem falhas no DMARC, mudar para `p=quarantine`.
+O domínio cadastrado na Resend é `send.felipemagalhaes.dev`, o mesmo do `From`
+(`contato@send.felipemagalhaes.dev`): a assinatura DKIM alinha no modo estrito, e o DMARC `p=reject` continua.
+Cadastrar o domínio raiz na Resend quebraria esse alinhamento, e o `p=reject` derrubaria os envios.
+O endereço público é `contato@` (Email Routing, catch-all desligado); o passo a passo está em
+`docs/email-routing.md`.
 
 ## 8. SEO e compartilhamento
 
@@ -228,11 +232,11 @@ Vercel faz deploy do GitHub: preview por PR, produção no merge da `main`.
 GitHub Actions no PR: `npm ci` → lint + tipos → testes (componentes e `api/contact`) → build com prerender
 → Playwright (rolagem horizontal, formulário com API simulada, teclado nos diagramas, reduced motion) → Lighthouse CI e axe.
 
-| Ambiente | URL                             | Envio de e-mail            |
-| -------- | ------------------------------- | -------------------------- |
-| Local    | `localhost:4200` + `vercel dev` | Resend em modo de teste    |
-| Preview  | URL do PR                       | Desligado (202 sem enviar) |
-| Produção | domínio próprio                 | Ligado                     |
+| Ambiente | URL                           | Envio de e-mail            |
+| -------- | ----------------------------- | -------------------------- |
+| Local    | `vercel dev`, chaves de teste | Desligado (202 sem enviar) |
+| Preview  | URL do PR                     | Desligado (202 sem enviar) |
+| Produção | domínio próprio               | Ligado                     |
 
 | Variável                                              | Onde                                                   | Segredo      |
 | ----------------------------------------------------- | ------------------------------------------------------ | ------------ |
@@ -266,7 +270,7 @@ O site pode ir ao ar no fim da 1.2, com o e-mail e o botão de copiar no lugar d
 - [ ] Mensagem válida chega ao Outlook em menos de 1 minuto, fora do spam; "Responder" vai ao visitante.
 - [ ] 4º envio em 10 minutos pelo mesmo IP recebe 429.
 - [ ] Honeypot preenchido ou Turnstile inválido não geram e-mail.
-- [ ] E-mail para `felipe@felipemagalhaes.dev` chega ao Outlook.
+- [x] E-mail para `contato@felipemagalhaes.dev` chega ao Outlook.
 - [ ] mail-tester.com ≥ 9/10 com SPF, DKIM e DMARC válidos.
 - [ ] securityheaders.com nota A; nenhum cookie gravado.
 - [ ] O link do CV baixa o PDF atualizado.

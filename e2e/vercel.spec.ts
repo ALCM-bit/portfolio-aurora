@@ -64,22 +64,34 @@ base('a página e os arquivos saem com os cabeçalhos de segurança', async ({ r
   }
 });
 
-base('o CSP só libera o próprio site, e script inline só com hash', async ({ request }) => {
-  const csp = directives((await request.get('/')).headers()['content-security-policy'] ?? '');
-  expect(csp.get('default-src')).toEqual(["'self'"]);
-  expect(csp.get('style-src')).toEqual(["'self'", "'unsafe-inline'"]); // estilos dos componentes e o CSS crítico
-  expect(csp.get('img-src')).toEqual(["'self'", 'data:']); // o grão do hero é um SVG em data:
-  expect(csp.get('font-src')).toEqual(["'self'"]);
-  expect(csp.get('connect-src')).toEqual(["'self'"]);
-  expect(csp.get('object-src')).toEqual(["'none'"]);
-  expect(csp.get('base-uri')).toEqual(["'self'"]);
-  expect(csp.get('form-action')).toEqual(["'self'"]);
-  expect(csp.get('frame-ancestors')).toEqual(["'none'"]);
-  const [self, ...hashes] = csp.get('script-src') ?? [];
-  expect(self).toBe("'self'");
-  expect(hashes.length).toBeGreaterThan(0);
-  for (const hash of hashes) expect(hash).toMatch(/^'sha256-[A-Za-z0-9+/]{43}='$/);
-});
+const TURNSTILE = 'https://challenges.cloudflare.com';
+
+base(
+  'o CSP só libera o próprio site e o Turnstile, e script inline só com hash',
+  async ({ request }) => {
+    const csp = directives((await request.get('/')).headers()['content-security-policy'] ?? '');
+    expect(csp.get('default-src')).toEqual(["'self'"]);
+    expect(csp.get('style-src')).toEqual(["'self'", "'unsafe-inline'"]); // estilos dos componentes e o CSS crítico
+    expect(csp.get('img-src')).toEqual(["'self'", 'data:']); // o grão do hero é um SVG em data:
+    expect(csp.get('font-src')).toEqual(["'self'"]);
+    expect(csp.get('connect-src')).toEqual(["'self'"]);
+    expect(csp.get('object-src')).toEqual(["'none'"]);
+    expect(csp.get('base-uri')).toEqual(["'self'"]);
+    expect(csp.get('form-action')).toEqual(["'self'"]);
+    expect(csp.get('frame-ancestors')).toEqual(["'none'"]);
+    // O widget do Turnstile (fase 1.3): o script e o iframe dele, nada mais.
+    expect(csp.get('frame-src')).toEqual([TURNSTILE]);
+    for (const [name, sources] of csp) {
+      if (name !== 'script-src' && name !== 'frame-src')
+        expect(sources, name).not.toContain(TURNSTILE);
+    }
+    const [self, turnstile, ...hashes] = csp.get('script-src') ?? [];
+    expect(self).toBe("'self'");
+    expect(turnstile).toBe(TURNSTILE);
+    expect(hashes.length).toBeGreaterThan(0);
+    for (const hash of hashes) expect(hash).toMatch(/^'sha256-[A-Za-z0-9+/]{43}='$/);
+  },
+);
 
 test('com o CSP, os scripts inline rodam e a página funciona sem violações', async ({ page }) => {
   const violations = await recordViolations(page);
@@ -131,7 +143,7 @@ test('a página não grava cookie ao carregar, trocar o tema ou rolar até o fim
   await page.goto('/');
   await page.getByRole('button', { name: TOGGLE }).click();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect(page.locator('#contato h2')).toBeInViewport();
+  await expect(page.locator('#contato .foot')).toBeInViewport();
   expect(await context.cookies()).toEqual([]);
   expect(await page.evaluate(() => document.cookie)).toBe('');
 });

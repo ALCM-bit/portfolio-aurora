@@ -32,8 +32,8 @@ export const profile = {
   },
   languages: t('Português nativo · Inglês B1'),
   links: {
-    /** Trocar pelo e-mail do domínio quando ele existir. */
-    email: 'falcm-bit@outlook.com',
+    /** Cloudflare Email Routing encaminha para o Outlook pessoal. */
+    email: 'contato@felipemagalhaes.dev',
     linkedin: 'https://www.linkedin.com/in/felipe-magalh%C3%A3es-2169441a5/',
     github: 'https://github.com/ALCM-bit',
     /** PDF a colocar em public/. */

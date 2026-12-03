@@ -14,32 +14,32 @@
       }
     </h2>
     @let feedback = state() === 'idle' ? null : contact.copyButton[state()];
-    <div class="c-row" appReveal>
-      <button class="mag" type="button" appMagnetic (click)="copy()">
-        <span>
-          @if (feedback) {
-            <ng-container>{{ feedback | localize }}</ng-container>
-          } @else {
-            @for (line of idleLines; track $index) {
-              @if (!$first) {
-                <br />
-              }
-              <ng-container>{{ line }}</ng-container>
+    <div class="c-grid" appReveal>
+      <app-contact-form />
+      <div class="side">
+        <span class="or">{{ contact.direct | localize }}</span>
+        <div class="mail-row">
+          <span class="mail" #mail>{{ profile.links.email }}</span>
+          <button
+            class="copy"
+            type="button"
+            (click)="copy()"
+            [attr.aria-label]="feedback ? null : (contact.copyButton.idle | localize)"
+          >
+            {{ feedback ? (feedback | localize) : (contact.copyButton.short | localize) }}
+          </button>
+          <span class="sr" aria-live="polite">
+            @if (feedback) {
+              <ng-container>{{ feedback | localize }}</ng-container>
             }
+          </span>
+        </div>
+        <div class="c-links">
+          @for (link of contact.links; track link.href) {
+            <a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
           }
-        </span>
-      </button>
-      <span class="sr" aria-live="polite">
-        @if (feedback) {
-          <ng-container>{{ feedback | localize }}</ng-container>
-        }
-      </span>
-      <div class="c-links">
-        <span class="mail" #mail>{{ profile.links.email }}</span>
-        @for (link of contact.links; track link.href) {
-          <a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
-        }
-        <a class="cv" [href]="profile.links.cv" download>{{ contact.cv.label | localize }}</a>
+          <a class="cv" [href]="profile.links.cv" download>{{ contact.cv.label | localize }}</a>
+        </div>
       </div>
     </div>
     <div class="wordmark" aria-hidden="true" appReveal>{{ profile.name }}</div>

@@ -123,6 +123,8 @@
               "src/**/*.ts",
               "src/**/*.html",
               "e2e/**/*.ts",
+              "api/**/*.ts",
+              "shared/**/*.ts",
               "scripts/**/*.{mjs,mts}",
               "*.config.{ts,mjs}",
               "eslint.config.js"
