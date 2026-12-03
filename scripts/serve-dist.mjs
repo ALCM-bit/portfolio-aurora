@@ -2,6 +2,7 @@
 // Usado pelos testes e2e, pelo Lighthouse e pela comparação com o protótipo; não vai para produção.
 // Escuta só em 127.0.0.1: outra máquina da rede não alcança o servidor.
 // Faz o que a Vercel faz e o dist não tem: aplica os cabeçalhos do vercel.json (inclusive o CSP),
+// tira a barra do fim do caminho com 308 quando o vercel.json tem "trailingSlash": false (/en/ → /en),
 // comprime o que é texto (brotli, senão gzip, conforme o Accept-Encoding; o Lighthouse mede o tamanho
 // transferido) e responde o script do Web Analytics, que lá vem da plataforma (aqui, um arquivo vazio).
 // Uso: node scripts/serve-dist.mjs   (PORT=4300, DIST=dist/portfolio/browser e VERCEL_CONFIG=vercel.json por padrão)
@@ -16,6 +17,8 @@ const port = Number(process.env.PORT ?? 4300);
 const HOST = '127.0.0.1';
 const vercel = loadVercelConfig();
 const ANALYTICS_SCRIPT = '/_vercel/insights/script.js';
+/** Caminho com barra no fim, menos "/": a mesma regra que a Vercel gera para "trailingSlash": false. */
+const TRAILING_SLASH = /^\/((?:[^/]+\/)*[^/]+)\/$/;
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -71,7 +74,8 @@ async function resolveFile(path) {
 }
 
 createServer(async (req, res) => {
-  const path = (req.url ?? '/').split('?')[0];
+  const url = req.url ?? '/';
+  const path = url.split('?')[0];
   const send = (status, type, body) => {
     const encoded = encode(req.headers['accept-encoding'] ?? '', type, body);
     res.writeHead(status, {
@@ -83,6 +87,11 @@ createServer(async (req, res) => {
     });
     res.end(req.method === 'HEAD' ? undefined : encoded.body);
   };
+  if (vercel.trailingSlash === false && TRAILING_SLASH.test(path)) {
+    const location = path.slice(0, -1) + url.slice(path.length); // mantém a query string
+    res.writeHead(308, { ...headersFor(vercel, path), location, 'cache-control': 'no-store' });
+    return res.end();
+  }
   if (path === ANALYTICS_SCRIPT) return send(200, types['.js'], '');
   const decoded = decodePath(path);
   if (decoded === null) return send(400, types['.txt'], '400');

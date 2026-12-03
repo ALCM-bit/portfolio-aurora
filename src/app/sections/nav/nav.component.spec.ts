@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { LANG } from '../../core/lang';
 import { ThemeService } from '../../core/theme.service';
 import { SpyDirective } from '../../directives/spy.directive';
 import { Nav } from './nav.component';
@@ -35,7 +36,7 @@ describe('Nav', () => {
   });
 
   const root = () => fixture.nativeElement as HTMLElement;
-  const link = (id: string) => root().querySelector(`nav a[href="#${id}"]`)!;
+  const link = (id: string) => root().querySelector(`nav a[href="/#${id}"]`)!;
   const enter = async (id: string) => {
     io.enter(root().querySelector(`#${id}`)!);
     await fixture.whenStable();
@@ -50,15 +51,34 @@ describe('Nav', () => {
       a.className,
     ]);
     expect(links).toEqual([
-      ['#topo', 'FM', 'logo'],
-      ['#sobre', 'Sobre', 'h'],
-      ['#experiencia', 'Experiência', 'h'],
-      ['#projetos', 'Projetos', ''],
-      ['#stack', 'Stack', 'h'],
-      ['#contato', 'Contato', 'cta'],
+      ['/#topo', 'FM', 'logo'],
+      ['/#sobre', 'Sobre', 'h'],
+      ['/#experiencia', 'Experiência', 'h'],
+      ['/#projetos', 'Projetos', ''],
+      ['/#stack', 'Stack', 'h'],
+      ['/#contato', 'Contato', 'cta'],
+      ['/en', 'EN', 'lang'],
     ]);
     // o nome acessível contém o texto visível (WCAG 2.5.3): quem navega por voz diz "FM"
     expect(link('topo').getAttribute('aria-label')).toBe('FM, Início');
+  });
+
+  it('em / o link de idioma leva a /en, no idioma de destino e antes do botão de tema', () => {
+    const a = root().querySelector<HTMLAnchorElement>('nav a.lang')!;
+    expect(a.getAttribute('href')).toBe('/en');
+    expect(a.getAttribute('hreflang')).toBe('en');
+    expect(a.getAttribute('lang')).toBe('en');
+    expect(a.getAttribute('aria-label')).toBe('EN, View in English');
+    expect(a.nextElementSibling?.tagName).toBe('BUTTON');
+  });
+
+  it('uma divisória decorativa separa a navegação do idioma e do tema; o globo é decorativo', () => {
+    const a = root().querySelector<HTMLAnchorElement>('nav a.lang')!;
+    const sep = a.previousElementSibling!;
+    expect(sep.classList.contains('sep')).toBe(true);
+    expect(sep.getAttribute('aria-hidden')).toBe('true');
+    expect(sep.previousElementSibling?.classList.contains('cta')).toBe(true);
+    expect(a.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('o botão de tema chama toggle()', () => {
@@ -84,5 +104,24 @@ describe('Nav', () => {
     await enter('projetos');
     await enter('hero');
     expect(root().querySelectorAll('nav a.on').length).toBe(0);
+  });
+});
+
+describe('Nav em inglês', () => {
+  it('o link de idioma leva a / em português', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    const io = installFakeIntersectionObserver();
+    const fixture = TestBed.createComponent(Page);
+    await fixture.whenStable();
+    const a = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>(
+      'nav a.lang',
+    )!;
+    expect(a.getAttribute('href')).toBe('/');
+    expect(a.getAttribute('hreflang')).toBe('pt-BR');
+    expect(a.getAttribute('lang')).toBe('pt-BR');
+    expect(a.getAttribute('aria-label')).toBe('PT, Ver em português');
+    expect(a.textContent?.trim()).toBe('PT');
+    TestBed.resetTestingModule();
+    io.restore();
   });
 });

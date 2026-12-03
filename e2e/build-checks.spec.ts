@@ -137,6 +137,22 @@ test.describe('check-csp', () => {
     expect(result.output).toContain(sha256(code));
   });
 
+  test('en/index.html vale para /en, sem barra no fim ("trailingSlash": false)', () => {
+    const dist = files('dist', {
+      'en/index.html': page(''),
+      'vercel.json': JSON.stringify({
+        headers: [
+          {
+            source: '/en',
+            headers: [{ key: 'Content-Security-Policy', value: "default-src 'self'" }],
+          },
+        ],
+      }),
+    });
+    const result = check(dist);
+    expect(result.status, result.output).toBe(0);
+  });
+
   test('reprova hash no vercel.json que nenhuma página usa', () => {
     const stale = sha256('script que já saiu do build');
     const dist = files('dist', { 'index.html': page(''), 'vercel.json': vercel([stale]) });

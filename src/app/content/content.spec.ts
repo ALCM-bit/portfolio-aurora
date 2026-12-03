@@ -33,6 +33,21 @@ describe('conteúdo', () => {
     expect(empty.map(({ path }) => path)).toEqual([]);
   });
 
+  it('todo LocalizedText tem en preenchido', () => {
+    const missing = all.filter(({ text }) => typeof text.en !== 'string' || text.en.trim() === '');
+    expect(missing.map(({ path }) => path)).toEqual([]);
+  });
+
+  it('en tem nas pontas os mesmos espaços do pt (trechos de RichSegment, texto do selo)', () => {
+    const edges = (s: string) => [/^\s*/.exec(s)?.[0], /\s*$/.exec(s)?.[0]];
+    const odd = all.filter(
+      ({ text }) =>
+        typeof text.en === 'string' &&
+        JSON.stringify(edges(text.en)) !== JSON.stringify(edges(text.pt)),
+    );
+    expect(odd.map(({ path }) => path)).toEqual([]);
+  });
+
   it('LocalizedText só tem as chaves pt e en', () => {
     const odd = all.filter(({ text }) =>
       Object.keys(text).some((key) => key !== 'pt' && key !== 'en'),
@@ -44,8 +59,11 @@ describe('conteúdo', () => {
     expect(content.seo.title.pt).toBe('Felipe Magalhães · Back-end e Arquitetura de Software');
   });
 
-  it('descrição para buscadores tem até 155 caracteres', () => {
-    expect(content.seo.description.pt.length).toBeGreaterThan(50);
-    expect(content.seo.description.pt.length).toBeLessThanOrEqual(155);
-  });
+  it.each(['pt', 'en'] as const)(
+    'descrição para buscadores (%s) tem até 155 caracteres',
+    (lang) => {
+      expect(content.seo.description[lang].length).toBeGreaterThan(50);
+      expect(content.seo.description[lang].length).toBeLessThanOrEqual(155);
+    },
+  );
 });

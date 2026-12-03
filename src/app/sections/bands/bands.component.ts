@@ -12,6 +12,7 @@ import { InViewService } from '../../core/in-view.service';
 import { bandSpeed } from '../../core/motion-math';
 import { MotionService } from '../../core/motion.service';
 import { ScrollService } from '../../core/scroll.service';
+import { LocalizePipe } from '../../shared/localize.pipe';
 
 interface Track {
   readonly el: HTMLElement;
@@ -27,6 +28,7 @@ interface Track {
  */
 @Component({
   selector: 'app-bands',
+  imports: [LocalizePipe],
   templateUrl: './bands.component.html',
   styleUrl: './bands.component.css',
 })

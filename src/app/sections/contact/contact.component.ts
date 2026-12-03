@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { contact, profile } from '../../content';
+import { LANG, sectionHref } from '../../core/lang';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { SpyDirective } from '../../directives/spy.directive';
 import { LocalizePipe } from '../../shared/localize.pipe';
@@ -27,6 +28,8 @@ export class Contact {
   protected readonly contact = contact;
   protected readonly profile = profile;
   protected readonly state = signal<CopyState>('idle');
+  /** `/#topo` ou `/en#topo`, para não sair da página do idioma. */
+  protected readonly toTop = sectionHref(inject(LANG), 'topo');
 
   private readonly mail = viewChild.required<ElementRef<HTMLElement>>('mail');
   private readonly document = inject(DOCUMENT);

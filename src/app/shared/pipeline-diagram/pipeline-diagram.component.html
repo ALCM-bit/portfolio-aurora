@@ -14,7 +14,7 @@
       <!-- prettier-ignore -->
       <text class="t" [class.st]="node.start" [attr.x]="node.tx" [attr.y]="node.ty">{{ node.title | localize }}</text>
       <!-- prettier-ignore -->
-      <text class="s" [class.st]="node.start" [attr.x]="node.tx" [attr.y]="node.ty + 16">{{ node.service }}</text>
+      <text class="s" [class.st]="node.start" [attr.x]="node.tx" [attr.y]="node.ty + 16">{{ node.service | localize }}</text>
     </g>
   }
 </svg>

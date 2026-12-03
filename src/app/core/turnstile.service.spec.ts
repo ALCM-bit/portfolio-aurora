@@ -1,11 +1,13 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { LANG } from './lang';
 import { TURNSTILE_SITE_KEY } from './turnstile-site-key';
 import { TOKEN_TIMEOUT_MS, TURNSTILE_SCRIPT, TurnstileService } from './turnstile.service';
 
 interface RenderOptions {
   sitekey: string;
   appearance: string;
+  language: string;
   'refresh-expired': string;
   callback: (token: string) => void;
   'expired-callback': () => void;
@@ -128,6 +130,18 @@ describe('TurnstileService', () => {
     const token = service.token();
     fake.options!['error-callback']();
     await expect(token).rejects.toThrow();
+  });
+
+  it.each([
+    ['pt', 'pt-br'],
+    ['en', 'en'],
+  ] as const)('o widget fala o idioma da página (%s)', (lang, expected) => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: lang }] });
+    service = TestBed.inject(TurnstileService);
+    service.attach(container);
+    loadScript();
+    expect(fake.options!.language).toBe(expected);
   });
 
   it('no servidor, attach não toca no documento', () => {

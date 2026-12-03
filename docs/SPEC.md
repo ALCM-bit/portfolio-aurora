@@ -35,7 +35,7 @@ e um formulário de contato que envia e-mail pela Resend. O design é o tema **A
 | Open Graph, sitemap, robots, JSON-LD                | sim |        |
 | Analytics sem cookies                               | sim |        |
 | Link para baixar o CV em PDF                        | sim |        |
-| Versão em inglês (`/en`)                            |     | fase 2 |
+| Versão em inglês (`/en`)                            | sim |        |
 | Página de detalhe por projeto (`/projetos/:slug`)   |     | fase 2 |
 | Blog ou notas técnicas                              |     | fase 3 |
 | API em .NET hospedada fora da Vercel                |     | fase 3 |
@@ -84,6 +84,7 @@ portfolio/
 ├─ src/
 │  ├─ app/
 │  │  ├─ core/
+│  │  │  ├─ lang.ts                  # token LANG, pagePath e sectionHref (/ e /en)
 │  │  │  ├─ seo.service.ts
 │  │  │  ├─ theme.service.ts         # signal com 'dark' | 'light' | null (sistema)
 │  │  │  ├─ contact.service.ts
@@ -123,7 +124,7 @@ Regras:
 ## 5. Modelo de conteúdo
 
 Todo o texto vem de `src/app/content/`.
-Campos de texto usam `LocalizedText = { pt: string; en?: string }` desde já, para a fase 2.
+Campos de texto usam `LocalizedText = { pt: string; en: string }`: o inglês é obrigatório e a página `/en` lê o `en`.
 
 ## 6. Formulário de contato
 
@@ -209,7 +210,14 @@ O endereço público é `contato@` (Email Routing, catch-all desligado); o passo
 - `<meta name="theme-color">` com os dois valores: `#170A18` (escuro) e `#FBDAF7` (claro), por `media`.
 - `<link rel="canonical">`, JSON-LD `Person` (nome, cargo, `sameAs` LinkedIn e GitHub, `knowsAbout`).
 - `sitemap.xml`, `robots.txt`, favicon SVG + PNG 180×180.
-- v1 só em `pt-BR`. Fase 2: rota `/en` com `hreflang`.
+- Duas páginas prerenderizadas, `/` (`pt-BR`) e `/en` (`en`), cada uma com `<html lang>`, `<title>`, descrição,
+  Open Graph (`og:locale` e `og:locale:alternate`), JSON-LD e `og:image` no seu idioma (`og-image.png` e
+  `og-image-en.png`).
+- `<link rel="canonical">` aponta para a própria página (`/` e `/en`, sem barra no fim). Cada página lista três
+  `<link rel="alternate" hreflang>`: `pt-BR` para `/`, `en` para `/en` e `x-default` para `/`.
+- `sitemap.xml` lista `/` e `/en`, cada uma com os `xhtml:link` de alternativa (`pt-BR`, `en`, `x-default`).
+- Não há redirecionamento por `Accept-Language`: `/` é sempre português. `/en/` responde 308 para `/en`
+  (`"trailingSlash": false` no `vercel.json`). A troca de idioma é um link comum no menu (ADR 0007).
 
 ## 9. Requisitos não funcionais
 
@@ -253,6 +261,7 @@ GitHub Actions no PR: `npm ci` → lint + tipos → testes (componentes e `api/c
 1. **1.1 Fundação** — domínio e DNS no Cloudflare, repositório, contas grátis. Portão: HTTPS no domínio.
 2. **1.2 Site** — Angular + SSG, todas as seções e animações do Aurora, SEO, analytics, CV. Portão: Lighthouse ≥ 95 e paridade visual com `reference/aurora.html`.
 3. **1.3 Contato** — função + zod, Resend + DKIM, Turnstile, limite por IP, Email Routing. Portão: todos os critérios de aceite.
+4. **2 Inglês** — `/en` prerenderizada junto com `/`, com `hreflang`, sitemap e imagem de compartilhamento por idioma (ADR 0007). Portão: os critérios de aceite do `/en`.
 
 O site pode ir ao ar no fim da 1.2, com o e-mail e o botão de copiar no lugar do formulário.
 
@@ -265,6 +274,10 @@ O site pode ir ao ar no fim da 1.2, com o e-mail e o botão de copiar no lugar d
 - [ ] Todas as animações do catálogo (`docs/DESIGN.md` §5) funcionam e somem com `prefers-reduced-motion`.
 - [ ] Preview no LinkedIn e WhatsApp com título, descrição e `og-image`.
 - [ ] Lighthouse no celular ≥ 95 nas quatro categorias.
+- [ ] O HTML de `/en`, com JavaScript desligado, mostra todas as seções em inglês.
+- [ ] `/en/` responde 308 para `/en`.
+- [ ] Cada página tem `canonical` e `hreflang` (`pt-BR`, `en`, `x-default`) do seu idioma.
+- [ ] Lighthouse no celular ≥ 95 nas quatro categorias também em `/en`.
 - [ ] Nenhuma rolagem horizontal em 360, 768, 1280 e 1920 px.
 - [ ] Experiência, diagramas e botões operáveis só com teclado.
 - [ ] Mensagem válida chega ao Outlook em menos de 1 minuto, fora do spam; "Responder" vai ao visitante.

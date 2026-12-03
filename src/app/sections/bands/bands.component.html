@@ -4,7 +4,7 @@
       <div class="track" #track>
         @for (copy of copies; track copy) {
           @for (word of line.words; track $index) {
-            <span>{{ word }}</span>
+            <span>{{ word | localize }}</span>
           }
         }
       </div>

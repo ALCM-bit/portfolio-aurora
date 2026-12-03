@@ -1,23 +1,28 @@
+import { LocalizedText, same, t } from './types';
+
 /** As duas faixas de tecnologias que correm entre o hero e a seção Sobre. */
-export const bands = {
+export const bands: {
+  readonly primary: readonly LocalizedText[];
+  readonly secondary: readonly LocalizedText[];
+} = {
   primary: [
-    'C#',
-    '.NET 8',
-    'DDD',
-    'Microsserviços',
-    'AWS',
-    'Clean Architecture',
-    'Docker',
-    'Mensageria',
+    same('C#'),
+    same('.NET 8'),
+    same('DDD'),
+    t('Microsserviços', 'Microservices'),
+    same('AWS'),
+    same('Clean Architecture'),
+    same('Docker'),
+    t('Mensageria', 'Messaging'),
   ],
   secondary: [
-    'Angular',
-    'TypeScript',
-    'SQL',
-    'Oracle',
-    'MongoDB',
-    'Terraform',
-    'Kubernetes',
-    'SpecFlow',
+    same('Angular'),
+    same('TypeScript'),
+    same('SQL'),
+    same('Oracle'),
+    same('MongoDB'),
+    same('Terraform'),
+    same('Kubernetes'),
+    same('SpecFlow'),
   ],
-} as const;
+};

@@ -39,7 +39,7 @@
       </dl>
       <a
         class="badge"
-        href="#sobre"
+        [href]="toAbout"
         [attr.aria-label]="
           (profile.scrollBadge.text | localize) + (profile.scrollBadge.label | localize)
         "
@@ -47,6 +47,7 @@
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="bp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
           <text>
+            <!-- `href="#bp"` literal: em SVG, referência só de fragmento é sempre local (o <base href="/"> só afeta <a href>); com caminho (`/en#bp`) e query string na URL, o navegador a trata como externa e o texto vira uma linha reta cortada. `sectionHref` é só para <a>. -->
             <!-- prettier-ignore -->
             <textPath href="#bp" [attr.textLength]="badgeTextLength" lengthAdjust="spacing">{{ profile.scrollBadge.text | localize }}</textPath>
           </text>

@@ -16,6 +16,7 @@ test('sem JavaScript, o HTML do prerender mostra tudo', async ({ page }) => {
     'Projetos',
     'Stack',
     'Contato',
+    'EN',
   ]);
 
   await expect(page.getByRole('heading', { level: 1, name: 'Felipe Magalhães' })).toBeVisible();

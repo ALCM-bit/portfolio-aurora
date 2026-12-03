@@ -7,9 +7,15 @@ import {
 import { SectionHeader } from './section-header.component';
 
 const projects: SectionHeading = {
-  eyebrow: t('Projetos'),
-  title: [{ text: t('Trabalhos ') }, { text: t('selecionados'), emphasis: true }],
-  intro: t('Três projetos, três formas de organizar um sistema.'),
+  eyebrow: t('Projetos', 'Projects'),
+  title: [
+    { text: t('Trabalhos ', 'Selected ') },
+    { text: t('selecionados', 'work'), emphasis: true },
+  ],
+  intro: t(
+    'Três projetos, três formas de organizar um sistema.',
+    'Three projects, three ways to structure a system.',
+  ),
 };
 
 describe('SectionHeader', () => {

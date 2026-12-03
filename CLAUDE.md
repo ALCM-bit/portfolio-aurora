@@ -17,7 +17,9 @@ O site está no ar em `https://felipemagalhaes.dev` desde 2026-11-28, com o CV e
 ligados desde 2026-11-29; a fase 1.2 está fechada. Lighthouse no celular, no site publicado: 98 · 96 · 100 · 100.
 A fase 1.3 (o formulário de contato) está no ar desde 2026-12-03 (PR #4) e fechada; a verificação está em
 `docs/verificacao-fase-1.3.md` (Lighthouse 98 · 96 · 100 · 100, securityheaders A+, mail-tester 10/10).
-Resend, Turnstile e Upstash configurados, com as variáveis na Vercel (SPEC §10). A próxima é a fase 2 (SPEC §11).
+Resend, Turnstile e Upstash configurados, com as variáveis na Vercel (SPEC §10).
+A fase 2, a versão em inglês em `/en`, está em andamento na branch `feat/fase-2-en` (ADR 0007): o código,
+os testes e a documentação estão prontos; falta a revisão do inglês pelo Felipe, o PR e a conferência no preview.
 
 ## Leia antes de começar
 
@@ -40,6 +42,7 @@ O repositório é público. `docs/OPEN-QUESTIONS.md`, `docs/plans/` e `PROMPT-IN
 - **Divergências intencionais do protótipo:** a seção de contato ganha o formulário (SPEC §6, DESIGN §4.8),
   e o tema salva a escolha em `localStorage` (DESIGN §6). Correção de defeito do protótipo: o texto do selo
   do hero passava do círculo e era cortado; agora tem `textLength` e `letter-spacing` de `.11em`.
+  O menu ganha o link de idioma (`EN` em `/`, `PT` em `/en`) antes do botão de tema (DESIGN §4.1, ADR 0007).
   O resto fica igual ao protótipo.
 
 ## Stack obrigatória
@@ -57,8 +60,16 @@ O repositório é público. `docs/OPEN-QUESTIONS.md`, `docs/plans/` e `PROMPT-IN
 A estrutura de pastas completa está em SPEC §4. Os pontos que atravessam vários arquivos:
 
 - **Conteúdo:** `src/app/content/` (profile, about, career, projects, stack).
-  Todo texto visível é `LocalizedText = { pt; en? }` desde já, para a rota `/en` da fase 2. Componentes de seção
+  Todo texto visível é `LocalizedText = { pt; en }`, e a rota `/en` lê o `en`. Componentes de seção
   só leem desses arquivos; não há texto solto nos templates.
+- **Idioma:** `/` é `pt` e `/en` é `en`, duas páginas prerenderizadas de um build só (ADR 0007).
+  `core/lang.ts` tem o token `LANG` (lido do caminho da URL pelo `PlatformLocation`, igual no prerender e no
+  navegador), `pagePath` (`'/'` ou `'/en'`) e `sectionHref(lang, id)`. Link `<a>` para uma âncora da própria página
+  usa `sectionHref`: com `<base href="/">`, um `#sobre` solto levaria sempre à página em português.
+  Referência SVG (`<textPath href="#bp">`) fica como fragmento puro: é sempre local, e com caminho completo
+  quebra quando a URL tem query string.
+  O Router existe só em `app.config.server.ts` (rotas sem componente, para o prerender achar `en`); o
+  navegador não carrega o Router e trocar de idioma é um link comum, nunca navegação SPA. URL sem barra no fim.
 - **Serviços em `core/` expõem signals:** `ThemeService` (`'dark' | 'light' | null` = sistema),
   `MotionService` (`prefers-reduced-motion`), `ScrollService` (progresso, velocidade e posição).
 - **Um único laço de `requestAnimationFrame`** na página, dono do `ScrollService`: alimenta canvas da aurora,
@@ -117,7 +128,7 @@ Mais detalhes no `README.md`.
   `npx playwright test --project=e2e e2e/keyboard.spec.ts`; um teste: acrescente `-g 'trecho do nome'`
 - `npm run typecheck:e2e` — tipos dos testes e2e e dos scripts
 - `npm run parity` — compara com o protótipo em 390/768/1280/1440 × dois temas; imagens em `test-results/parity/`
-- `npm run lighthouse` — celular, mediana de 3 execuções; falha abaixo de 95 nas quatro categorias
+- `npm run lighthouse` — celular, em `/` e em `/en` (`LIGHTHOUSE_PATHS`), mediana de 3 execuções por página; falha abaixo de 95 nas quatro categorias
 - `npm run images` — gera `og-image.png` e os favicons
 - `npm run lint` — ESLint (angular-eslint) em `src/`, `e2e/`, `scripts/` e nos configs
 - `npm run format` / `npm run format:check` — Prettier; o protótipo em `reference/` fica de fora.
@@ -144,4 +155,4 @@ Actions fixadas pelo SHA do commit, com a versão em comentário.
   estar aceita. Na 1.2, o contato fica só com e-mail e botão de copiar, como no protótipo.
 - Implemente as seções na ordem do `DESIGN.md` §4, uma por vez.
 - Ao terminar cada seção, compare com `reference/aurora.html` nas larguras 390, 768, 1280 e 1440 px, nos dois temas.
-- Registre decisões novas de arquitetura como ADR em `docs/adr/` (próximo número: 0007).
+- Registre decisões novas de arquitetura como ADR em `docs/adr/` (próximo número: 0008).

@@ -7,6 +7,13 @@ import { resolveSiteUrl } from '../src/app/core/site-url';
 const origin = resolveSiteUrl(process.env);
 const home = `${origin}/`;
 
+/** Os três `hreflang` que as duas páginas e cada `<url>` do sitemap declaram. */
+const alternates = [
+  ['pt-BR', home],
+  ['en', `${origin}/en`],
+  ['x-default', home],
+];
+
 test.use({ javaScriptEnabled: false });
 
 /** { 'og:title': '…', … } das metas cujo atributo `attr` começa por `prefix`. */
@@ -52,7 +59,7 @@ test('o HTML do prerender traz título, descrição, canonical, Open Graph e Twi
     'og:url': home,
     'og:title': seo.title.pt,
     'og:description': seo.description.pt,
-    'og:image': `${origin}${shareImage.path}`,
+    'og:image': `${origin}${shareImage.path.pt}`,
     'og:image:width': '1200',
     'og:image:height': '630',
   });
@@ -95,8 +102,19 @@ test('robots.txt libera o site e aponta o sitemap, que lista a página', async (
   expect(sitemap.status()).toBe(200);
   expect(sitemap.headers()['content-type']).toContain('application/xml');
   const xml = await sitemap.text();
-  expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
-  expect([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])).toEqual([home]);
+  expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
+  expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+  expect([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])).toEqual([
+    home,
+    `${origin}/en`,
+  ]);
+  const urls = xml.split('<url>').slice(1);
+  expect(urls).toHaveLength(2);
+  for (const url of urls) {
+    expect(
+      [...url.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]),
+    ).toEqual(alternates);
+  }
 });
 
 test('a imagem de compartilhamento e os ícones existem, nos tamanhos certos', async ({
@@ -117,7 +135,7 @@ test('a imagem de compartilhamento e os ícones existem, nos tamanhos certos', a
     '/apple-touch-icon.png',
   );
 
-  expect(await pngSize(await request.get(shareImage.path))).toEqual([1200, 630]);
+  expect(await pngSize(await request.get(shareImage.path.pt))).toEqual([1200, 630]);
   expect(await pngSize(await request.get('/apple-touch-icon.png'))).toEqual([180, 180]);
 
   const svg = await request.get('/favicon.svg');
@@ -139,4 +157,49 @@ test('a imagem de compartilhamento e os ícones existem, nos tamanhos certos', a
 test('sem JavaScript, o Web Analytics não está no HTML', async ({ page }) => {
   await page.goto('/');
   expect(await page.content()).not.toContain('_vercel/insights');
+});
+
+test('as duas páginas declaram idioma, canonical, og:url, og:locale e hreflang', async ({
+  page,
+}) => {
+  for (const [path, lang, canonical, locale, other] of [
+    ['/', 'pt-BR', home, 'pt_BR', 'en_US'],
+    ['/en', 'en', `${origin}/en`, 'en_US', 'pt_BR'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', locale);
+    await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveAttribute(
+      'content',
+      other,
+    );
+    expect(
+      await page
+        .locator('link[rel="alternate"][hreflang]')
+        .evaluateAll((els) =>
+          els.map((el) => [el.getAttribute('hreflang'), el.getAttribute('href')]),
+        ),
+    ).toEqual(alternates);
+  }
+});
+
+test('/en traz título, descrição, imagem e JSON-LD em inglês', async ({ page, request }) => {
+  await page.goto('/en');
+  await expect(page).toHaveTitle(seo.title.en);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    seo.description.en,
+  );
+  const image = `${origin}${shareImage.path.en}`;
+  expect(image.endsWith('/og-image-en.png')).toBe(true);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image);
+  expect(await pngSize(await request.get(shareImage.path.en))).toEqual([1200, 630]);
+
+  const person = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) as string,
+  );
+  expect(person).toMatchObject({ url: `${origin}/en`, jobTitle: 'Junior Full Stack Developer' });
 });

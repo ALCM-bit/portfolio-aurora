@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, InjectionToken, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { LANG, pagePath, type Lang } from './lang';
 import { jobs, profile, seo, shareImage, siteUrl, stack } from '../content';
 import { localize } from '../shared/localize.pipe';
 
@@ -13,8 +14,11 @@ export const SITE_URL = new InjectionToken<string>('SITE_URL', {
   factory: () => siteUrl,
 });
 
+const LOCALE: Record<Lang, string> = { pt: 'pt_BR', en: 'en_US' };
+
 /**
- * Metadados no <head>: título, descrição, canonical, Open Graph, Twitter Card e JSON-LD Person (SPEC §8).
+ * Metadados da página: `<html lang>` e, no <head>, título, descrição, canonical, Open Graph, Twitter Card
+ * e JSON-LD Person (SPEC §8).
  * Roda só no prerender (app.config.server.ts): o navegador recebe as tags prontas no HTML e não mexe nelas.
  */
 @Injectable({ providedIn: 'root' })
@@ -23,21 +27,29 @@ export class SeoService {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly origin = inject(SITE_URL);
+  private readonly lang = inject(LANG);
 
   apply(): void {
-    const page = `${this.origin}/`;
-    const image = `${this.origin}${shareImage.path}`;
-    const title = localize(seo.title);
-    const description = localize(seo.description);
-    const imageAlt = localize(shareImage.alt);
+    const page = this.url(this.lang);
+    const image = `${this.origin}${localize(shareImage.path, this.lang)}`;
+    const other: Lang = this.lang === 'en' ? 'pt' : 'en';
+    const title = localize(seo.title, this.lang);
+    const description = localize(seo.description, this.lang);
+    const imageAlt = localize(shareImage.alt, this.lang);
 
+    this.doc.documentElement.setAttribute('lang', this.lang === 'en' ? 'en' : 'pt-BR');
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.link('canonical', page);
+    // pt-BR e en apontam cada um para a sua página; x-default, para a raiz (português).
+    this.link('alternate', this.url('pt'), 'pt-BR');
+    this.link('alternate', this.url('en'), 'en');
+    this.link('alternate', this.url('pt'), 'x-default');
 
     const openGraph: Record<string, string> = {
       type: 'website',
-      locale: 'pt_BR',
+      locale: LOCALE[this.lang],
+      'locale:alternate': LOCALE[other],
       site_name: profile.name,
       url: page,
       title,
@@ -61,14 +73,22 @@ export class SeoService {
     for (const [key, content] of Object.entries(twitter))
       this.meta.updateTag({ name: `twitter:${key}`, content });
 
-    this.jsonLd(person(page));
+    this.jsonLd(person(page, this.lang));
   }
 
-  private link(rel: string, href: string): void {
-    let link = this.doc.head.querySelector(`link[rel="${rel}"]`);
+  /** Endereço público da página de um idioma: `${origem}/` ou `${origem}/en` (sem barra no fim). */
+  private url(lang: Lang): string {
+    const path = pagePath(lang);
+    return path === '/' ? `${this.origin}/` : `${this.origin}${path}`;
+  }
+
+  private link(rel: string, href: string, hreflang?: string): void {
+    const selector = `link[rel="${rel}"]${hreflang ? `[hreflang="${hreflang}"]` : ''}`;
+    let link = this.doc.head.querySelector(selector);
     if (!link) {
       link = this.doc.createElement('link');
       link.setAttribute('rel', rel);
+      if (hreflang) link.setAttribute('hreflang', hreflang);
       this.doc.head.appendChild(link);
     }
     link.setAttribute('href', href);
@@ -87,7 +107,7 @@ export class SeoService {
 }
 
 /** Person do schema.org com o cargo e a empresa do emprego atual (o que não tem data de fim). */
-function person(page: string): object {
+function person(page: string, lang: Lang): object {
   const current = jobs.find((job) => job.to === null);
   return {
     '@context': 'https://schema.org',
@@ -95,11 +115,11 @@ function person(page: string): object {
     name: profile.name,
     url: page,
     ...(current && {
-      jobTitle: localize(current.role),
+      jobTitle: localize(current.role, lang),
       worksFor: { '@type': 'Organization', name: current.company },
     }),
     email: profile.links.email,
     sameAs: [profile.links.linkedin, profile.links.github],
-    knowsAbout: stack.flatMap((column) => column.skills.map((skill) => skill.name)),
+    knowsAbout: stack.flatMap((column) => column.skills.map((skill) => localize(skill.name, lang))),
   };
 }

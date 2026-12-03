@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { projects, type ModulesDiagram as ModulesData } from '../../content';
+import { LANG } from '../../core/lang';
 import { ModulesDiagram } from './modules-diagram.component';
 
 const modules = projects.find((project) => project.diagram.kind === 'modules')!
@@ -54,5 +55,22 @@ describe('ModulesDiagram', () => {
     ]);
     // No webhook, o nome vem antes do status (como no protótipo).
     expect([...all[4].children].map((child) => child.tagName)).toEqual(['B', 'SMALL']);
+  });
+
+  it('em /en, módulos e webhook do pagamento saem em inglês', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    const all = cells(await render());
+    expect(
+      all.map((cell) => [
+        cell.querySelector('small')?.textContent,
+        cell.querySelector('b')?.textContent,
+      ]),
+    ).toEqual([
+      ['module 1', 'Customers'],
+      ['module 2', 'Products'],
+      ['module 3', 'Orders'],
+      ['module 4', 'Checkout'],
+      ['paid ✓', 'Mercado Pago webhook'],
+    ]);
   });
 });

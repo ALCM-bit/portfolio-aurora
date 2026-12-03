@@ -25,13 +25,16 @@ async function* htmlFiles(dir) {
   }
 }
 
-/** Caminho em que a Vercel serve o arquivo: index.html → /, en/index.html → /en/. */
+/**
+ * Caminho em que a Vercel serve o arquivo: index.html → /, en/index.html → /en
+ * (sem barra no fim: o vercel.json tem "trailingSlash": false).
+ */
 const urlPath = (file) =>
   '/' +
   relative(root, file)
     .split(sep)
     .join('/')
-    .replace(/(^|\/)index\.html$/, '$1');
+    .replace(/(^|\/)index\.html$/, '');
 
 /** Fontes que valem para <script>: script-src-elem, senão script-src, senão default-src. */
 function scriptSources(csp) {

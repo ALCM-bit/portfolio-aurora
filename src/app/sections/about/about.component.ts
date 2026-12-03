@@ -18,6 +18,7 @@ import {
   now,
   principles,
 } from '../../content';
+import { LANG } from '../../core/lang';
 import { litWords } from '../../core/motion-math';
 import { MotionService } from '../../core/motion.service';
 import { ScrollService } from '../../core/scroll.service';
@@ -49,8 +50,12 @@ import { splitStatement } from './statement';
 })
 export class About {
   protected readonly eyebrow = aboutEyebrow;
+  private readonly lang = inject(LANG);
   protected readonly statement = splitStatement(
-    aboutStatement.map((segment) => ({ text: localize(segment.text), emphasis: segment.emphasis })),
+    aboutStatement.map((segment) => ({
+      text: localize(segment.text, this.lang),
+      emphasis: segment.emphasis,
+    })),
   );
   protected readonly now = now;
   protected readonly metrics = metrics;

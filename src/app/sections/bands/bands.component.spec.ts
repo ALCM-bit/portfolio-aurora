@@ -1,6 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { bands } from '../../content';
+import { LANG } from '../../core/lang';
 import { REDUCED_MOTION_QUERY } from '../../core/motion.service';
 import {
   installFakeIntersectionObserver,
@@ -62,16 +63,31 @@ describe('Bands', () => {
       [...el.querySelectorAll('span')].map((span) => span.textContent);
     const [one, two] = tracks(f);
     expect(words(one)).toEqual([
-      ...bands.primary,
-      ...bands.primary,
-      ...bands.primary,
-      ...bands.primary,
+      ...bands.primary.map((word) => word.pt),
+      ...bands.primary.map((word) => word.pt),
+      ...bands.primary.map((word) => word.pt),
+      ...bands.primary.map((word) => word.pt),
     ]);
     expect(words(two)).toEqual([
-      ...bands.secondary,
-      ...bands.secondary,
-      ...bands.secondary,
-      ...bands.secondary,
+      ...bands.secondary.map((word) => word.pt),
+      ...bands.secondary.map((word) => word.pt),
+      ...bands.secondary.map((word) => word.pt),
+      ...bands.secondary.map((word) => word.pt),
+    ]);
+  });
+
+  it('em /en, as palavras das faixas saem em inglês', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    const [one] = tracks(await render());
+    expect([...one.querySelectorAll('span')].slice(0, 8).map((span) => span.textContent)).toEqual([
+      'C#',
+      '.NET 8',
+      'DDD',
+      'Microservices',
+      'AWS',
+      'Clean Architecture',
+      'Docker',
+      'Messaging',
     ]);
   });
 

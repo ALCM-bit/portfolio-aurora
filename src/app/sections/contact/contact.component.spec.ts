@@ -194,7 +194,7 @@ describe('Contact', () => {
       'Português nativo · Inglês B1',
       'voltar ao topo ↑',
     ]);
-    expect(foot.querySelector('a')?.getAttribute('href')).toBe('#topo');
+    expect(foot.querySelector('a')?.getAttribute('href')).toBe('/#topo');
   });
 
   it("abaixo da dobra, a linha de contato e a marca d'água entram ao aparecer", async () => {

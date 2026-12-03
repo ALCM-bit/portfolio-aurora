@@ -6,6 +6,8 @@
     </div>
   }
   <div class="mod paid" [style.--d]="delays[diagram().modules.length]">
-    <b>{{ diagram().final.title }}</b><small>{{ diagram().final.status | localize }}</small>
+    <b>{{ diagram().final.title | localize }}</b><small>{{
+      diagram().final.status | localize
+    }}</small>
   </div>
 </div>
