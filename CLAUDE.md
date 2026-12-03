@@ -15,8 +15,9 @@ A fase 1.2 (o site, sem o formulário) está na `main` desde 2026-11-26; a verif
 (`origin` = `git@github.com:ALCM-bit/portfolio-aurora.git`) e o CI roda em cada push na `main` e em cada PR.
 O site está no ar em `https://felipemagalhaes.dev` desde 2026-11-28, com o CV em PDF e o Vercel Web Analytics
 ligados desde 2026-11-29; a fase 1.2 está fechada. Lighthouse no celular, no site publicado: 98 · 96 · 100 · 100.
-A fase em andamento é a 1.3, o formulário de contato: o código (função, schema, formulário e testes) está na
-branch `feat/fase-1.3-contato`; faltam as contas (Resend, Turnstile, Upstash), as variáveis na Vercel e o teste real.
+A fase 1.3 (o formulário de contato) está no ar desde 2026-12-03 (PR #4) e fechada; a verificação está em
+`docs/verificacao-fase-1.3.md` (Lighthouse 98 · 96 · 100 · 100, securityheaders A+, mail-tester 10/10).
+Resend, Turnstile e Upstash configurados, com as variáveis na Vercel (SPEC §10). A próxima é a fase 2 (SPEC §11).
 
 ## Leia antes de começar
 
