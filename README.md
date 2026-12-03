@@ -3,8 +3,8 @@
 Site de uma página: Angular com prerender (HTML estático, sem servidor Node), publicado na Vercel.
 O visual segue o protótipo aprovado em `reference/aurora.html`.
 
-**Situação:** fase 1.2 (o site) no ar e verificada em `docs/verificacao-fase-1.2.md`. A fase 1.3 acrescenta o
-formulário de contato: a função `api/contact.ts` (Vercel Function) e o formulário na seção Contato.
+**Situação:** fase 1.2 (o site) e fase 1.3 (o formulário de contato: a função `api/contact.ts` e o formulário na
+seção Contato) no ar, verificadas em `docs/verificacao-fase-1.2.md` e `docs/verificacao-fase-1.3.md`.
 
 ## Requisitos
 
