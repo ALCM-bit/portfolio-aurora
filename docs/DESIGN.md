@@ -91,7 +91,11 @@ se tocarem ("li", "rt"), já testado.
 
 Pílula fixa no topo, centralizada, fundo `--s1` translúcido com `backdrop-filter: blur(16px)`.
 Itens: logo "FM" (círculo púrpura), Sobre, Experiência, Projetos, Stack, Contato (pílula invertida),
-botão de tema (ícone meio círculo, gira 180° no hover). Abaixo de 720 px ficam só logo, Projetos, Contato e tema.
+link de idioma, botão de tema (ícone meio círculo, gira 180° no hover). Abaixo de 720 px ficam só logo, Projetos,
+Contato, idioma e tema.
+O link de idioma (divergência do protótipo, ADR 0007) vem antes do botão de tema, no mesmo círculo de `.tg` e
+sem a rotação do hover. Em `/` mostra `EN` e leva a `/en` (`aria-label` "EN, View in English"); em `/en` mostra
+`PT` e leva a `/` ("PT, Ver em português"). É um link comum: carrega a outra página, sem navegação SPA.
 O item da seção visível fica destacado (scroll spy).
 
 ### 4.2 Hero

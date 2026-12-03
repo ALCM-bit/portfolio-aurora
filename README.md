@@ -18,7 +18,7 @@ seção Contato) no ar, verificadas em `docs/verificacao-fase-1.2.md` e `docs/ve
 npm ci
 npm start              # desenvolvimento em http://localhost:4200
 npm run build          # build com prerender em dist/portfolio/browser
-npm run serve:dist     # serve o build em http://localhost:4300 como a Vercel serviria
+npm run serve:dist     # serve o build em http://localhost:4300 como a Vercel serviria (inglês em /en)
 npx vercel dev         # página e função api/contact juntas (precisa de `npx vercel link` uma vez)
 ```
 
@@ -31,6 +31,9 @@ O `npm run build` também gera o `robots.txt` e o `sitemap.xml` e reprova o buil
 - um script inline não estiver liberado no CSP do `vercel.json` (o erro mostra o hash que falta);
 - aparecer algum segredo em `dist/`: o formato de chave da Resend, o nome das variáveis secretas ou o valor
   delas, quando estão no ambiente do build.
+
+A versão em inglês é a página `/en`: com `npm run serve:dist` abra `http://localhost:4300/en` (`/en/` redireciona
+para `/en`, como na Vercel). No `npm start` (sem o prerender), confira o inglês só pelo `serve:dist`.
 
 O `serve:dist` aplica os cabeçalhos do `vercel.json` (inclusive o CSP), comprime como a Vercel e responde o
 script do Web Analytics com um arquivo vazio. Ele só atende esta máquina (127.0.0.1), não a rede local.
@@ -70,7 +73,9 @@ Duas ferramentas de revisão rodam à parte:
   protótipo carrega as fontes do Google.
 - **`npm run lighthouse`** mede o build no perfil de celular. Roda 3 vezes, gravando os relatórios em
   `test-results/lighthouse/`, e falha se a mediana de desempenho, acessibilidade, boas práticas ou SEO ficar
-  abaixo de 95. Rode `npm run build` antes.
+  abaixo de 95, em cada página: `LIGHTHOUSE_PATHS` lista os caminhos (padrão `/,/en`; por exemplo
+  `LIGHTHOUSE_PATHS=/en npm run lighthouse`) e `LIGHTHOUSE_RUNS` as execuções por página. Os relatórios de `/en`
+  levam o prefixo `en-` (`en-run-N.html`). Rode `npm run build` antes.
 
 ## Lint e formatação
 
