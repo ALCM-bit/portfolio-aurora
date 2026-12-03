@@ -1,15 +1,14 @@
 /**
- * Tipos do conteúdo. Todo texto visível é LocalizedText desde a v1, para a rota /en da fase 2.
- * Na v1 só `pt` é preenchido; o pipe `localize` escolhe o idioma.
+ * Tipos do conteúdo. Todo texto visível é LocalizedText: português na página `/`, inglês em `/en`.
+ * O pipe `localize` escolhe o idioma da página.
  */
 export interface LocalizedText {
   readonly pt: string;
-  readonly en?: string;
+  readonly en: string;
 }
 
-/** Texto em português e, quando houver, em inglês (o `en` vira obrigatório na Task 2). */
-export const t = (pt: string, en?: string): LocalizedText =>
-  en === undefined ? { pt } : { pt, en };
+/** Texto em português e em inglês. */
+export const t = (pt: string, en: string): LocalizedText => ({ pt, en });
 
 /**
  * Trecho de um texto com ênfase: `emphasis` sai em Fraunces itálico na cor --accent,

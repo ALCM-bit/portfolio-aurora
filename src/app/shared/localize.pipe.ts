@@ -2,9 +2,9 @@ import { Pipe, PipeTransform, inject } from '@angular/core';
 import { LANG, type Lang } from '../core/lang';
 import type { LocalizedText } from '../content/types';
 
-/** O texto no idioma pedido. Temporário: sem `en`, cai no português (o `??` sai quando o inglês estiver completo). */
+/** O texto no idioma pedido. */
 export function localize(value: LocalizedText, lang: Lang): string {
-  return value[lang] ?? value.pt;
+  return value[lang];
 }
 
 /** Mostra um LocalizedText no idioma da página (token `LANG`). */
