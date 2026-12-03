@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { profile, seo, shareImage, siteUrl } from '../content';
+import { LANG } from './lang';
 import { SITE_URL, SeoService } from './seo.service';
 
 describe('SeoService', () => {
@@ -101,6 +102,13 @@ describe('SeoService', () => {
         'JavaScript',
       ],
     });
+  });
+
+  it('em /en, o knowsAbout do JSON-LD sai em inglês', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    apply();
+    expect(jsonLd().knowsAbout).toContain('Microservices');
+    expect(jsonLd().knowsAbout).not.toContain('Microsserviços');
   });
 
   it('o JSON-LD escapa "<", para nenhum valor fechar o <script> no HTML do prerender', () => {

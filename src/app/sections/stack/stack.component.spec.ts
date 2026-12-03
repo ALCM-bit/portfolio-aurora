@@ -1,5 +1,6 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { LANG } from '../../core/lang';
 import { FINE_POINTER_QUERY } from '../../core/motion.service';
 import { ScrollSpyService } from '../../core/scroll-spy.service';
 import {
@@ -61,6 +62,22 @@ describe('Stack', () => {
       ['Front-end', 'o bastante para entregar ponta a ponta'],
     ]);
     expect(all.map((card) => card.classList.contains('side'))).toEqual([false, false, true]);
+  });
+
+  it('em /en, ferramentas e níveis saem em inglês', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    const [, architecture] = columns(await render());
+    expect(
+      bars(architecture).map((li) => [
+        li.querySelector('b')?.textContent,
+        li.querySelector('span')?.textContent,
+      ]),
+    ).toEqual([
+      ['Microservices', 'competent'],
+      ['DDD', 'competent'],
+      ['Docker', 'competent'],
+      ['AWS', 'competent'],
+    ]);
   });
 
   it('cada ferramenta mostra o nível em texto e a barra na largura do nível (34/67/100 %)', async () => {

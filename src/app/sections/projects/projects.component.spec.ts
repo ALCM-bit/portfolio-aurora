@@ -1,5 +1,6 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { LANG } from '../../core/lang';
 import { REDUCED_MOTION_QUERY } from '../../core/motion.service';
 import { ScrollSpyService } from '../../core/scroll-spy.service';
 import {
@@ -87,6 +88,27 @@ describe('Projects', () => {
       'Hackathon FIAP · equipe de 5 · três repositórios',
       'Projeto pessoal · em desenvolvimento',
       'Tech Challenge FIAP · em equipe',
+    ]);
+  });
+
+  it('em /en, título, decisões e rótulos dos links saem em inglês; nomes de produto ficam iguais', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    const all = cards(await render());
+    expect(all.map((card) => [texts(card, 'h3')[0], texts(card, 'h3 em')[0]])).toEqual([
+      ['ProcessaVideo', 'Video'],
+      ['SlimeGoals', 'Goals'],
+      ['Order management', 'management'],
+    ]);
+    expect(texts(all[0], 'dl.dec dd')).toEqual([
+      'SQS queue',
+      'Lambda + auto scaling',
+      'Cognito + WAF',
+      'DynamoDB',
+    ]);
+    expect(all.map((card) => texts(card, '.pj-links a'))).toEqual([
+      ['API', 'Lambda', 'Infra', 'Video'],
+      ['Repository'],
+      ['Repository'],
     ]);
   });
 

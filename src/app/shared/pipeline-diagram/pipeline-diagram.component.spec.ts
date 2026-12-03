@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { projects, type PipelineDiagram as PipelineData } from '../../content';
+import { LANG } from '../../core/lang';
 import { PipelineDiagram } from './pipeline-diagram.component';
 
 const pipeline = projects.find((project) => project.diagram.kind === 'pipeline')!
@@ -56,6 +57,20 @@ describe('PipelineDiagram', () => {
       'Lambda · Python',
       '.zip no S3',
       'e-mail pelo SES',
+    ]);
+  });
+
+  it('em /en, etapas e serviços saem em inglês', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LANG, useValue: 'en' }] });
+    const all = nodes(await render());
+    expect(all.map((node) => text(node, 's').textContent)).toEqual([
+      'Cognito',
+      '.NET API · ECS',
+      'DynamoDB · S3',
+      'SQS',
+      'Lambda · Python',
+      '.zip in S3',
+      'email via SES',
     ]);
   });
 

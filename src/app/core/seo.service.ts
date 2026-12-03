@@ -102,6 +102,6 @@ function person(page: string, lang: Lang): object {
     }),
     email: profile.links.email,
     sameAs: [profile.links.linkedin, profile.links.github],
-    knowsAbout: stack.flatMap((column) => column.skills.map((skill) => skill.name)),
+    knowsAbout: stack.flatMap((column) => column.skills.map((skill) => localize(skill.name, lang))),
   };
 }
